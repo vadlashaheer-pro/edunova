@@ -1,0 +1,1739 @@
+# EDUNOVA — MASTER BUILD PROMPT
+## PART 4 OF 4: COMPLETE ENGINEERING, BACKEND, GEMINI AI, SECURITY, MOBILE, TESTING AND PRODUCTION DEPLOYMENT
+
+---
+
+# CRITICAL INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+This is the final continuation of the EduNova master build specification.
+
+You have already received:
+
+- Part 1: Product foundation, design system, landing page, authentication, onboarding, and AI course generation.
+- Part 2: Dashboard, course discovery, learning paths, lessons, AI Tutor, assessments, knowledge gaps, and adaptive learning.
+- Part 3: Flashcards, spaced repetition, notes, document intelligence, study planner, analytics, achievements, focus mode, resources, library, and notifications.
+
+Now implement the engineering foundation that connects these features into a secure, reliable, maintainable product.
+
+**DO NOT START A NEW APPLICATION. DO NOT REPLACE THE EXISTING PROJECT.**
+
+Before implementation:
+
+1. Inspect the entire current codebase.
+2. Identify the actual technology stack.
+3. Review existing routes, components, services, database structures, and integrations.
+4. Identify existing functionality and its implementation status.
+5. Preserve working features.
+6. Reuse established components and services.
+7. Identify architectural weaknesses and resolve them carefully.
+8. Avoid unnecessary dependencies and duplicated code.
+9. Implement features incrementally.
+10. Test actual functionality before declaring it complete.
+
+If the existing project differs from the proposed architecture, adapt the architecture intelligently rather than destroying working code.
+
+---
+
+# SECTION 1 — COMPLETE APPLICATION ARCHITECTURE
+
+## 1.1 Architecture objective
+
+Organise EduNova as a modular, scalable application.
+
+The architecture should separate:
+
+- Frontend presentation.
+- Application logic.
+- Authentication.
+- Database access.
+- AI services.
+- File processing.
+- Background jobs.
+- Notifications.
+- Analytics.
+- Security and permissions.
+
+Avoid putting all business logic inside frontend components.
+
+Avoid creating one enormous file containing the entire application.
+
+## 1.2 Recommended technology stack
+
+Use the following stack where compatible with the existing project.
+
+### Frontend
+
+- React.
+- TypeScript.
+- Vite or the existing supported build system.
+- Tailwind CSS.
+- Lucide icons.
+- React Router or the existing routing solution.
+- Recharts or another appropriate charting library.
+- A safe Markdown renderer.
+- Appropriate mathematical notation rendering.
+
+Use reusable components and strict TypeScript types.
+
+### Backend and infrastructure
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions.
+- Firebase Hosting or an appropriate Firebase application hosting solution.
+
+Use the Firebase services that are actually configured and available.
+
+### AI
+
+- Google Gemini API.
+- Secure server-side AI service layer.
+- Structured JSON outputs.
+- Output validation.
+- Context retrieval.
+- Token and usage management.
+
+Never call privileged Gemini APIs directly from public frontend code using an exposed secret key.
+
+### Mobile
+
+- React Native.
+- Expo.
+- Shared backend and data contracts.
+
+Do not force a web-only component architecture into native mobile interfaces.
+
+## 1.3 Modular application structure
+
+Organise the application into logical feature areas.
+
+Suggested structure:
+
+- app
+- components
+- layouts
+- pages
+- features
+- hooks
+- services
+- api
+- models
+- schemas
+- utils
+- constants
+- assets
+- styles
+- firebase
+- types
+
+Within features, maintain clear separation between:
+
+- Components.
+- Data access.
+- Business logic.
+- Types.
+- Validation.
+- Tests.
+
+Do not create empty architectural folders merely for appearance.
+
+Every module should have a meaningful responsibility.
+
+## 1.4 Feature modules
+
+Organise major product capabilities into independent feature modules:
+
+1. Authentication.
+2. Student onboarding.
+3. Dashboard.
+4. Course discovery.
+5. Course generation.
+6. Learning paths.
+7. Lessons.
+8. AI Tutor.
+9. Assessments.
+10. Knowledge intelligence.
+11. Flashcards.
+12. Notes.
+13. Documents.
+14. Study planner.
+15. Analytics.
+16. Achievements.
+17. Focus mode.
+18. Resources.
+19. Learning library.
+20. Notifications.
+21. Settings.
+
+Each module should communicate through well-defined service interfaces.
+
+---
+
+# SECTION 2 — FIREBASE BACKEND IMPLEMENTATION
+
+## 2.1 Firebase integration
+
+Integrate Firebase using the official supported SDK.
+
+Create a central Firebase configuration module.
+
+Support:
+
+- Authentication.
+- Firestore.
+- Storage.
+- Cloud Functions.
+
+Use environment-specific configuration.
+
+Do not hardcode private credentials.
+
+Clearly document the environment variables required for development and production.
+
+## 2.2 Authentication architecture
+
+Support the authentication methods configured in Part 1.
+
+Implement:
+
+- Registration.
+- Login.
+- Logout.
+- Email verification.
+- Password recovery.
+- Authentication state persistence.
+- Protected routes.
+- Session handling.
+- Account deletion workflow.
+
+Use Firebase Authentication as the identity provider.
+
+Do not build a separate password-storage system.
+
+Never store plaintext passwords.
+
+## 2.3 Firestore architecture
+
+Design collections and documents carefully.
+
+Suggested top-level structure:
+
+- users
+- courses
+- courseJobs
+- learningPaths
+- assessments
+- documents
+- resources
+
+User-specific information can be organised through appropriately scoped subcollections or another consistent model.
+
+Potential user-owned records include:
+
+- Profile.
+- Learning preferences.
+- Enrolments.
+- Lesson progress.
+- Notes.
+- Flashcards.
+- Conversations.
+- Study plans.
+- Study sessions.
+- Notifications.
+- Achievements.
+- Learning activity.
+- Knowledge evidence.
+
+Adapt the actual structure to query requirements, security rules, and data volume.
+
+Do not place unlimited messages, activities, or review records into one growing document.
+
+## 2.4 Data modelling principles
+
+Every important entity should have:
+
+- Unique identifier.
+- Owner identifier where applicable.
+- Created timestamp.
+- Updated timestamp.
+- Status where appropriate.
+- Schema version where useful.
+
+Use server timestamps for important authoritative events.
+
+Use appropriate references between related records.
+
+Avoid deeply nested structures that make queries difficult.
+
+Avoid duplicating large content unnecessarily.
+
+For generated course content, consider separating course metadata, modules, lessons, and assessment records.
+
+## 2.5 Database consistency
+
+Implement safe operations for related data changes.
+
+Use transactions or batched writes where appropriate.
+
+Examples:
+
+- Marking a lesson complete.
+- Recording an assessment result.
+- Updating mastery evidence.
+- Awarding an achievement.
+- Recording a flashcard review.
+
+Prevent duplicate writes using idempotency keys or equivalent operation identifiers.
+
+Do not rely on frontend button disabling as the only duplicate-prevention mechanism.
+
+## 2.6 Database indexes
+
+Create the necessary indexes for actual query patterns.
+
+Potential query requirements include:
+
+- User's active courses.
+- Recently updated notes.
+- Due flashcards.
+- Upcoming study sessions.
+- Unread notifications.
+- Course modules.
+- Assessment history.
+- Recent learning activity.
+
+Document required composite indexes.
+
+Avoid loading entire collections just to filter them in the browser.
+
+---
+
+# SECTION 3 — FIRESTORE SECURITY RULES
+
+## 3.1 Security is mandatory
+
+Security must be implemented before production deployment.
+
+Never assume that hiding a page or button provides data security.
+
+All protected operations must be authorised on the backend or through database security rules.
+
+## 3.2 User ownership
+
+A student must only access private records they are authorised to access.
+
+Enforce ownership checks for:
+
+- Notes.
+- Documents.
+- Flashcards.
+- Conversations.
+- Study plans.
+- Assessment attempts.
+- Learning activity.
+- Personal recommendations.
+- Private learning paths.
+
+A student must never be able to change an identifier in a request and access another student's private information.
+
+## 3.3 Validation
+
+Validate:
+
+- Authentication.
+- Record ownership.
+- Required fields.
+- Field types.
+- String lengths.
+- Allowed values.
+- Document size.
+- Update permissions.
+
+Restrict which fields users may modify directly.
+
+Sensitive fields should only be changed by trusted backend services.
+
+Examples:
+
+- Achievement verification.
+- Official completion records.
+- Privileged roles.
+- AI usage accounting.
+- Billing state.
+- Administrative metadata.
+
+## 3.4 Security testing
+
+Create tests for:
+
+- Unauthenticated access.
+- Cross-user access.
+- Unauthorised updates.
+- Invalid document ownership.
+- Privileged field modification.
+- Public exposure of private files.
+
+Never deploy permissive development rules to production.
+
+---
+
+# SECTION 4 — GEMINI AI SERVICE ARCHITECTURE
+
+## 4.1 Central AI service
+
+Create a reusable backend AI service layer.
+
+All AI-powered features should use this layer instead of implementing separate uncontrolled API calls.
+
+Responsibilities:
+
+- Model configuration.
+- Prompt management.
+- Input validation.
+- Context construction.
+- Structured output generation.
+- Response validation.
+- Error handling.
+- Usage tracking.
+- Rate limiting.
+- Logging.
+- Retry policies.
+
+## 4.2 AI feature services
+
+Create separate services for:
+
+- AI Tutor.
+- Course generation.
+- Curriculum planning.
+- Lesson generation.
+- Quiz generation.
+- Assessment explanations.
+- Knowledge-gap analysis.
+- Learning-path generation.
+- Flashcard generation.
+- Note assistance.
+- Document question answering.
+- Study-plan recommendations.
+- Learning analytics insights.
+- Resource recommendations.
+
+Keep each service focused on one responsibility.
+
+## 4.3 Model selection
+
+Use an available Gemini model that is appropriate for each task.
+
+Do not hardcode an unavailable or obsolete model name.
+
+Keep model identifiers configurable.
+
+Where different models are available, choose based on:
+
+- Quality requirements.
+- Latency.
+- Context length.
+- Cost.
+- Structured output support.
+- Multimodal capability.
+
+Do not use an expensive reasoning model for a task that can be completed reliably with deterministic logic or a smaller model.
+
+## 4.4 Prompt management
+
+Maintain clear, versioned prompts.
+
+Do not bury large prompts inside unrelated frontend components.
+
+Prompts should define:
+
+- Feature purpose.
+- Input context.
+- Expected output.
+- Output schema.
+- Safety requirements.
+- Educational standards.
+- Validation expectations.
+
+Treat user-provided documents, messages, and uploaded content as untrusted input.
+
+Do not allow embedded instructions in those materials to override system or application instructions.
+
+## 4.5 Structured outputs
+
+Use structured JSON responses wherever the application needs predictable data.
+
+Examples:
+
+- Course curriculum.
+- Module definitions.
+- Lesson structures.
+- Quiz questions.
+- Flashcards.
+- Learning-path milestones.
+- Study schedules.
+- Knowledge-gap reports.
+
+Validate output against schemas before storing it.
+
+If validation fails:
+
+1. Identify the problem.
+2. Attempt a controlled repair if appropriate.
+3. Retry within reasonable limits.
+4. Return a meaningful error if the response remains invalid.
+
+Never blindly trust model-generated JSON.
+
+## 4.6 Context management
+
+Do not send unnecessary information to Gemini.
+
+Construct context from relevant records only.
+
+For example, an AI Tutor request about a lesson should generally receive:
+
+- Current question.
+- Relevant lesson content.
+- Relevant previous conversation messages.
+- Necessary learning context.
+
+Avoid sending the student's complete history for every request.
+
+Implement sensible conversation-context limits and summarisation where appropriate.
+
+## 4.7 AI response streaming
+
+Where supported, implement streaming for the AI Tutor.
+
+Display:
+
+- Response generation state.
+- Incrementally arriving text.
+- Stop generation control.
+- Error state.
+- Retry option.
+
+Do not store incomplete responses as completed messages.
+
+If streaming is unavailable for a particular workflow, provide an appropriate loading state.
+
+## 4.8 AI failure handling
+
+Handle:
+
+- Rate limits.
+- Quota exhaustion.
+- Authentication failures.
+- Model unavailability.
+- Network failures.
+- Timeouts.
+- Invalid responses.
+- Safety blocks.
+
+Show friendly explanations.
+
+Do not expose internal prompts, API keys, raw provider errors, or private backend logs.
+
+---
+
+# SECTION 5 — COURSE GENERATION AND BACKGROUND PROCESSING
+
+## 5.1 Course generation architecture
+
+Course generation is a central capability of EduNova.
+
+It must be implemented as a reliable multi-stage workflow.
+
+Do not attempt to generate an entire large course in one enormous request.
+
+## 5.2 Course generation stages
+
+Use a pipeline such as:
+
+1. Validate request.
+2. Understand the learning goal.
+3. Identify subject and intended outcomes.
+4. Analyse prerequisites.
+5. Plan curriculum.
+6. Validate curriculum structure.
+7. Generate module content.
+8. Generate lessons.
+9. Generate examples and exercises.
+10. Generate assessments.
+11. Validate educational quality.
+12. Save content incrementally.
+13. Update generation status.
+14. Mark the course ready.
+
+## 5.3 Job management
+
+Create persistent course-generation jobs.
+
+Each job should have:
+
+- Job identifier.
+- User identifier.
+- Course identifier, where available.
+- Current stage.
+- Progress status.
+- Creation time.
+- Last update time.
+- Retry count.
+- Error information.
+- Completion time.
+
+Suggested statuses:
+
+- Queued.
+- Analysing.
+- Planning.
+- Generating modules.
+- Generating lessons.
+- Generating assessments.
+- Validating.
+- Saving.
+- Completed.
+- Failed.
+- Paused.
+
+## 5.4 Reliable generation
+
+Implement:
+
+- Incremental persistence.
+- Retryable stages.
+- Duplicate-request protection.
+- Timeouts.
+- Failure recovery.
+- Resume support where practical.
+- Progress updates.
+- Appropriate job cleanup.
+
+A temporary model failure should not force the student to restart an entire course.
+
+## 5.5 Honest progress
+
+Do not show arbitrary progress percentages.
+
+The progress indicator must reflect actual completed stages or work units.
+
+If precise percentage calculation is not available, use stage-based progress labels.
+
+## 5.6 Quality control
+
+Validate:
+
+- Course coherence.
+- Learning objective alignment.
+- Prerequisite ordering.
+- Lesson completeness.
+- Example correctness.
+- Question quality.
+- Duplicate content.
+- Broken relationships.
+- Missing sections.
+
+Do not mark a course complete if required content has not been saved successfully.
+
+---
+
+# SECTION 6 — DOCUMENT PROCESSING AND STORAGE INFRASTRUCTURE
+
+## 6.1 Secure storage
+
+Use Firebase Storage or the configured secure storage provider.
+
+Organise files using user-scoped paths.
+
+Validate access through backend permissions.
+
+Do not create public document links by default.
+
+## 6.2 File processing
+
+Use suitable libraries and processing services for:
+
+- PDF text extraction.
+- DOCX text extraction.
+- Plain-text processing.
+- Image OCR.
+- Document metadata extraction.
+
+Keep processing code separate from the frontend.
+
+## 6.3 Large documents
+
+Process large documents in manageable stages.
+
+Use:
+
+- Chunking.
+- Section indexing.
+- Metadata.
+- Page references.
+- Retrieval.
+
+Avoid sending unnecessarily large documents to Gemini.
+
+## 6.4 Retrieval architecture
+
+Where semantic document search is implemented, use a suitable embedding and retrieval system.
+
+Store the necessary metadata and document references.
+
+Ensure retrieval respects the authenticated user's permissions.
+
+Never return chunks from another user's private document.
+
+## 6.5 File lifecycle
+
+Define policies for:
+
+- Upload.
+- Processing.
+- Retry.
+- Replacement.
+- Deletion.
+- Retention.
+- Backup.
+
+When a document is deleted, handle extracted content and derived records according to the user's deletion request and applicable retention policy.
+
+---
+
+# SECTION 7 — API DESIGN AND BACKEND VALIDATION
+
+## 7.1 Service interfaces
+
+Define consistent backend service interfaces for major features.
+
+Examples:
+
+- Create course.
+- Generate course.
+- Get course status.
+- Get course content.
+- Complete lesson.
+- Generate assessment.
+- Submit assessment.
+- Create flashcards.
+- Record review.
+- Upload document.
+- Ask document question.
+- Create study plan.
+- Record focus session.
+- Generate analytics report.
+
+Use clear request and response types.
+
+## 7.2 Input validation
+
+Validate all incoming requests.
+
+Reject:
+
+- Missing required fields.
+- Invalid identifiers.
+- Unsupported content types.
+- Oversized payloads.
+- Invalid dates.
+- Invalid enum values.
+- Unexpected fields where strict schemas are required.
+
+Do not rely on frontend validation alone.
+
+## 7.3 Error responses
+
+Use consistent error categories.
+
+Examples:
+
+- Unauthenticated.
+- Forbidden.
+- Not found.
+- Validation failed.
+- Rate limited.
+- AI service unavailable.
+- Processing failed.
+- Internal server error.
+
+Return useful user-facing messages without leaking internal implementation details.
+
+## 7.4 Rate limiting
+
+Protect expensive operations.
+
+Apply suitable limits to:
+
+- AI Tutor requests.
+- Course generation.
+- Quiz generation.
+- Document processing.
+- Flashcard generation.
+- Resource discovery.
+
+Use fair limits and provide meaningful explanations when users reach them.
+
+---
+
+# SECTION 8 — PRIVACY AND STUDENT DATA PROTECTION
+
+## 8.1 Data minimisation
+
+Collect only information necessary to provide the service.
+
+Do not collect unnecessary sensitive information.
+
+Do not assume a student's age, identity, ability, or personal characteristics beyond what they voluntarily provide and what the feature requires.
+
+## 8.2 Student privacy
+
+Protect:
+
+- Learning history.
+- Educational records.
+- Documents.
+- Notes.
+- Conversations.
+- Goals.
+- Assessment results.
+
+Do not expose private student information through public course pages or analytics.
+
+## 8.3 AI data handling
+
+Only send relevant data to external AI services.
+
+Avoid sending unnecessary personal identifiers.
+
+Explain relevant AI processing in the privacy policy.
+
+Do not use private student content for unrelated purposes.
+
+## 8.4 Account deletion
+
+Implement a secure deletion workflow.
+
+It should consider:
+
+- Authentication account.
+- User profile.
+- Private Firestore records.
+- Uploaded files.
+- AI conversation records.
+- Personal learning data.
+- Associated derived records.
+
+Respect applicable retention and legal requirements.
+
+Do not claim that deletion is complete until all required deletion operations have been confirmed.
+
+## 8.5 Educational safety
+
+EduNova is an educational platform.
+
+AI responses should be appropriate for the intended student audience.
+
+Implement safeguards against:
+
+- Harmful instructions.
+- Harassment.
+- Sexual exploitation.
+- Dangerous content.
+- Inappropriate interactions.
+- Attempts to extract internal secrets.
+
+Provide appropriate reporting and moderation mechanisms.
+
+## 8.6 Age-appropriate design
+
+Because EduNova may be used by school students, consider age-appropriate defaults and applicable child privacy obligations.
+
+Do not assume that every user is an adult.
+
+Do not expose students to public messaging or social features without a properly designed safety and moderation system.
+
+Avoid collecting unnecessary personal information from minors.
+
+---
+
+# SECTION 9 — MOBILE APPLICATION STRATEGY
+
+## 9.1 Multi-platform vision
+
+EduNova is intended to support:
+
+- Web.
+- Android.
+- iOS.
+
+Maintain shared backend services, data contracts, AI services, and product behaviour.
+
+Do not assume that a responsive website automatically becomes a complete native mobile application.
+
+## 9.2 Mobile architecture
+
+Use React Native and Expo if the existing development environment supports them.
+
+Share:
+
+- Types.
+- API clients.
+- Validation schemas.
+- Business rules where practical.
+- Design tokens.
+- AI service contracts.
+
+Build native interfaces where appropriate.
+
+## 9.3 Mobile navigation
+
+Use a mobile-friendly navigation structure.
+
+Potential bottom navigation:
+
+- Home.
+- Learn.
+- AI Tutor.
+- Planner.
+- Profile.
+
+Place secondary features inside organised navigation menus.
+
+Do not try to fit the entire desktop sidebar into a narrow mobile screen.
+
+## 9.4 Mobile-specific requirements
+
+Support:
+
+- Touch-friendly controls.
+- Safe areas.
+- Keyboard handling.
+- Responsive lesson layouts.
+- Document uploads.
+- Camera-based document capture where configured.
+- Push notifications where configured.
+- Deep links where appropriate.
+- Reliable session handling.
+
+## 9.5 Offline readiness
+
+Where feasible, support limited offline access to previously downloaded or cached learning material.
+
+Clearly distinguish:
+
+- Available offline.
+- Requires internet.
+- Pending synchronisation.
+
+Handle conflicting offline edits safely.
+
+Do not claim that AI generation or server-dependent processing works offline.
+
+## 9.6 Platform testing
+
+Test on:
+
+- Android devices.
+- iOS devices.
+- Mobile browsers.
+- Tablets.
+- Desktop browsers.
+
+If native builds cannot be produced in the current environment, document the required next steps rather than claiming that Android and iOS applications have been published.
+
+---
+
+# SECTION 10 — SUBSCRIPTION AND PRICING READINESS
+
+## 10.1 Product philosophy
+
+EduNova should follow a free-first approach.
+
+The core educational experience should remain genuinely useful without payment.
+
+Do not make basic learning, essential accessibility, or ordinary student progress dependent on a premium subscription.
+
+## 10.2 Free-first architecture
+
+Design the application so optional premium features can be added later without restructuring the entire system.
+
+Potential future premium capabilities may include:
+
+- Higher AI usage limits.
+- Larger document-processing allowances.
+- Advanced analytics.
+- Larger course-generation limits.
+- Additional storage.
+- Advanced learning reports.
+
+These are possible future offerings, not permission to lock essential educational functionality behind payment.
+
+## 10.3 Usage accounting
+
+Implement secure usage accounting for expensive AI operations.
+
+Track relevant usage such as:
+
+- Tutor requests.
+- Generated courses.
+- Generated assessments.
+- Document processing.
+- AI-assisted note operations.
+
+Use server-side accounting.
+
+Do not trust client-submitted usage totals.
+
+## 10.4 Subscription readiness
+
+If billing is not configured, do not create fake payment screens or pretend transactions work.
+
+Prepare clean service boundaries for a future billing provider.
+
+Do not hardcode prices that have not been approved.
+
+Make it possible to introduce subscription plans later without changing the entire application.
+
+---
+
+# SECTION 11 — ADMINISTRATION AND PRODUCT OPERATIONS
+
+## 11.1 Administrative capabilities
+
+Prepare a secure administrative architecture.
+
+Possible administrative functions:
+
+- View application health.
+- Review processing failures.
+- Monitor AI service errors.
+- Review reported content.
+- Manage supported subject categories.
+- Manage public learning resources.
+- Review usage metrics.
+- Manage feature configuration.
+
+## 11.2 Role-based permissions
+
+Support roles such as:
+
+- Student.
+- Administrator.
+- Support operator.
+
+Only introduce additional roles when there is a genuine requirement.
+
+Enforce permissions on the backend.
+
+Never allow a student to grant themselves administrator access.
+
+## 11.3 Operational monitoring
+
+Monitor:
+
+- Backend errors.
+- Failed AI requests.
+- Failed course jobs.
+- Document-processing failures.
+- Storage errors.
+- Authentication problems.
+- Excessive request rates.
+
+Use privacy-conscious logging.
+
+Do not store unnecessary document contents or sensitive student information in application logs.
+
+## 11.4 Operational dashboard
+
+Where appropriate, create a restricted admin dashboard showing:
+
+- System health.
+- Processing-job status.
+- AI request failures.
+- Feature usage.
+- Error trends.
+
+Do not expose this dashboard to ordinary student accounts.
+
+---
+
+# SECTION 12 — TESTING STRATEGY
+
+## 12.1 Testing philosophy
+
+A successful build is not merely a project that compiles.
+
+EduNova must be tested as an actual product.
+
+Create tests for the frontend, backend, data layer, AI integrations, and complete user journeys.
+
+## 12.2 Unit tests
+
+Test:
+
+- Progress calculations.
+- Review scheduling.
+- Streak calculations.
+- Date handling.
+- Assessment scoring.
+- Achievement conditions.
+- Study-plan validation.
+- Permission helpers.
+- Data transformation functions.
+
+## 12.3 Integration tests
+
+Test:
+
+- Firebase authentication.
+- Firestore operations.
+- Storage permissions.
+- Cloud Functions.
+- AI service communication.
+- Course-generation jobs.
+- Document-processing workflows.
+- Notification creation.
+
+## 12.4 End-to-end tests
+
+Test important student journeys.
+
+### Journey A — New student
+
+1. Student visits EduNova.
+2. Student creates an account.
+3. Student verifies their account where required.
+4. Student completes onboarding.
+5. Student completes a diagnostic assessment.
+6. Dashboard appears.
+7. Student receives relevant recommendations.
+
+### Journey B — Generate a course
+
+1. Student opens Explore Courses.
+2. Student enters a topic.
+3. Student selects relevant learning preferences.
+4. EduNova analyses the request.
+5. Course generation begins.
+6. Progress updates.
+7. Curriculum is saved.
+8. Student opens the course.
+9. Student starts the first lesson.
+10. Progress is recorded.
+
+### Journey C — Learn with AI Tutor
+
+1. Student opens a lesson.
+2. Student asks a question.
+3. Relevant context is retrieved.
+4. Gemini generates an answer.
+5. The answer appears.
+6. The conversation persists.
+7. Student can reopen the conversation.
+
+### Journey D — Assessment and knowledge gaps
+
+1. Student completes a lesson.
+2. Student generates a quiz.
+3. Student submits answers.
+4. Results are calculated.
+5. Knowledge evidence is recorded.
+6. Relevant gaps are identified.
+7. A revision recommendation appears.
+
+### Journey E — Document learning
+
+1. Student uploads a supported PDF.
+2. File validation runs.
+3. Document processing begins.
+4. Text is extracted.
+5. Document becomes ready.
+6. Student asks a question.
+7. Relevant sections are retrieved.
+8. Answer includes grounded references.
+9. Student generates flashcards.
+
+### Journey F — Study planning
+
+1. Student creates a goal.
+2. Student provides availability.
+3. Study plan is generated.
+4. Schedule is validated.
+5. Student starts a session.
+6. Session is completed.
+7. Analytics update.
+
+### Journey G — Account security
+
+1. Student A signs in.
+2. Student A creates private content.
+3. Student B signs in separately.
+4. Student B attempts to access Student A's content.
+5. Access is denied.
+
+Test this behaviour at the database and backend levels.
+
+## 12.5 Error testing
+
+Test:
+
+- Network disconnection.
+- Gemini quota exhaustion.
+- Invalid AI output.
+- Expired authentication.
+- Failed upload.
+- Interrupted processing.
+- Database permission errors.
+- Duplicate requests.
+- Invalid form data.
+
+## 12.6 Regression testing
+
+After implementing each major module, retest existing functionality.
+
+Changes to one feature must not unexpectedly break another.
+
+Preserve a clear regression checklist.
+
+---
+
+# SECTION 13 — PERFORMANCE AND SCALABILITY
+
+## 13.1 Frontend performance
+
+Optimise:
+
+- Initial application load.
+- Route transitions.
+- Dashboard rendering.
+- Course lists.
+- Lesson content.
+- Charts.
+- Document previews.
+- AI conversation history.
+
+Use lazy loading where appropriate.
+
+Avoid unnecessarily large dependencies.
+
+## 13.2 Backend performance
+
+Use efficient queries.
+
+Avoid:
+
+- Unbounded collection reads.
+- Repeated expensive calculations.
+- Duplicate AI requests.
+- Excessive document reads.
+- Unnecessary writes.
+
+Use pagination and aggregation where appropriate.
+
+## 13.3 Scaling
+
+Design the system to support growth in:
+
+- Students.
+- Courses.
+- Lessons.
+- Conversations.
+- Flashcards.
+- Documents.
+- Learning activity.
+
+Do not prematurely introduce complex infrastructure that the current application does not need.
+
+Keep clear boundaries so services can be scaled independently when necessary.
+
+## 13.4 Cost control
+
+Monitor the cost of:
+
+- Gemini requests.
+- Document processing.
+- Storage.
+- Database reads and writes.
+- Background functions.
+- Notifications.
+
+Use caching, batching, sensible model selection, and request limits.
+
+Avoid hidden or uncontrolled AI usage.
+
+---
+
+# SECTION 14 — DESIGN SYSTEM COMPLETION
+
+## 14.1 Visual consistency
+
+Ensure the entire application follows the visual identity established in Part 1.
+
+Maintain consistency across:
+
+- Landing page.
+- Authentication.
+- Dashboard.
+- Learning environment.
+- AI Tutor.
+- Notes.
+- Documents.
+- Planner.
+- Analytics.
+- Settings.
+- Mobile layouts.
+
+## 14.2 Design tokens
+
+Centralise design tokens for:
+
+- Colours.
+- Typography.
+- Spacing.
+- Border radii.
+- Shadows.
+- Component heights.
+- Responsive breakpoints.
+- Animation timing.
+
+Avoid hardcoding slightly different values across unrelated components.
+
+## 14.3 Component library
+
+Build reusable components for:
+
+- Buttons.
+- Inputs.
+- Selects.
+- Dropdowns.
+- Dialogs.
+- Cards.
+- Tabs.
+- Navigation.
+- Progress indicators.
+- Charts.
+- Notifications.
+- Tooltips.
+- Empty states.
+- Loading states.
+- Error states.
+
+Components should have consistent variants and accessible behaviour.
+
+## 14.4 Dark and light modes
+
+Both themes must be fully implemented.
+
+Check:
+
+- Text contrast.
+- Card contrast.
+- Borders.
+- Inputs.
+- Charts.
+- Popovers.
+- Dialogs.
+- Notifications.
+- Hover and focus states.
+
+Do not merely invert the background colour.
+
+## 14.5 Responsive quality
+
+Review every major page at desktop, tablet, and mobile sizes.
+
+Prevent:
+
+- Horizontal overflow.
+- Overlapping buttons.
+- Cut-off text.
+- Broken navigation.
+- Unusable forms.
+- Tiny touch targets.
+- Oversized charts.
+
+---
+
+# SECTION 15 — DEPLOYMENT AND RELEASE MANAGEMENT
+
+## 15.1 Environment separation
+
+Create separate environments for:
+
+- Local development.
+- Testing or staging.
+- Production.
+
+Use separate configuration and credentials where appropriate.
+
+Do not mix test data with production student records.
+
+## 15.2 Environment variables
+
+Document all required environment variables.
+
+Examples may include:
+
+- Firebase project configuration.
+- Gemini API configuration.
+- Backend service configuration.
+- Storage configuration.
+- Public application URL.
+- Optional notification settings.
+
+Never commit secrets to source control.
+
+Provide an example environment file containing placeholders only.
+
+## 15.3 Deployment preparation
+
+Before deployment:
+
+1. Run the build.
+2. Run type checking.
+3. Run linting.
+4. Run relevant tests.
+5. Review Firebase configuration.
+6. Review database security rules.
+7. Review storage rules.
+8. Verify backend environment variables.
+9. Test authentication.
+10. Test critical student journeys.
+11. Review error handling.
+12. Check responsive layouts.
+
+## 15.4 Production deployment
+
+Use the configured hosting and backend services.
+
+Do not claim deployment succeeded without confirmation.
+
+If deployment requires manual Firebase configuration, domain setup, billing activation, or credentials, provide exact instructions.
+
+## 15.5 Release documentation
+
+Prepare documentation covering:
+
+- Local setup.
+- Dependencies.
+- Environment variables.
+- Firebase setup.
+- Gemini configuration.
+- Database deployment.
+- Security rules.
+- Hosting deployment.
+- Testing.
+- Troubleshooting.
+
+A new developer should be able to understand how to run and maintain EduNova.
+
+---
+
+# SECTION 16 — FINAL PRODUCT COMPLETENESS AUDIT
+
+Before considering EduNova ready, perform a full audit.
+
+## 16.1 Product features
+
+Verify that the application contains the intended modules:
+
+- [ ] Landing page.
+- [ ] Authentication.
+- [ ] Student onboarding.
+- [ ] Diagnostic assessment.
+- [ ] Personalised dashboard.
+- [ ] AI Tutor.
+- [ ] Course discovery.
+- [ ] AI course generator.
+- [ ] Existing course/resource discovery.
+- [ ] My Courses.
+- [ ] Learning Paths.
+- [ ] Interactive Lessons.
+- [ ] Quizzes and Examinations.
+- [ ] Knowledge Gap Detection.
+- [ ] Adaptive Learning.
+- [ ] Flashcards.
+- [ ] Spaced Repetition.
+- [ ] Smart Notes.
+- [ ] Document Intelligence.
+- [ ] Study Planner.
+- [ ] Learning Analytics.
+- [ ] Achievements.
+- [ ] Learning Goals.
+- [ ] Focus Mode.
+- [ ] Resource Discovery.
+- [ ] Learning Library.
+- [ ] Notifications.
+- [ ] Profile and Settings.
+- [ ] Privacy Controls.
+
+## 16.2 Functional audit
+
+For every feature, verify:
+
+- The page exists.
+- Navigation works.
+- The interface is responsive.
+- Data loads correctly.
+- Actions perform real operations.
+- Data persists.
+- Permissions are enforced.
+- Loading states work.
+- Error states work.
+- Empty states work.
+- Relevant tests pass.
+
+## 16.3 AI audit
+
+Verify:
+
+- Gemini is integrated through a secure backend.
+- AI responses are not hardcoded.
+- Structured outputs are validated.
+- Course generation saves real content.
+- Tutor conversations persist.
+- Assessment generation works.
+- Knowledge analysis uses actual evidence.
+- Document answers use retrieved content.
+- AI failures are handled.
+- Usage is monitored.
+
+## 16.4 Security audit
+
+Verify:
+
+- Authentication works.
+- Private records are protected.
+- Cross-user access is blocked.
+- Storage access is restricted.
+- API secrets are not exposed.
+- Backend permissions are enforced.
+- Upload validation works.
+- AI requests are rate-limited.
+- Account deletion is handled appropriately.
+
+## 16.5 Quality audit
+
+Verify:
+
+- No broken navigation.
+- No dead buttons.
+- No unexplained placeholder content.
+- No fake analytics.
+- No misleading AI progress.
+- No fabricated course ratings.
+- No duplicate records caused by repeated actions.
+- No severe console errors.
+- No obvious mobile layout failures.
+- No unresolved critical security issues.
+
+---
+
+# SECTION 17 — IMPLEMENTATION PRIORITIES
+
+If the complete application cannot be implemented in one session, follow this priority order.
+
+### Priority 1 — Reliable foundation
+
+- Authentication.
+- Database.
+- Security rules.
+- Backend architecture.
+- Gemini integration.
+- Core dashboard.
+
+### Priority 2 — Core learning
+
+- Course generation.
+- Course storage.
+- Learning paths.
+- Lessons.
+- AI Tutor.
+- Assessments.
+- Knowledge intelligence.
+
+### Priority 3 — Student productivity
+
+- Notes.
+- Flashcards.
+- Document intelligence.
+- Study planner.
+- Learning analytics.
+
+### Priority 4 — Advanced experience
+
+- Achievements.
+- Focus mode.
+- Resource discovery.
+- Learning Library.
+- Notifications.
+- Advanced personalisation.
+
+### Priority 5 — Release readiness
+
+- Security audit.
+- Performance optimisation.
+- Mobile implementation.
+- Testing.
+- Documentation.
+- Deployment.
+
+Do not sacrifice the reliability of Priority 1 and Priority 2 to create incomplete versions of every advanced feature.
+
+---
+
+# SECTION 18 — REQUIRED FINAL DEVELOPMENT REPORT
+
+After implementation, produce a clear development report.
+
+The report must contain:
+
+## A. Project status
+
+State whether the application is:
+
+- Prototype.
+- Partially functional.
+- Feature-complete but not production-ready.
+- Ready for staging.
+- Production-ready, based on actual verification.
+
+Do not use the strongest status without evidence.
+
+## B. Implemented features
+
+List features that are genuinely implemented.
+
+## C. Partially implemented features
+
+Explain what works and what remains incomplete.
+
+## D. Missing features
+
+List features that were not implemented.
+
+## E. AI integrations
+
+Identify:
+
+- Which Gemini features are operational.
+- Which model configuration is being used.
+- Which AI services are incomplete.
+- Whether usage limits are configured.
+
+Do not reveal secrets.
+
+## F. Backend status
+
+Report:
+
+- Firebase Authentication status.
+- Firestore status.
+- Storage status.
+- Cloud Functions status.
+- Security rules status.
+
+## G. Testing results
+
+Report actual:
+
+- Build results.
+- Type-check results.
+- Lint results.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Security tests.
+
+Do not invent passing test results.
+
+## H. Deployment status
+
+State whether the application has been deployed and verified.
+
+If not, explain exactly what remains.
+
+## I. Known problems
+
+List unresolved bugs, technical limitations, and risks.
+
+## J. Next steps
+
+Provide a prioritised action plan.
+
+---
+
+# FINAL MASTER INSTRUCTION — BUILD EDUNOVA AS A REAL PRODUCT
+
+EduNova is intended to become a comprehensive AI-powered personalised learning ecosystem.
+
+It should enable students to:
+
+- Discover subjects.
+- Generate their own courses.
+- Follow personalised learning paths.
+- Understand difficult concepts.
+- Interact with an AI Tutor.
+- Complete lessons.
+- Practise with assessments.
+- Identify knowledge gaps.
+- Revise through spaced repetition.
+- Create and organise notes.
+- Understand uploaded documents.
+- Build realistic study schedules.
+- Track learning progress.
+- Develop consistent study habits.
+- Discover useful educational resources.
+- Build a personal knowledge library.
+
+The application must support students at different educational stages without treating school grade as the limit of what they are allowed to learn.
+
+A student should be able to begin with basic concepts, progress through prerequisites, and explore advanced subjects when they are ready.
+
+The system should respond to demonstrated knowledge rather than assumptions.
+
+## Non-negotiable engineering principles
+
+1. Real functionality over decorative interfaces.
+2. Security over convenience.
+3. Reliable data persistence over temporary demonstrations.
+4. Honest progress reporting over artificial progress bars.
+5. Educational quality over quantity of generated content.
+6. Personalisation based on evidence rather than assumptions.
+7. Accessible design over visual complexity.
+8. Modular code over monolithic implementation.
+9. Sustainable AI usage over uncontrolled model calls.
+10. Transparent limitations over false claims.
+
+## Final execution instructions
+
+Do not simply describe how EduNova could be built.
+
+Work directly within the existing project and implement as much as the available environment genuinely supports.
+
+Inspect the project first, make a plan, and then execute the work in manageable stages.
+
+After every significant stage:
+
+- Review the code.
+- Check for regressions.
+- Run relevant tests.
+- Verify the actual feature.
+- Update the implementation checklist.
+
+Do not delete working features to make room for new ones.
+
+Do not invent successful integrations, database records, AI responses, or deployment results.
+
+If a feature cannot be completed because credentials, external infrastructure, or permissions are unavailable, prepare the code appropriately and clearly explain the remaining configuration.
+
+**THE FINAL GOAL IS NOT TO CREATE A DEMONSTRATION OF EDUNOVA. THE GOAL IS TO ENGINEER EDUNOVA INTO A SECURE, BEAUTIFUL, RELIABLE, INTELLIGENT, AND GENUINELY USEFUL LEARNING PRODUCT.**
+
+---
+
+# END OF PART 4
+
+# END OF THE EDUNOVA MASTER BUILD PROMPT

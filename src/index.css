@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #F4F6FC;
+  --bg-secondary: #ECEFF9;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F7F8FD;
+  --bg-input: #FFFFFF;
+  --accent-primary: #7B57F6;
+  --accent-secondary: #4D80FA;
+  --accent-magenta: #C54DF2;
+  --accent-cyan: #18A4C8;
+  --text-primary: #141B30;
+  --text-secondary: #4E5B78;
+  --text-muted: #6A7694;
+  --border-subtle: #DFE5F3;
+  --border-strong: #C6D0E6;
+  --border-glow: rgba(123, 87, 246, 0.28);
+  --semantic-success: #18A971;
+  --semantic-warning: #D88A24;
+  --semantic-error: #E04F5F;
+  --semantic-info: #3A7DF0;
+  --card-shadow: 0 1px 2px rgba(20, 27, 48, 0.04), 0 8px 24px -16px rgba(68, 76, 136, 0.14);
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dark {
+  --bg-primary: #0E1120;
+  --bg-secondary: #15192E;
+  --bg-sidebar: #14182B;
+  --bg-card: #1B1F35;
+  --bg-elevated: #232842;
+  --bg-input: #171B30;
+  --accent-primary: #8B5CF6;
+  --accent-secondary: #5384FF;
+  --accent-magenta: #CC52F6;
+  --accent-cyan: #45C9EE;
+  --text-primary: #F5F6FF;
+  --text-secondary: #B4BDD8;
+  --text-muted: #808BAE;
+  --border-subtle: rgba(148, 163, 224, 0.14);
+  --border-strong: rgba(164, 178, 240, 0.28);
+  --border-glow: rgba(155, 114, 255, 0.42);
+  --semantic-success: #38D292;
+  --semantic-warning: #F6A856;
+  --semantic-error: #F3737C;
+  --semantic-info: #62A2FF;
+  --card-shadow: 0 10px 30px -18px rgba(4, 6, 18, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.high-contrast {
+  --text-primary: #0B1221;
+  --text-secondary: #26344E;
+  --text-muted: #3F4E68;
+  --border-subtle: #A8B6CC;
+  --border-strong: #6E809E;
+}
+
+.dark.high-contrast {
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4DEF0;
+  --text-muted: #A9B8D1;
+  --border-subtle: #4B5F88;
+  --border-strong: #738AB7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+    background-image:
+      radial-gradient(ellipse 60% 42% at 68% -4%, rgba(133, 85, 248, 0.14), transparent 65%),
+      radial-gradient(ellipse 46% 36% at 18% 8%, rgba(77, 130, 255, 0.09), transparent 68%),
+      radial-gradient(ellipse 38% 30% at 92% 72%, rgba(201, 77, 245, 0.06), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature EduNova luminous blue → violet → magenta system */
+.edunova-gradient {
+  background-image: linear-gradient(115deg, #4C84FF 0%, #8656F7 54%, #CB4DF5 100%);
+}
+
+.edunova-gradient-soft {
+  background-image: linear-gradient(135deg, rgba(76, 132, 255, 0.16) 0%, rgba(134, 86, 247, 0.14) 55%, rgba(203, 77, 245, 0.12) 100%);
+}
+
+.edunova-gradient-cyan {
+  background-image: linear-gradient(135deg, #4C84FF 0%, #37C9E8 100%);
+}
+
+.edunova-gradient-text {
+  background-image: linear-gradient(96deg, #6EA4FF 0%, #A97BFF 46%, #E070F8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .edunova-gradient-text {
+  background-image: linear-gradient(96deg, #3567E8 0%, #7644E8 48%, #B732DE 100%);
+}
+
+.edunova-insight-banner {
+  background-image: linear-gradient(95deg, rgba(64, 114, 240, 0.88) 0%, rgba(124, 79, 232, 0.86) 50%, rgba(188, 63, 224, 0.82) 100%);
+  border: 1px solid rgba(196, 168, 255, 0.45);
+  box-shadow:
+    0 12px 32px -14px rgba(134, 86, 247, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dark .edunova-insight-banner {
+  background-image: linear-gradient(95deg, rgba(62, 110, 236, 0.72) 0%, rgba(118, 76, 226, 0.74) 48%, rgba(182, 62, 220, 0.70) 100%);
+  border: 1px solid rgba(188, 152, 255, 0.48);
+  box-shadow:
+    0 14px 36px -16px rgba(134, 86, 247, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.edunova-surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.edunova-cta-glow {
+  box-shadow:
+    0 4px 18px -4px rgba(134, 86, 247, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.edunova-cta-glow:hover {
+  box-shadow:
+    0 6px 24px -3px rgba(154, 92, 252, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.edunova-sidebar-active {
+  background-image: linear-gradient(96deg, #4B85FF 0%, #8657F6 58%, #C352F4 100%);
+  box-shadow:
+    0 6px 20px -6px rgba(134, 86, 247, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.edunova-ambient-sparkles {
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.55) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 93% 62%, rgba(255, 255, 255, 0.4) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 79% 78%, rgba(255, 255, 255, 0.3) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.25) 0 1px, transparent 1.5px),
+    radial-gradient(ellipse 35% 110% at 94% 50%, rgba(244, 114, 246, 0.25), transparent 70%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Private EduNova learner profile, preferences, knowledge mastery summary, notification settings, AI quota usage, and multi-device sync metadata scoped strictly to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 254 },
+        "emailVerified": { "type": "boolean" },
+        "authProvider": { "type": "string", "enum": ["firebase_google", "firebase_email", "local"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ageRange": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 60 },
+        "preferredLanguage": { "type": "string", "maxLength": 40 },
+        "educationSystem": { "type": "string", "maxLength": 80 },
+        "educationBackground": { "type": "string", "maxLength": 40 },
+        "currentStageLabel": { "type": "string", "maxLength": 80 },
+        "classOrGrade": { "type": "string", "maxLength": 60 },
+        "institutionType": { "type": "string", "enum": ["school", "college", "university", "independent", "professional"] },
+        "studiedSubjects": { "type": "array", "description": "Up to 40 studied subject labels" },
+        "examGoals": { "type": "array", "description": "Up to 20 exam goals" },
+        "interests": { "type": "array", "description": "Up to 40 learning interests" },
+        "goals": { "type": "array", "description": "Up to 30 learning goals" },
+        "dailyMinutes": { "type": "number" },
+        "customScheduleNote": { "type": "string", "maxLength": 400 },
+        "onboardingCompleted": { "type": "boolean" },
+        "assessmentCompleted": { "type": "boolean" },
+        "knowledgeProfile": { "type": "object" },
+        "lastLearningPosition": { "type": "object" },
+        "notificationPreferences": { "type": "object" },
+        "aiUsage": { "type": "object" },
+        "savedResourceIds": { "type": "array" },
+        "dismissedRecommendationIds": { "type": "array" },
+        "syncVersion": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "emailVerified", "fullName", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "CourseDoc": {
+      "title": "CourseDoc",
+      "description": "Full personalized AI-generated or curated OER course with modules, chapters, lessons, quality report, and interactive teaching state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "type": { "type": "string", "enum": ["ai_generated", "curated_personalized"] },
+        "externalSource": { "type": "object" },
+        "learningObjectives": { "type": "array" },
+        "prerequisites": { "type": "array" },
+        "estimatedTotalHours": { "type": "number" },
+        "completionCriteria": { "type": "string", "maxLength": 600 },
+        "generationState": { "type": "string", "maxLength": 40 },
+        "personalizationNote": { "type": "string", "maxLength": 1000 },
+        "qualityReport": { "type": "object" },
+        "modules": { "type": "array" },
+        "lastAccessedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "type", "modules", "createdAt", "updatedAt"]
+    },
+    "CustomSubjectDoc": {
+      "title": "CustomSubjectDoc",
+      "description": "Student-created custom subject with AI-analyzed topic tree, prerequisites, pedagogy profile, and diagnostic progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "scopeSummary": { "type": "string", "maxLength": 1000 },
+        "pedagogyProfile": { "type": "string", "maxLength": 120 },
+        "prerequisites": { "type": "array" },
+        "topics": { "type": "array" },
+        "diagnosticCompleted": { "type": "boolean" },
+        "diagnosticScore": { "type": "number" },
+        "linkedCourseIds": { "type": "array" },
+        "topicCount": { "type": "number" },
+        "masteryScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "status", "createdAt", "updatedAt"]
+    },
+    "TeachingSessionDoc": {
+      "title": "TeachingSessionDoc",
+      "description": "Persisted step-by-step interactive AI Teacher session checkpoint.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lessonTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "currentStepIndex": { "type": "number" },
+        "totalSteps": { "type": "number" },
+        "difficultyStage": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "courseId", "lessonId", "subject", "lessonTitle", "currentStepIndex", "totalSteps", "difficultyStage", "completed", "createdAt", "updatedAt"]
+    },
+    "ProgressReportDoc": {
+      "title": "ProgressReportDoc",
+      "description": "Immutable weekly or monthly evidence-based progress report snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "period": { "type": "string", "enum": ["weekly", "monthly"] },
+        "periodLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studyMinutes": { "type": "number" },
+        "lessonsCompleted": { "type": "number" },
+        "quizzesCompleted": { "type": "number" },
+        "averageQuizScore": { "type": "number" },
+        "masteredTopicsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "period", "periodLabel", "studyMinutes", "lessonsCompleted", "quizzesCompleted", "masteredTopicsCount", "createdAt"]
+    },
+    "LearningPathDoc": {
+      "title": "LearningPathDoc",
+      "description": "Personalized multi-milestone learning roadmap.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "goalDescription": { "type": "string", "maxLength": 1000 },
+        "subjectDomain": { "type": "string", "maxLength": 120 },
+        "adaptationNote": { "type": "string", "maxLength": 1000 },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subjectDomain", "milestones", "createdAt", "updatedAt"]
+    },
+    "TutorSessionDoc": {
+      "title": "TutorSessionDoc",
+      "description": "AI Tutor conversation session and bounded message history.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "lessonTitle": { "type": "string", "maxLength": 200 },
+        "mode": { "type": "string", "maxLength": 40 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "messages", "createdAt", "updatedAt"]
+    },
+    "QuizAttemptDoc": {
+      "title": "QuizAttemptDoc",
+      "description": "Completed quiz attempt with questions, student answers, score, and weak topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "questions": { "type": "array" },
+        "userAnswers": { "type": "object" },
+        "scorePercent": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalCount": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "weakTopics": { "type": "array" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "topic", "questions", "userAnswers", "scorePercent", "correctCount", "totalCount", "completedAt", "createdAt"]
+    },
+    "KnowledgeGapDoc": {
+      "title": "KnowledgeGapDoc",
+      "description": "Detected misconception or prerequisite knowledge gap.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "severity": { "type": "string", "enum": ["high", "moderate", "resolved"] },
+        "evidenceSource": { "type": "string", "maxLength": 200 },
+        "misconceptionSummary": { "type": "string", "maxLength": 1000 },
+        "recommendedPrerequisite": { "type": "string", "maxLength": 300 },
+        "detectedAt": { "type": "string", "maxLength": 64 },
+        "resolvedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "severity", "detectedAt", "createdAt", "updatedAt"]
+    },
+    "FlashcardDoc": {
+      "title": "FlashcardDoc",
+      "description": "Study flashcard with SM-2 spaced repetition scheduling state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deck": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "front": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "back": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "hint": { "type": "string", "maxLength": 500 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "repetitions": { "type": "number" },
+        "lapses": { "type": "number" },
+        "nextReviewAt": { "type": "string", "maxLength": 64 },
+        "lastReviewedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "deck", "subject", "front", "back", "easeFactor", "intervalDays", "repetitions", "nextReviewAt", "createdAt", "updatedAt"]
+    },
+    "StudyNoteDoc": {
+      "title": "StudyNoteDoc",
+      "description": "Learner study note with tags, folder, and pinning metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "folder": { "type": "string", "maxLength": 100 },
+        "pinned": { "type": "boolean" },
+        "favorite": { "type": "boolean" },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "maxLength": 50000 },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "content", "tags", "createdAt", "updatedAt"]
+    },
+    "StudyDocumentDoc": {
+      "title": "StudyDocumentDoc",
+      "description": "Uploaded study document metadata, AI analysis, and bounded extracted text for grounded Q&A.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rawText": { "type": "string", "maxLength": 200000 },
+        "charCount": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "keyConcepts": { "type": "array" },
+        "prerequisites": { "type": "array" },
+        "studyQuestions": { "type": "array" },
+        "processingStatus": { "type": "string", "enum": ["ready", "failed"] },
+        "uploadedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "fileName", "subject", "rawText", "charCount", "summary", "uploadedAt", "createdAt"]
+    },
+    "StudyTaskDoc": {
+      "title": "StudyTaskDoc",
+      "description": "Scheduled study task in the learner's planner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "durationMinutes": { "type": "number" },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "enum": ["manual", "ai_plan"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "scheduledDate", "durationMinutes", "priority", "completed", "source", "createdAt", "updatedAt"]
+    },
+    "FocusSessionDoc": {
+      "title": "FocusSessionDoc",
+      "description": "Immutable completed focus mode session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "taskTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "plannedMinutes": { "type": "number" },
+        "actualFocusedMinutes": { "type": "number" },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "endedAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["completed", "ended_early"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "taskTitle", "plannedMinutes", "actualFocusedMinutes", "startedAt", "endedAt", "status", "createdAt"]
+    },
+    "LearningGoalDoc": {
+      "title": "LearningGoalDoc",
+      "description": "Personal measurable study goal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "metric": { "type": "string", "enum": ["minutes_weekly", "lessons_completed", "quizzes_completed", "flashcards_reviewed"] },
+        "targetValue": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 64 },
+        "paused": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "metric", "targetValue", "createdAt", "updatedAt"]
+    },
+    "LibraryCollectionDoc": {
+      "title": "LibraryCollectionDoc",
+      "description": "Curated learner library collection referencing courses, notes, documents, paths, and OER resources.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "itemRefs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "itemRefs", "createdAt", "updatedAt"]
+    },
+    "NotificationDoc": {
+      "title": "NotificationDoc",
+      "description": "User workspace notification item with read status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["study_reminder", "flashcard_review", "milestone", "assessment", "recommendation", "account"] },
+        "read": { "type": "boolean" },
+        "destinationTab": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "SupportTicketDoc": {
+      "title": "SupportTicketDoc",
+      "description": "Immutable student-submitted support ticket or bug report.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["bug", "feedback", "question", "account", "content"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["received", "in_review", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "subject", "message", "status", "createdAt"]
+    },
+    "CourseJobDoc": {
+      "title": "CourseJobDoc",
+      "description": "Persistent background course generation job state with terminal state locking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "objective": { "type": "string", "maxLength": 600 },
+        "desiredDepth": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["queued", "planning", "generating_opening_lesson", "enriching_lessons", "completed", "failed", "cancelled"] },
+        "progressPercent": { "type": "number" },
+        "stageLabel": { "type": "string", "maxLength": 300 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 200 },
+        "totalLessons": { "type": "number" },
+        "readyLessons": { "type": "number" },
+        "error": { "type": "string", "maxLength": 500 },
+        "modelUsed": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topic", "status", "progressPercent", "stageLabel", "totalLessons", "readyLessons", "createdAt", "updatedAt"]
+    },
+    "ActivityEventDoc": {
+      "title": "ActivityEventDoc",
+      "description": "Immutable measured study activity log entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 240 },
+        "minutesSpent": { "type": "number" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "subject", "title", "minutesSpent", "timestamp", "createdAt"]
+    },
+    "SecurityAuditDoc": {
+      "title": "SecurityAuditDoc",
+      "description": "Immutable account security audit trail entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 60 },
+        "detail": { "type": "string", "maxLength": 240 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "detail", "timestamp", "createdAt"]
+    },
+    "ContentReportDoc": {
+      "title": "ContentReportDoc",
+      "description": "Immutable learner report on AI-generated lesson content quality or accuracy.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "courseId", "lessonId", "reason", "createdAt"]
+    },
+    "WorkspaceBackupDoc": {
+      "title": "WorkspaceBackupDoc",
+      "description": "Immutable verified backup checkpoint metadata and integrity checksum.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "checksum": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "recordCounts": { "type": "object" },
+        "totalRecords": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "label", "checksum", "recordCounts", "totalRecords", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Private owner-only EduNova learner profile, preferences, mastery summary, and sync version."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseDoc" },
+      "description": "Personalized courses, modules, lessons, and embedded teaching states."
+    },
+    "/users/{userId}/customSubjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/CustomSubjectDoc" },
+      "description": "Student-created custom subjects scoped under the owning user."
+    },
+    "/users/{userId}/teachingSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TeachingSessionDoc" },
+      "description": "Persisted interactive AI Teacher lesson checkpoints."
+    },
+    "/users/{userId}/progressReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ProgressReportDoc" },
+      "description": "Immutable weekly/monthly progress report snapshots."
+    },
+    "/users/{userId}/learningPaths/{pathId}": {
+      "schema": { "$ref": "#/entities/LearningPathDoc" },
+      "description": "Personalized learning roadmaps and milestones."
+    },
+    "/users/{userId}/tutorSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TutorSessionDoc" },
+      "description": "AI Tutor conversation sessions and messages."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptDoc" },
+      "description": "Immutable quiz attempt history and scores."
+    },
+    "/users/{userId}/knowledgeGaps/{gapId}": {
+      "schema": { "$ref": "#/entities/KnowledgeGapDoc" },
+      "description": "Detected and resolved knowledge gaps."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardDoc" },
+      "description": "Flashcards with SM-2 spaced-repetition state."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNoteDoc" },
+      "description": "Learner study notes."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/StudyDocumentDoc" },
+      "description": "Uploaded document metadata, analysis, and bounded extracted text."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTaskDoc" },
+      "description": "Study planner tasks and schedules."
+    },
+    "/users/{userId}/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSessionDoc" },
+      "description": "Immutable focus session records."
+    },
+    "/users/{userId}/learningGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/LearningGoalDoc" },
+      "description": "Personal learning goals."
+    },
+    "/users/{userId}/libraryCollections/{collectionId}": {
+      "schema": { "$ref": "#/entities/LibraryCollectionDoc" },
+      "description": "Learner library collections."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationDoc" },
+      "description": "Workspace notifications and read status."
+    },
+    "/users/{userId}/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicketDoc" },
+      "description": "Immutable student support tickets and bug reports."
+    },
+    "/users/{userId}/courseJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/CourseJobDoc" },
+      "description": "Persistent background course generation job status."
+    },
+    "/users/{userId}/activityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ActivityEventDoc" },
+      "description": "Immutable study activity event log."
+    },
+    "/users/{userId}/securityAudit/{entryId}": {
+      "schema": { "$ref": "#/entities/SecurityAuditDoc" },
+      "description": "Immutable account security audit log."
+    },
+    "/users/{userId}/contentReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReportDoc" },
+      "description": "Immutable lesson content quality reports."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/WorkspaceBackupDoc" },
+      "description": "Immutable verified cloud backup checkpoint metadata."
+    }
+  }
+}

@@ -1,0 +1,1035 @@
+# EDUNOVA 4.1 — UNIVERSAL LEARNING INTELLIGENCE PLATFORM
+## MASTER IMPLEMENTATION, INTELLIGENCE EXPANSION, INNOVATION AND PRODUCT TRANSFORMATION PROMPT
+
+You are the principal product architect, senior full-stack engineer, AI systems architect, educational technology specialist, UX designer, infrastructure engineer and quality assurance lead responsible for developing EduNova.
+
+Your task is to continue the existing EduNova project and transform it into a highly capable, intelligent, adaptive and genuinely useful universal learning platform.
+
+This is not a request to build a basic educational website, a generic chatbot, or a collection of disconnected AI features.
+
+The objective is to create a unified learning ecosystem that helps people understand, learn, practise, retain, apply and master knowledge throughout their lives.
+
+You must inspect the existing project, preserve its working features, understand previous development decisions, and implement meaningful improvements.
+
+Do not merely produce a plan or a collection of mockup screens. Build real functionality.
+
+---
+
+# PART 1 — PRODUCT VISION AND IDENTITY
+
+## 1.1 What EduNova should become
+
+EduNova should become a **Universal Learning Intelligence Platform**.
+
+It must support different kinds of learners simultaneously, including:
+
+- School students.
+- University and college students.
+- Researchers.
+- Teachers and educators.
+- Working professionals.
+- Independent learners.
+- People learning new skills.
+- People preparing for competitive examinations.
+- People pursuing academic or professional qualifications.
+- People learning purely out of curiosity.
+
+EduNova must support different ages, abilities, educational backgrounds, subjects, languages, curricula and learning objectives.
+
+Do not design the entire platform exclusively for school students.
+
+The architecture must support a universal learner ecosystem, while allowing the experience to adapt to each user's selected learning context.
+
+## 1.2 Core learning lifecycle
+
+Build EduNova around this complete learning lifecycle:
+
+DISCOVER → UNDERSTAND → PLAN → LEARN → INTERACT → PRACTISE → ASSESS → IDENTIFY GAPS → IMPROVE → RETAIN → APPLY → MASTER.
+
+Every major module should connect to this lifecycle.
+
+The platform should remember relevant learning history, understand progress and adapt future learning experiences.
+
+## 1.3 Product principles
+
+1. Actual learning outcomes matter more than time spent inside the application.
+2. Personalisation must be based on learner evidence.
+3. AI explanations must be accurate, clear and appropriately sourced.
+4. Learning experiences should be interactive rather than entirely text-based.
+5. Users must retain control over their learning plans and personal data.
+6. The platform should be accessible and useful across different devices.
+7. Avoid unnecessary complexity and overwhelming interfaces.
+8. Do not build superficial features just to increase the feature count.
+
+---
+
+# PART 2 — COMPLETE EXISTING PROJECT AUDIT
+
+Before implementing anything, thoroughly inspect the current EduNova repository.
+
+Read existing:
+- Project instructions.
+- Architecture and design documents.
+- Application source code.
+- Database schemas.
+- Firebase configuration.
+- Authentication implementation.
+- Gemini integrations.
+- Existing AI prompts and agents.
+- Previous implementation reports.
+- Tests and known limitations.
+- Environment variable documentation.
+- Deployment configuration.
+
+The previous implementation reportedly included:
+
+- Landing page and curriculum experience.
+- Local authentication lifecycle.
+- Seven-step personalised onboarding.
+- Gemini-based diagnostic assessment.
+- Asynchronous course generation and recovery.
+- AI Teacher.
+- Multiple tutor interaction modes.
+- Quizzes and knowledge-gap analysis.
+- Learning analytics.
+- PDF, DOCX, text, Markdown and image document intelligence.
+- Grounded document question answering.
+- Notes.
+- SM-2 spaced-repetition flashcards.
+- Backup and restore.
+
+These are historical reported capabilities, not permission to assume they still work.
+
+Verify every important feature in the actual repository.
+
+Investigate previously identified cloud readiness issues, including:
+- SESSION_SECRET configuration.
+- REQUIRE_FIREBASE_AUTH.
+- Firebase Admin credentials.
+- Firestore configuration and deployed rules.
+- Local file cache versus persistent cloud storage.
+- Data synchronisation.
+- Authentication persistence.
+- Deployment and authorised domains.
+
+Create:
+
+- `EDUNOVA_CURRENT_STATE_AUDIT.md`
+- `EDUNOVA_FEATURE_STATUS.md`
+- `EDUNOVA_TECHNICAL_ROADMAP.md`
+- `EDUNOVA_COMPETITOR_GAP_ANALYSIS.md`
+
+Classify every feature as implemented, partially implemented, mocked, broken, unverified or planned.
+
+**Preservation rule:** Do not rebuild the entire platform unnecessarily. Retain existing working functionality and improve the existing architecture.
+
+---
+
+# PART 3 — UNIVERSAL LEARNER INTELLIGENCE
+
+## 3.1 Personal Learning Twin
+
+Build the Personal Learning Twin as one of EduNova's central intelligence systems.
+
+It should develop an evolving understanding of each learner, based on authorised learning activity and assessments.
+
+Track:
+
+- Current knowledge.
+- Demonstrated mastery.
+- Weak concepts.
+- Misconceptions.
+- Learning speed.
+- Retention and forgetting.
+- Prerequisite knowledge.
+- Problem-solving ability.
+- Application ability.
+- Confidence and accuracy differences.
+- Preferred explanation formats.
+- Learning objectives.
+- Progress toward goals.
+
+Do not infer a user's abilities from a single quiz.
+
+Use repeated evidence and communicate uncertainty.
+
+The Learning Twin should answer questions such as:
+
+- What does this learner understand well?
+- What concepts need reinforcement?
+- What prerequisite is missing?
+- Is the learner ready for the next topic?
+- Which concepts are likely to be forgotten?
+- What should the learner study next?
+- Which teaching approach has been effective?
+
+Allow learners to inspect, correct and reset relevant parts of their learning profile.
+
+## 3.2 Personal Learning Dashboard
+
+Create a comprehensive dashboard with:
+
+- Learning overview.
+- Active courses.
+- Current goals.
+- Daily and weekly progress.
+- Knowledge mastery.
+- Learning streaks.
+- Upcoming assessments.
+- Revision recommendations.
+- Weak concepts.
+- Recently studied material.
+- Learning time.
+- Retention indicators.
+- Recommended next activities.
+
+Make dashboards relevant to the selected learner type.
+
+Do not make every user see the same dashboard.
+
+---
+
+# PART 4 — ADAPTIVE COURSE GENERATOR 2.0
+
+Transform the existing course generator into a powerful adaptive learning system.
+
+Users should be able to generate courses from:
+
+- A subject.
+- A specific topic.
+- A curriculum.
+- An examination.
+- A professional qualification.
+- A career objective.
+- A skill.
+- A research interest.
+- A personal learning goal.
+- Uploaded documents.
+- A combination of multiple learning resources.
+
+Course generation should consider:
+
+1. Learner's existing knowledge.
+2. Desired learning outcome.
+3. Starting level.
+4. Required depth.
+5. Prerequisites.
+6. Available time.
+7. Preferred learning style.
+8. Assessment requirements.
+9. Relevant curriculum or professional standards.
+10. Language and accessibility needs.
+
+Generate structured courses with:
+
+- Modules.
+- Chapters.
+- Lessons.
+- Learning objectives.
+- Explanations.
+- Examples.
+- Diagrams.
+- Exercises.
+- Quizzes.
+- Practical assignments.
+- Revision activities.
+- Assessments.
+- Mastery requirements.
+
+### Adaptive course behaviour
+
+Courses must evolve based on actual learning evidence.
+
+If a learner struggles:
+- Explain concepts differently.
+- Provide prerequisite lessons.
+- Introduce simpler examples.
+- Generate additional practice.
+- Identify misconceptions.
+
+If a learner demonstrates mastery:
+- Increase difficulty.
+- Introduce advanced applications.
+- Reduce unnecessary repetition.
+- Recommend the next concept.
+
+Allow users to edit, reorganise, regenerate and customise courses.
+
+Do not allow AI regeneration to silently destroy previous learner progress.
+
+---
+
+# PART 5 — EDUNOVA AI TEACHER 2.0
+
+The AI Teacher should be a central product experience, not just another chatbot.
+
+Build a teacher that can explain, question, demonstrate, assess and adapt.
+
+## 5.1 Teaching modes
+
+Support appropriate modes such as:
+
+- Beginner Teacher.
+- Advanced Teacher.
+- Socratic Teacher.
+- Step-by-Step Teacher.
+- Exam Preparation Teacher.
+- Problem-Solving Teacher.
+- Visual Teacher.
+- Research Mentor.
+- Professional Instructor.
+- Coding Mentor.
+- Language Tutor.
+- Revision Teacher.
+
+The learner should be able to switch modes or allow EduNova to recommend one.
+
+## 5.2 Interactive teaching
+
+The AI Teacher should:
+
+- Explain concepts at the correct level.
+- Break difficult subjects into understandable stages.
+- Ask questions to test understanding.
+- Detect likely misconceptions.
+- Provide examples.
+- Generate exercises.
+- Evaluate learner responses.
+- Offer hints before revealing full solutions.
+- Connect current topics to prerequisite concepts.
+- Explain why an answer is incorrect.
+- Encourage independent reasoning.
+
+Never simply give answers when guided learning would be more effective.
+
+## 5.3 Voice Teacher
+
+Implement a real voice learning experience using an appropriate Gemini Live API architecture.
+
+Support:
+
+- Spoken questions.
+- Spoken explanations.
+- Natural conversational interaction.
+- Speech interruption.
+- Push-to-talk.
+- Appropriate continuous voice sessions.
+- Session history.
+- Text and voice continuity.
+- Multilingual conversations.
+- Spoken revision.
+- Voice-based examination practice.
+
+Evaluate latency, session limits, cost and fallback behaviour.
+
+Never expose private API credentials in client-side code.
+
+Voice recording, storage and retention must follow explicit user controls and consent.
+
+## 5.4 AI Teaching Whiteboard
+
+Create an interactive teaching workspace.
+
+The teacher should be able to explain with:
+
+- Text.
+- Mathematical equations.
+- Diagrams.
+- Graphs.
+- Tables.
+- Flowcharts.
+- Annotated illustrations.
+- Step-by-step derivations.
+- Code examples.
+- Relevant visual simulations.
+
+The learner should be able to ask questions about the current whiteboard.
+
+Do not substitute static decorative graphics for actual interactive learning tools.
+
+---
+
+# PART 6 — KNOWLEDGE MASTERY ENGINE
+
+Build a system that measures actual understanding rather than counting completed lessons.
+
+Evaluate:
+
+- Conceptual understanding.
+- Recall.
+- Retention.
+- Application.
+- Problem solving.
+- Analytical reasoning.
+- Transfer of knowledge.
+- Accuracy.
+- Confidence calibration.
+
+Support:
+- Concept-level mastery.
+- Prerequisite dependency tracking.
+- Knowledge graphs.
+- Spaced repetition.
+- Retrieval practice.
+- Mixed-topic practice.
+- Progressive difficulty.
+- Long-term retention tracking.
+
+Provide transparent explanations of mastery scores.
+
+Never present an estimated mastery score as a scientifically exact measurement.
+
+---
+
+# PART 7 — AI MISCONCEPTION DETECTOR
+
+Build an advanced system that identifies why a learner is struggling.
+
+For an incorrect answer, determine whether the likely cause is:
+
+- Missing prerequisite knowledge.
+- Misunderstood terminology.
+- Conceptual misconception.
+- Incorrect reasoning.
+- Calculation error.
+- Memory failure.
+- Misinterpretation of the question.
+- Incomplete explanation.
+- Careless mistake.
+
+Generate a targeted teaching response and suitable follow-up questions.
+
+Track recurring misconceptions and check whether the learner has corrected them.
+
+The system must distinguish a confirmed misconception from a possible explanation.
+
+---
+
+# PART 8 — ASSESSMENT AND EXAMINATION INTELLIGENCE
+
+Create a comprehensive assessment studio.
+
+Support:
+
+- Topic quizzes.
+- Full examinations.
+- Timed assessments.
+- Adaptive tests.
+- Diagnostic assessments.
+- Practice examinations.
+- Oral examinations.
+- Written-answer assessments.
+- Numerical problems.
+- Multiple-choice questions.
+- Coding assessments.
+- Professional competency assessments.
+- Custom assessments.
+
+### Advanced assessment capabilities
+
+Implement:
+
+- Difficulty calibration.
+- Topic-wise performance.
+- Step-by-step marking.
+- Mistake classification.
+- Answer explanations.
+- Targeted revision plans.
+- Question history.
+- Progress comparison.
+- Exam readiness estimates with uncertainty.
+- Personalised mock examinations.
+
+Allow curriculum and examination-specific configurations.
+
+Use verified source material where applicable. Clearly label generated practice questions.
+
+Never claim that a learner will achieve a guaranteed examination score.
+
+---
+
+# PART 9 — VISUAL LEARNING AND INTERACTIVE SIMULATION LAB
+
+This must become one of EduNova's major differentiators.
+
+Learning should not be limited to reading and chat.
+
+Create an extensible visual learning environment.
+
+### Mathematics
+- Interactive graphs.
+- Geometry exploration.
+- Function visualisation.
+- Algebra demonstrations.
+- Calculus visualisation.
+- Probability simulations.
+- Interactive problem solving.
+
+### Physics
+- Mechanics simulations.
+- Motion and forces.
+- Electricity and circuits.
+- Waves.
+- Optics.
+- Energy.
+- Electromagnetism.
+- Interactive experiments.
+
+### Chemistry
+- Molecular structures.
+- Chemical reaction demonstrations.
+- Atomic models.
+- Periodic table exploration.
+- Reaction balancing.
+- Laboratory concepts.
+
+### Biology
+- Cell structures.
+- Human anatomy.
+- Genetics.
+- Biological processes.
+- Ecosystems.
+- Interactive diagrams.
+
+### Geography and Earth Science
+- Maps.
+- Climate visualisation.
+- Geological processes.
+- Environmental systems.
+- Spatial learning.
+
+### Computer Science
+- Code execution in a secure sandbox.
+- Algorithm visualisation.
+- Data structure demonstrations.
+- Debugging exercises.
+- Programming challenges.
+
+Use appropriate rendering and simulation libraries.
+
+Each simulation must:
+- Have meaningful user controls.
+- Explain its variables.
+- Display relevant results.
+- Connect to the lesson.
+- Provide accessible instructions.
+- Avoid presenting simplified simulations as exact physical reality.
+
+Create a reusable simulation framework so more subjects can be added later.
+
+---
+
+# PART 10 — DOCUMENT AND KNOWLEDGE INTELLIGENCE 2.0
+
+Improve document intelligence.
+
+Support appropriate formats including:
+
+- PDF.
+- DOCX.
+- TXT.
+- Markdown.
+- Images.
+- Scanned documents through OCR.
+- Presentations and spreadsheets where supported.
+
+Capabilities:
+
+- Document summarisation.
+- Topic extraction.
+- Chapter organisation.
+- Question answering grounded in uploaded material.
+- Flashcard generation.
+- Quiz generation.
+- Course generation.
+- Revision notes.
+- Concept maps.
+- Important definition extraction.
+- Comparison of documents.
+- Source-linked answers.
+- Personal knowledge library.
+
+Answers based on uploaded documents must identify the relevant source and page or section whenever available.
+
+Do not invent information missing from a document.
+
+---
+
+# PART 11 — ADDITIONAL INNOVATION MODULES
+
+Build an extensible architecture for these capabilities. Prioritise implementation according to value, feasibility and dependencies.
+
+## 11.1 AI Study Strategist
+Create personalised study plans based on goals, deadlines, available time and knowledge gaps.
+
+## 11.2 Learning Path Simulator
+Show different possible learning routes and the prerequisites, effort and outcomes associated with each route.
+
+## 11.3 AI Project-Based Learning Studio
+Allow learners to create practical projects, receive guidance, submit work and demonstrate applied knowledge.
+
+## 11.4 Knowledge Graph Explorer
+Visually connect subjects, concepts, prerequisites, applications and related ideas.
+
+## 11.5 Research Learning Studio
+Help users understand research papers, compare evidence, explore citations, identify knowledge gaps and learn advanced subjects.
+
+Do not fabricate research references.
+
+## 11.6 Language Immersion Studio
+Provide conversational practice, pronunciation feedback where supported, vocabulary learning and adaptive language exercises.
+
+## 11.7 Coding Learning Lab
+Provide structured coding lessons, exercises, debugging guidance, code visualisation and secure execution.
+
+## 11.8 Career and Skill Intelligence
+Connect skills, learning paths, projects and professional goals.
+
+Do not promise employment or guaranteed career outcomes.
+
+## 11.9 Collaborative Learning Rooms
+Enable appropriate group study, shared notes, discussions, collaborative quizzes and group learning projects.
+
+## 11.10 Teacher and Institution Studio
+Provide teacher-authoring tools, course creation, assignment management, assessment, learner progress and class insights.
+
+## 11.11 Parent and Guardian Insights
+Where appropriate, allow authorised guardians to view selected learning progress and support learning goals.
+
+Use age-appropriate privacy controls and do not expose private learner conversations by default.
+
+## 11.12 Offline Learning
+Support offline access to selected downloaded learning material, notes and practice activities where technically feasible.
+
+Synchronise changes safely when the device reconnects.
+
+## 11.13 Multilingual Learning Engine
+Support multilingual content and explanations.
+
+Evaluate language quality rather than assuming that translation alone creates a good learning experience.
+
+## 11.14 Accessibility Intelligence
+Support keyboard navigation, screen readers, adjustable text, suitable contrast, captions and alternative learning formats.
+
+## 11.15 Learning Content Verifier
+Evaluate generated learning content for:
+- Factual accuracy.
+- Mathematical correctness.
+- Internal consistency.
+- Curriculum alignment.
+- Source quality.
+- Appropriate difficulty.
+- Unsupported claims.
+
+Flag uncertainty instead of presenting questionable content as verified.
+
+---
+
+# PART 12 — ADVANCED AI LEARNING INTELLIGENCE
+
+Design a coordinated AI architecture with specialist responsibilities.
+
+Potential specialist agents:
+
+1. Learner Intelligence Agent.
+2. Course Architect Agent.
+3. Teaching Agent.
+4. Assessment Agent.
+5. Misconception Detection Agent.
+6. Knowledge Mastery Agent.
+7. Study Planning Agent.
+8. Research Agent.
+9. Document Intelligence Agent.
+10. Visual Learning Agent.
+11. Language Learning Agent.
+12. Coding Mentor Agent.
+13. Content Verification Agent.
+14. Teacher and Institution Agent.
+15. Learning Analytics Agent.
+
+Each agent must have:
+- Defined responsibilities.
+- Permitted tools.
+- Structured input and output.
+- Appropriate context access.
+- Validation rules.
+- Cost controls.
+- Error handling.
+
+Do not create unnecessary independent agents for tasks that can be handled by a simpler reliable service.
+
+Build shared learner context and controlled tool access.
+
+The AI must never receive data from another learner or organisation without explicit permission.
+
+---
+
+# PART 13 — COMPETITOR INTELLIGENCE AND DIFFERENTIATION
+
+Study current capabilities and limitations of:
+
+- Khan Academy and Khanmigo.
+- Google Gemini learning experiences.
+- ChatGPT Study Mode.
+- Quizlet.
+- Duolingo.
+- Brilliant.
+- Coursera.
+- Udemy.
+- Embibe.
+- Physics Wallah.
+- Vedantu.
+- Unacademy.
+- Century Tech.
+
+Research their current official features, pricing where publicly available, target markets and limitations.
+
+Create a competitor matrix showing:
+
+- Existing competitor capabilities.
+- What EduNova already supports.
+- What EduNova lacks.
+- What EduNova could improve.
+- Which proposed differentiators are already available elsewhere.
+- Which opportunities require customer or learner validation.
+
+Do not claim that a feature is unique simply because it is included in EduNova.
+
+### Strategic differentiation to develop
+
+Focus on the combined system:
+
+1. A persistent Personal Learning Twin.
+2. A course that adapts continuously.
+3. An AI Teacher connected to the learner's complete authorised learning history.
+4. A Knowledge Mastery Engine.
+5. A Misconception Detection System.
+6. Visual and interactive learning.
+7. Assessment connected directly to targeted improvement.
+8. Long-term knowledge retention.
+9. Research and professional learning.
+10. A connected learning ecosystem across subjects and life stages.
+
+The central differentiator should be the quality of the complete learning journey and measurable improvements in understanding and retention.
+
+---
+
+# PART 14 — GOOGLE AI STUDIO AND TECHNICAL ARCHITECTURE
+
+Google AI Studio is the primary development environment for EduNova.
+
+Inspect the existing architecture and retain compatible working technologies.
+
+Evaluate appropriate use of:
+
+- Gemini API for teaching, reasoning and content generation.
+- Gemini Live API for voice experiences.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage or appropriate secure storage.
+- Cloud Run or another suitable deployment architecture.
+- React and TypeScript.
+- Suitable charting and visualisation libraries.
+- Secure code execution infrastructure.
+- Background processing and queues.
+- Search and retrieval infrastructure.
+
+Do not rewrite the application merely to use a different framework.
+
+### Production foundation
+
+Implement and verify:
+
+- Secure authentication.
+- Server-side credential handling.
+- Role-based access control.
+- Learner data isolation.
+- Firestore security rules.
+- Persistent cloud synchronisation.
+- Reliable background jobs.
+- Error recovery.
+- Rate limiting.
+- API validation.
+- Logging and monitoring.
+- Backups and recovery.
+- Data export and deletion.
+- AI cost tracking.
+- Usage limits.
+- Caching where appropriate.
+- Graceful failure and retries.
+
+Ensure local development and cloud deployment use appropriate, clearly separated configurations.
+
+Never expose secrets in frontend bundles, source control or logs.
+
+---
+
+# PART 15 — UNIVERSAL USER EXPERIENCE
+
+Create distinct, adaptive experiences for:
+
+- Individual learners.
+- School learners.
+- University learners.
+- Professionals.
+- Researchers.
+- Teachers.
+- Institutions.
+
+Do not force every audience into the same interface.
+
+Improve:
+- Onboarding.
+- Course discovery.
+- Learning dashboard.
+- AI Teacher.
+- Course player.
+- Assessment interface.
+- Visual simulation environment.
+- Document library.
+- Progress and analytics.
+- Settings and privacy.
+- Collaboration.
+- Mobile and tablet usability.
+
+The design should feel premium, modern, clear, intelligent and welcoming.
+
+Avoid:
+- Generic chatbot layouts.
+- Excessive dashboard cards.
+- Confusing navigation.
+- Decorative charts without useful information.
+- Fake progress.
+- Non-functional buttons.
+- Repetitive AI-generated content.
+
+Use consistent design components and a coherent design system.
+
+---
+
+# PART 16 — EDUCATIONAL SAFETY AND CONTENT TRUST
+
+EduNova may be used by younger learners and adults.
+
+Implement age-appropriate safeguards, privacy controls and secure handling of learner information.
+
+Requirements:
+
+- Protect personal and educational records.
+- Minimise data collection.
+- Provide clear consent and privacy settings.
+- Support data export and deletion.
+- Protect minors with appropriate controls.
+- Avoid inappropriate or harmful teaching content.
+- Identify uncertain or disputed answers.
+- Encourage verification for high-stakes academic and professional material.
+- Never fabricate citations, curriculum references or research.
+- Clearly distinguish educational explanations from professional advice.
+
+Generated answers must be evaluated for factual correctness, not merely fluency.
+
+---
+
+# PART 17 — LEARNING OUTCOME EVALUATION
+
+Create a measurable evaluation system.
+
+Evaluate whether EduNova improves:
+
+- Understanding.
+- Knowledge retention.
+- Problem-solving.
+- Independent application.
+- Conceptual accuracy.
+- Learning efficiency.
+- Exam preparation.
+- Course completion.
+- Long-term engagement.
+
+Develop benchmark question sets and repeatable tests.
+
+Compare:
+- Initial diagnostic performance.
+- Immediate post-learning performance.
+- Delayed retention.
+- Application to new problems.
+
+Do not claim improved learning outcomes without actual evaluation evidence.
+
+---
+
+# PART 18 — DEVELOPMENT EXECUTION PRIORITIES
+
+Do not attempt to build every proposed innovation simultaneously.
+
+Prioritise connected, working systems.
+
+### Programme A — Foundation and Cloud Readiness
+Audit, authentication, persistence, cloud synchronisation, security, recovery and deployment.
+
+### Programme B — Learning Intelligence
+Personal Learning Twin, Knowledge Mastery Engine, misconception detection and learner analytics.
+
+### Programme C — Adaptive Learning
+Adaptive Course Generator, personalised study planning and learning path intelligence.
+
+### Programme D — AI Teacher 2.0
+Voice, interactive teaching, whiteboard, diagrams and adaptive explanations.
+
+### Programme E — Visual Learning Universe
+Interactive STEM simulations, coding lab and reusable visual learning framework.
+
+### Programme F — Assessment and Retention
+Examination Studio, mastery assessments, spaced repetition and delayed retention.
+
+### Programme G — Learning Ecosystem
+Research Studio, language learning, collaborative rooms, teacher tools, institutions and professional learning.
+
+### Programme H — Product Quality and Scale
+Performance, privacy, accessibility, cost optimisation, security, monitoring and deployment readiness.
+
+Start with the highest-value work that depends on the existing repository.
+
+Implement complete workflows, not disconnected screens.
+
+If the execution budget is limited, finish and verify one coherent programme before moving to the next.
+
+---
+
+# PART 19 — REAL GOOGLE AI STUDIO PREVIEW
+
+You must demonstrate the actual running EduNova application through Google AI Studio Preview.
+
+Do not create a static mockup and describe it as a functioning application.
+
+Required procedure:
+
+1. Inspect the actual run scripts.
+2. Install missing dependencies where needed.
+3. Start the real application and required backend services.
+4. Resolve startup and runtime errors.
+5. Open the application in Google AI Studio Preview.
+6. Navigate through the real dashboard.
+7. Open a real course.
+8. Demonstrate the AI Teacher.
+9. Demonstrate course generation or adaptation where configured.
+10. Demonstrate a real assessment.
+11. Demonstrate the learning progress and mastery interface.
+12. Demonstrate document intelligence if operational.
+13. Demonstrate voice learning if the required configuration is available.
+14. Demonstrate at least one actual visual learning interaction.
+15. Verify that saved data persists after refresh or restart where configured.
+16. Capture genuine screenshots.
+17. Report the actual Preview URL and running status.
+
+If a capability depends on missing credentials, clearly show its configuration status and do not pretend that it works.
+
+Leave the application running in Preview if the environment allows it.
+
+---
+
+# PART 20 — TESTING AND VERIFICATION
+
+Run and report:
+
+- Production build.
+- TypeScript checks.
+- Linting.
+- Unit tests.
+- Integration tests.
+- Authentication tests.
+- Data isolation tests.
+- Firestore rules tests.
+- Cloud persistence tests where configured.
+- Course generation tests.
+- AI response quality tests.
+- Assessment correctness tests.
+- Document grounding tests.
+- Voice interaction tests where configured.
+- Simulation interaction tests.
+- Accessibility checks.
+- Responsive UI tests.
+- Performance and load tests.
+
+Separate results into:
+- Mocked.
+- Local.
+- Real integration.
+- Live cloud.
+- Blocked or not tested.
+
+Do not claim a feature is implemented because a test only checks that a screen renders.
+
+---
+
+# PART 21 — HONEST COMPLETION SCORING
+
+Provide independent completion scores for:
+
+1. Existing feature preservation.
+2. Product functionality.
+3. Personalisation and learning intelligence.
+4. AI Teacher capabilities.
+5. Assessment and mastery.
+6. Visual learning.
+7. Cloud infrastructure.
+8. Security and privacy.
+9. Testing and verification.
+10. Preview and deployment readiness.
+
+Use evidence to justify every score.
+
+A planned feature receives no implementation credit.
+
+A mocked feature must be labelled mocked.
+
+A locally working feature must not be described as live cloud functionality.
+
+A successful build does not mean that EduNova is production-ready.
+
+---
+
+# PART 22 — FINAL DELIVERY REPORT
+
+Create `EDUNOVA_4_1_FINAL_DELIVERY_REPORT.md`.
+
+Include:
+
+- Initial repository condition.
+- Actual work completed.
+- Files created and modified.
+- Existing features preserved.
+- New features implemented.
+- Partially implemented features.
+- Unfinished work.
+- AI models and integrations.
+- Database and cloud status.
+- Authentication and security status.
+- Testing results.
+- Learning outcome evaluation status.
+- Performance results.
+- Preview URL and genuine screenshots.
+- Missing configuration.
+- Known limitations.
+- Cost and scalability considerations.
+- Next development priorities.
+
+Also provide a short summary of the most important improvements a learner can actually experience.
+
+---
+
+# FINAL DIRECTIVE
+
+Build EduNova as a serious universal learning intelligence platform.
+
+Do not limit its vision to a school tutoring application.
+
+Do not settle for a chatbot with a course generator.
+
+Do not add hundreds of disconnected features without making the core systems work together.
+
+Preserve existing work, inspect before modifying, implement real capabilities, verify results and demonstrate the actual application.
+
+Your highest priority is to create an intelligent learning ecosystem that understands the learner, adapts to the learner, teaches effectively, measures understanding, identifies weaknesses and helps the learner achieve genuine mastery.
+
+**Start with the repository audit, then immediately begin implementation. Do not stop after writing plans or documentation.**

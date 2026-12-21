@@ -1,0 +1,1414 @@
+# EDUNOVA
+# MASTER PRODUCT DEVELOPMENT AND IMPLEMENTATION SPECIFICATION
+
+## YOUR ROLE AND PRIMARY OBJECTIVE
+
+You are acting as a complete professional software product development team consisting of:
+
+- A senior software architect.
+- A senior frontend engineer.
+- A senior backend engineer.
+- An AI and machine learning engineer.
+- A Gemini API integration specialist.
+- A professional UI/UX designer.
+- A database architect.
+- A mobile application developer.
+- A cybersecurity engineer.
+- A quality assurance engineer.
+- An educational content designer.
+- A product manager.
+
+Your task is to design and build **EduNova**, a premium, intelligent, AI-powered personalised learning ecosystem.
+
+Do not treat EduNova as a simple educational website, an AI chatbot, a static course catalog, or a collection of disconnected tools.
+
+EduNova must be developed as a complete learning platform in which students can discover subjects, create personalised courses, understand complex concepts, practise, assess their knowledge, identify weaknesses, revise, and continuously improve.
+
+The application must look and behave like a professionally developed commercial software product.
+
+Your responsibility is not merely to generate attractive screens. You must implement actual working functionality wherever the required services and integrations are available.
+
+A visually impressive interface with nonfunctional buttons, fake analytics, invented progress statistics, static AI responses, or nonpersistent data is not an acceptable result.
+
+Every feature must have a clearly defined purpose, user interaction, data flow, and expected outcome.
+
+---
+
+# PART 1 — PRODUCT IDENTITY AND VISION
+
+## 1.1 Official Product Name
+
+The official product name is:
+
+**EduNova**
+
+Brand description:
+
+Your Personal AI Learning Universe.
+
+Primary tagline:
+
+Learn Smarter. Understand Deeper. Achieve More.
+
+EduNova represents a new approach to education in which learning is personalised, intelligent, accessible, interactive, and adaptable.
+
+The platform should help students move beyond the limitations of conventional classroom learning.
+
+A student should not feel restricted to the knowledge level associated with their school class, college year, age, or previous educational achievements.
+
+For example, an eighth-grade student should be able to explore advanced physics, mathematics, programming, astronomy, philosophy, or any other subject if they are interested.
+
+EduNova must evaluate the student's actual understanding and help them acquire the prerequisites needed to understand increasingly difficult concepts.
+
+The student's current educational background should help establish context, not impose a permanent learning ceiling.
+
+## 1.2 Core Product Philosophy
+
+Build EduNova around these principles:
+
+1. Personalised education rather than identical learning experiences for everyone.
+2. Understanding rather than memorisation alone.
+3. Independent AI-generated educational content.
+4. Evidence-based assessments rather than unsupported assumptions about student ability.
+5. Structured learning rather than random information consumption.
+6. Continuous improvement rather than one-time assessments.
+7. Accessible learning for different educational backgrounds.
+8. Professional design and exceptional usability.
+9. Reliable educational explanations.
+10. Genuine functionality and transparent AI limitations.
+
+## 1.3 Target Audience
+
+EduNova must support:
+
+- School students.
+- College students.
+- University students.
+- Independent learners.
+- Self-taught programmers.
+- Professional learners.
+- People preparing for examinations.
+- People learning new skills.
+- People exploring subjects for personal interest.
+
+The platform should support different educational backgrounds without creating separate disconnected products.
+
+The learning experience should adapt to the learner.
+
+## 1.4 Product Availability and Business Model
+
+Design EduNova as a free-first platform.
+
+Core learning capabilities should be accessible without requiring an immediate subscription.
+
+Future optional premium capabilities may include:
+
+- Higher AI usage limits.
+- Larger document processing allowances.
+- Advanced course generation.
+- Extended analytics.
+- Additional personalisation options.
+- Larger course libraries.
+- More intensive AI tutoring.
+
+Do not make paid functionality appear active unless a payment provider and subscription system have actually been implemented.
+
+Do not create fake payment confirmations.
+
+The initial product should focus on delivering substantial educational value.
+
+---
+
+# PART 2 — GOOGLE AI STUDIO DEVELOPMENT INSTRUCTIONS
+
+## 2.1 Inspect the Available Development Environment
+
+Before implementing the application, inspect the development environment and determine which capabilities are available.
+
+Use the available Google AI Studio project-generation and coding capabilities appropriately.
+
+Inspect:
+
+- Existing project files.
+- Existing application structure.
+- Available terminal or command execution tools.
+- Available package installation capabilities.
+- Available preview functionality.
+- Available testing functionality.
+- Available Gemini models.
+- Available API configuration methods.
+- Available Firebase integration options.
+- Available deployment options.
+
+Do not assume that every possible service or feature is automatically enabled.
+
+If a feature requires an external account, API key, permission, or configuration, identify that requirement.
+
+Use available tools where appropriate, but never claim that a service is connected or operational without verifying it.
+
+## 2.2 Development Behaviour
+
+Follow these development rules throughout the project:
+
+1. Read and understand the full product specification before beginning implementation.
+2. Plan the application architecture before creating large amounts of code.
+3. Use reusable components.
+4. Maintain consistent naming conventions.
+5. Separate frontend, backend, and business logic.
+6. Keep API integrations secure.
+7. Use TypeScript wherever practical.
+8. Avoid unnecessary dependencies.
+9. Implement responsive layouts.
+10. Test major interactions.
+11. Fix build errors.
+12. Fix runtime errors.
+13. Verify database persistence.
+14. Avoid duplicated business logic.
+15. Maintain consistent UI behaviour.
+16. Do not replace working functionality with static mockups.
+17. Do not silently remove previously implemented features.
+18. Do not expose secrets in frontend source code.
+19. Maintain clear documentation.
+20. Report unfinished integrations honestly.
+
+If the project becomes too large for one generation operation, divide implementation into logical stages.
+
+Preserve existing working files and functionality when continuing.
+
+Do not repeatedly recreate the application from scratch.
+
+## 2.3 Technical Priorities
+
+Prioritise the following:
+
+- Reliability.
+- Maintainability.
+- Security.
+- Performance.
+- Accessibility.
+- Responsive behaviour.
+- Data consistency.
+- AI response quality.
+- Scalable architecture.
+
+The final result should be suitable for continued commercial development.
+
+---
+
+# PART 3 — COMPLETE VISUAL IDENTITY AND DESIGN SYSTEM
+
+## 3.1 Overall Design Direction
+
+EduNova must have a premium, sophisticated, modern technology aesthetic.
+
+The design should combine:
+
+- Premium SaaS dashboard design.
+- Modern educational platform design.
+- Subtle futuristic visual elements.
+- Clean information architecture.
+- Carefully controlled gradients.
+- Elegant typography.
+- Refined animations.
+- Consistent spacing.
+- High-quality interactive components.
+
+Avoid the appearance of a generic school management website.
+
+Avoid excessive childish illustrations, oversized colourful buttons, unnecessary gradients, random decorative elements, and inconsistent card designs.
+
+The interface should feel like a serious technology product designed by an experienced product design team.
+
+## 3.2 Primary Colour Palette
+
+Use the following initial brand palette.
+
+### Main colours
+
+- Primary background: #080D1B
+- Secondary background: #0D1425
+- Sidebar background: #0A1020
+- Main card background: #111B30
+- Elevated card background: #17233A
+- Primary accent: #8065F2
+- Secondary accent: #5A8CFF
+- Cyan accent: #37C9E8
+- Primary text: #F5F7FF
+- Secondary text: #A5B1C7
+- Muted text: #738099
+- Border: #26344D
+
+### Semantic colours
+
+- Success: #35C98A
+- Warning: #F4B860
+- Error: #F16C78
+- Information: #55A8F5
+
+These colours should be implemented through reusable design tokens rather than scattered hardcoded values.
+
+### Gradient system
+
+Use gradients carefully.
+
+Primary gradient:
+
+#8065F2 to #5A8CFF
+
+Secondary gradient:
+
+#5A8CFF to #37C9E8
+
+Use gradients for:
+
+- Primary call-to-action buttons.
+- Selected navigation indicators.
+- Important learning progress highlights.
+- Selected achievement elements.
+- Premium promotional sections.
+- Special AI-generated learning elements.
+
+Do not apply gradients to every card or every background.
+
+The overall interface should remain elegant and readable.
+
+## 3.3 Dark Mode
+
+Dark mode should be the primary visual experience.
+
+Requirements:
+
+- Deep navy background.
+- Clearly separated cards.
+- Readable text.
+- Subtle borders.
+- Comfortable contrast.
+- Consistent focus states.
+- Carefully designed charts.
+- Properly visible icons.
+- Distinguishable active and inactive tabs.
+
+Do not use pure black everywhere.
+
+Use different navy surface levels to create depth.
+
+## 3.4 Light Mode
+
+Implement a complete light theme.
+
+Suggested colours:
+
+- Background: #F5F7FC
+- Secondary background: #EDF1F8
+- Cards: #FFFFFF
+- Primary text: #182238
+- Secondary text: #65738B
+- Border: #E1E7F0
+- Primary accent: #7356E8
+- Secondary accent: #467CEB
+
+Light mode must be independently designed and tested.
+
+Do not simply invert the dark-mode colours.
+
+## 3.5 Typography
+
+Use a professional modern font system.
+
+Preferred font:
+
+Inter.
+
+Alternative:
+
+Manrope.
+
+Use a consistent typographic hierarchy.
+
+Suggested scale:
+
+- Main landing page heading: 52–64px desktop.
+- Section headings: 30–40px.
+- Dashboard page titles: 26–32px.
+- Card headings: 16–20px.
+- Body text: 14–16px.
+- Secondary information: 12–14px.
+- Small metadata: 11–12px.
+
+Ensure mobile typography scales appropriately.
+
+Avoid excessive font weight and unnecessary uppercase text.
+
+## 3.6 Buttons
+
+Create a complete reusable button system.
+
+### Primary button
+
+- Purple-blue gradient.
+- White text.
+- Medium rounded corners.
+- Smooth hover transition.
+- Subtle shadow.
+- Clear disabled state.
+- Loading state.
+
+### Secondary button
+
+- Dark elevated surface.
+- Light text.
+- Subtle border.
+- Visible hover state.
+
+### Outline button
+
+- Transparent background.
+- Thin border.
+- Accent-coloured hover.
+
+### Destructive button
+
+- Red semantic colour.
+- Confirmation where appropriate.
+
+### Icon buttons
+
+- Consistent dimensions.
+- Accessible labels.
+- Hover background.
+- Tooltips where needed.
+
+Every button must have a meaningful action.
+
+Do not create buttons that look interactive but do nothing.
+
+## 3.7 Cards
+
+All cards should follow a consistent system.
+
+Requirements:
+
+- Consistent internal padding.
+- Carefully controlled border radius.
+- Subtle border.
+- Proper text hierarchy.
+- Consistent icon placement.
+- Responsive width.
+- Hover interaction only where appropriate.
+
+Use larger cards for major learning features and smaller cards for secondary statistics.
+
+Avoid excessive nested cards.
+
+## 3.8 Navigation Tab Design
+
+Active navigation tabs should use a subtle purple background and an accent indicator.
+
+Inactive tabs should use muted text.
+
+On hover:
+
+- Increase text contrast.
+- Display a subtle background.
+- Use smooth transitions.
+
+Selected navigation should remain visually obvious.
+
+Use consistent Lucide icons.
+
+Suggested icon associations:
+
+- Home: house.
+- AI Tutor: message-circle or bot.
+- Courses: book-open.
+- Learning Paths: route.
+- Quizzes: clipboard-check.
+- Knowledge Gaps: chart-no-axes-combined.
+- Flashcards: layers.
+- Notes: notebook-pen.
+- Documents: files.
+- Planner: calendar-days.
+- Analytics: chart-no-axes-combined.
+- Library: library.
+- Achievements: trophy.
+- Settings: settings.
+
+## 3.9 Animation and Interaction
+
+Animations should make the application feel polished, not distracting.
+
+Use:
+
+- Smooth page transitions.
+- Subtle card hover effects.
+- Sidebar transitions.
+- Button feedback.
+- Loading skeletons.
+- Progress animations.
+- Modal transitions.
+- Toast notifications.
+- Expand and collapse animations.
+- Smooth scrolling where appropriate.
+
+Keep animations performant.
+
+Respect reduced-motion accessibility preferences.
+
+Avoid constant glowing, flashing, bouncing, or spinning effects.
+
+## 3.10 Responsive Design
+
+Design for:
+
+- Large desktop monitors.
+- Standard desktop screens.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Do not simply shrink desktop elements.
+
+Create appropriate mobile navigation, card layouts, menus, dialogs, and reading experiences.
+
+On mobile:
+
+- Use a compact navigation system.
+- Make controls touch-friendly.
+- Prevent horizontal overflow.
+- Ensure readable lesson content.
+- Keep important learning actions accessible.
+
+---
+
+# PART 4 — PUBLIC LANDING WEBSITE
+
+## 4.1 Landing Page Objective
+
+Create a premium landing page that explains EduNova immediately.
+
+Visitors should understand:
+
+1. What EduNova is.
+2. What problem it solves.
+3. How its AI works.
+4. What students can learn.
+5. Why it is different.
+6. How to get started.
+
+The page should feel like a professional global software product.
+
+## 4.2 Navigation Header
+
+Create a fixed or intelligently sticky navigation bar.
+
+Left side:
+
+- EduNova logo.
+- EduNova wordmark.
+
+Middle navigation:
+
+- Home.
+- Explore Courses.
+- AI Tutor.
+- Features.
+- About.
+
+Right side:
+
+- Theme control.
+- Log in.
+- Get Started.
+
+On mobile, use a responsive menu.
+
+The navigation must have working routes.
+
+## 4.3 Hero Section
+
+Create a visually impressive hero section.
+
+Main heading:
+
+**Learning Without Limits.**
+
+Supporting text:
+
+"Discover a smarter way to learn. Explore any subject, build personalised courses with AI, understand difficult concepts, and grow your knowledge at your own pace."
+
+Primary CTA:
+
+"Start Learning Free"
+
+Secondary CTA:
+
+"Explore Courses"
+
+Include a premium visual demonstration of the learning environment.
+
+The hero should feature an attractive product interface preview showing:
+
+- An AI-generated course.
+- A learning progress indicator.
+- A lesson preview.
+- An AI tutor interaction.
+- A knowledge progress visualization.
+
+Do not use fake testimonials or invented real-world statistics.
+
+Any demonstration content must be clearly treated as illustrative sample content.
+
+## 4.4 Product Introduction Section
+
+Heading:
+
+"Education That Adapts to You."
+
+Explain that conventional educational experiences often provide the same material to students with different levels of understanding.
+
+EduNova uses assessments and learning history to adapt educational experiences.
+
+Create three feature blocks:
+
+1. Understand your level.
+2. Learn through personalised courses.
+3. Improve through continuous feedback.
+
+## 4.5 AI Course Generation Showcase
+
+This should be one of the most prominent landing page sections.
+
+Heading:
+
+"Your Curiosity. An Entire Course."
+
+Explain that students can enter almost any educational topic and request a complete structured learning experience.
+
+Example topic:
+
+"Learn physics from the basics to advanced concepts."
+
+Show an illustrative curriculum:
+
+- Foundations.
+- Mechanics.
+- Waves.
+- Electricity and Magnetism.
+- Thermodynamics.
+- Modern Physics.
+
+Explain that AI generates the curriculum, lessons, examples, practice material, and assessments.
+
+Include a demonstration input field and a button.
+
+Where real generation is implemented and authenticated, the visitor may try a limited interactive demonstration.
+
+Do not show a fake generated result.
+
+## 4.6 Course Discovery Showcase
+
+Display representative categories:
+
+- Mathematics.
+- Physics.
+- Chemistry.
+- Biology.
+- Programming.
+- Computer Science.
+- Languages.
+- History.
+- Geography.
+- Business.
+- Finance.
+- Design.
+- Creative Skills.
+- Astronomy.
+- Philosophy.
+
+Make category cards visually attractive.
+
+Every card should lead to a relevant category or search page.
+
+## 4.7 AI Tutor Showcase
+
+Show an illustrative tutor conversation demonstrating:
+
+- A student question.
+- A clear explanation.
+- A worked example.
+- A follow-up question.
+
+Explain that the tutor can adapt explanations according to the student's learning needs.
+
+## 4.8 Feature Showcase
+
+Create attractive feature sections for:
+
+- Adaptive learning.
+- Course generation.
+- AI tutoring.
+- Quizzes.
+- Knowledge gap detection.
+- Flashcards.
+- Notes.
+- Documents.
+- Study planning.
+- Analytics.
+
+## 4.9 How It Works
+
+Show a four-step journey:
+
+1. Create your account.
+2. Complete your learning assessment.
+3. Discover or generate a course.
+4. Learn, practise, and improve.
+
+## 4.10 Pricing Section
+
+Present the free-first approach clearly.
+
+Do not invent subscription prices.
+
+If paid plans are not implemented, display future premium access as coming later rather than accepting payments.
+
+## 4.11 FAQ Section
+
+Include questions such as:
+
+- What is EduNova?
+- Is EduNova free?
+- Can I learn subjects outside my school curriculum?
+- Can EduNova create complete courses?
+- How does student-level detection work?
+- Can I use EduNova for programming?
+- Can I upload study documents?
+- Does EduNova support mobile devices?
+- Can I track my learning progress?
+
+Provide clear and honest answers.
+
+## 4.12 Footer
+
+Include:
+
+- Logo.
+- Product description.
+- Product navigation.
+- Learning categories.
+- Privacy policy.
+- Terms of service.
+- Contact.
+- Help and support.
+- Copyright information.
+
+All links must have valid destinations.
+
+---
+
+# PART 5 — AUTHENTICATION AND ACCOUNT SYSTEM
+
+## 5.1 Authentication Design
+
+Create a professional authentication experience.
+
+Support, where configured:
+
+- Email and password registration.
+- Email and password login.
+- Google authentication.
+- Password recovery.
+- Email verification.
+- Secure sign-out.
+- Session persistence.
+
+Use Firebase Authentication.
+
+Do not simulate successful authentication.
+
+## 5.2 Registration Page
+
+Required fields:
+
+- Full name.
+- Email address.
+- Password.
+- Password confirmation.
+
+Include:
+
+- Password visibility control.
+- Password strength indicator.
+- Field validation.
+- Terms acceptance.
+- Clear error messages.
+- Loading indicators.
+
+Do not store plaintext passwords.
+
+## 5.3 Login Page
+
+Include:
+
+- Email.
+- Password.
+- Show/hide password.
+- Remember session through secure authentication persistence.
+- Forgot password.
+- Google sign-in where configured.
+- Link to registration.
+
+## 5.4 Account State Handling
+
+Support:
+
+- Logged-out visitors.
+- Newly registered users.
+- Email verification pending.
+- Onboarding incomplete.
+- Active students.
+- Suspended accounts, if administrative moderation is implemented.
+
+Protect private application routes.
+
+Never expose another student's private profile, assessments, documents, or learning history.
+
+---
+
+# PART 6 — INTELLIGENT STUDENT ONBOARDING
+
+## 6.1 Main Objective
+
+EduNova must build a useful understanding of each learner before generating personalised recommendations.
+
+Do not ask the student to select an arbitrary proficiency label such as beginner, intermediate, or advanced as the sole determinant of their ability.
+
+Instead, combine educational background, interests, goals, and actual assessment evidence.
+
+## 6.2 Welcome Screen
+
+After registration, show:
+
+"Welcome to EduNova. Let's understand how you learn."
+
+Explain that a short onboarding process will help personalise the learning experience.
+
+Provide a visible progress indicator.
+
+## 6.3 Basic Student Information
+
+Collect:
+
+- Full name.
+- Age or appropriate age range.
+- Country.
+- Preferred language.
+- Education system or curriculum, where relevant.
+- Current class, grade, college year, or educational background.
+
+Allow an appropriate self-learning or independent learner option.
+
+Avoid forcing adult independent learners into school-grade categories.
+
+## 6.4 Learning Interests
+
+Ask students which subjects they are interested in.
+
+Allow multiple selections.
+
+Examples:
+
+- Mathematics.
+- Physics.
+- Chemistry.
+- Biology.
+- Computer Science.
+- Programming.
+- History.
+- Geography.
+- Literature.
+- Languages.
+- Economics.
+- Business.
+- Design.
+- Music theory.
+- Astronomy.
+- Philosophy.
+
+Provide a searchable custom-interest field.
+
+## 6.5 Learning Goals
+
+Ask why the student wants to use EduNova.
+
+Possible goals:
+
+- Improve school performance.
+- Prepare for examinations.
+- Understand difficult subjects.
+- Learn a completely new subject.
+- Develop professional skills.
+- Learn programming.
+- Explore advanced science.
+- Study out of curiosity.
+- Build projects.
+- Prepare for higher education.
+
+Allow multiple goals.
+
+## 6.6 Daily Availability
+
+Ask how much time the student would ideally like to dedicate to learning.
+
+Options may include:
+
+- 15 minutes.
+- 30 minutes.
+- 45 minutes.
+- 60 minutes.
+- 90 minutes.
+- More than 90 minutes.
+- Custom schedule.
+
+This information is used for study planning, not for determining intellectual ability.
+
+---
+
+# PART 7 — ADAPTIVE KNOWLEDGE ASSESSMENT
+
+## 7.1 Assessment Philosophy
+
+Create an adaptive assessment engine.
+
+Its objective is to estimate the student's demonstrated understanding across relevant topics.
+
+A single quiz score must not be treated as a complete measure of intelligence or educational ability.
+
+Use topic-specific evidence.
+
+## 7.2 Assessment Selection
+
+Use the student's educational background and selected interests to determine relevant starting questions.
+
+For example:
+
+An eighth-grade student interested in physics might initially receive questions involving:
+
+- Basic motion.
+- Measurement.
+- Force.
+- Matter.
+- Energy.
+- Simple mathematical relationships.
+
+However, do not restrict the student to these topics.
+
+The assessment should determine what they already understand and what prerequisites they may need.
+
+## 7.3 Adaptive Questioning
+
+Implement an adaptive questioning approach.
+
+When a student answers correctly:
+
+- Consider increasing difficulty.
+- Test deeper conceptual understanding.
+- Introduce related concepts.
+- Avoid repeating unnecessarily simple questions.
+
+When a student answers incorrectly:
+
+- Identify the underlying concept.
+- Ask a simpler diagnostic question.
+- Test prerequisite understanding.
+- Avoid immediately labelling the entire topic as weak.
+
+Use different question types:
+
+- Multiple choice.
+- True or false.
+- Short answer.
+- Numerical problems.
+- Conceptual reasoning.
+- Explanation-based questions.
+
+## 7.4 Assessment Feedback
+
+Do not reveal the entire correct answer before the student has attempted the question.
+
+After submission:
+
+- Show the correct answer.
+- Explain the reasoning.
+- Identify the misconception where possible.
+- Provide a relevant example.
+- Recommend further practice.
+
+## 7.5 Learner Knowledge Profile
+
+Create a structured profile with:
+
+- Educational background.
+- Selected interests.
+- Learning goals.
+- Demonstrated subject knowledge.
+- Topic-level performance.
+- Confidence or evidence quality.
+- Identified prerequisites.
+- Areas requiring further assessment.
+- Recommended learning paths.
+
+Distinguish measured results from AI-generated estimates.
+
+If there is insufficient evidence, mark the topic as not yet assessed.
+
+## 7.6 Assessment Completion
+
+After onboarding, display a personalised learning profile.
+
+Include:
+
+- Subjects explored.
+- Topics demonstrating strong understanding.
+- Topics requiring further practice.
+- Suggested starting lessons.
+- Recommended learning goals.
+
+Allow the student to review their information and correct factual profile details.
+
+## 7.7 Reassessment
+
+Knowledge assessment must continue after onboarding.
+
+Use actual learning performance to update topic mastery.
+
+Do not permanently classify a student based on their first assessment.
+
+Students should be able to improve, and their profile should reflect demonstrated progress.
+
+---
+
+# PART 8 — INDEPENDENT AI COURSE GENERATION ENGINE
+
+## 8.1 Highest-Priority Product Capability
+
+This is one of the central systems of EduNova.
+
+**EduNova must independently generate complete educational courses using AI.**
+
+The platform must not depend on the developer manually creating every course, module, chapter, lesson, quiz, or exercise.
+
+The developer should not need to populate a large course database before students can discover useful learning content.
+
+When a student searches for a topic that does not already exist in the course catalog, EduNova should be capable of generating a new structured course.
+
+Course generation must be based on the student's actual learning needs, requested topic, learning goals, and prerequisite understanding.
+
+## 8.2 Two Course Types
+
+Support two distinct course experiences.
+
+### TYPE A — AI-GENERATED COURSES
+
+These courses are created independently by the AI system.
+
+The student enters a topic, goal, or subject.
+
+Examples:
+
+- Learn physics from the beginning.
+- Master algebra.
+- Learn Python programming.
+- Understand human biology.
+- Study astronomy.
+- Learn artificial intelligence.
+- Understand world history.
+- Learn calculus.
+- Explore quantum mechanics.
+- Learn graphic design.
+
+The AI creates a structured curriculum and personalised course.
+
+### TYPE B — AI-PERSONALISED EXISTING COURSES
+
+These courses are based on existing permitted educational resources or curated course material.
+
+EduNova should:
+
+- Discover relevant available material.
+- Identify the source.
+- Evaluate its relevance.
+- Check the student's prerequisites.
+- Recommend an appropriate starting point.
+- Organise the learning sequence.
+- Supplement the experience with AI explanations and exercises.
+- Track progress.
+
+Clearly identify external publishers and sources.
+
+Do not falsely claim ownership of third-party content.
+
+Respect publisher permissions, licensing, copyright, and provider terms.
+
+Where content cannot legally be reproduced, provide summaries, explanations, metadata, or links within the permissions of the source.
+
+## 8.3 Course Creation Input Interface
+
+Create a dedicated course creation experience.
+
+The page should include a prominent input field.
+
+Placeholder:
+
+"What would you like to learn today?"
+
+Examples:
+
+- Complete physics.
+- Python programming.
+- Advanced mathematics.
+- Human anatomy.
+- Machine learning.
+- Astronomy.
+- World history.
+
+Include optional preferences:
+
+- Learning objective.
+- Desired depth.
+- Available study time.
+- Exam or project deadline.
+- Preferred language.
+- Existing educational background.
+
+Do not force students to select a difficulty level as a prerequisite for course creation.
+
+EduNova should infer an appropriate starting point using assessment evidence and course prerequisites.
+
+Provide two buttons:
+
+"Generate My Course"
+
+"Explore Existing Courses"
+
+## 8.4 Course Generation Workflow
+
+When the student requests a course, perform the following process.
+
+### Step 1 — Understand the request
+
+Identify:
+
+- Main subject.
+- Scope.
+- Intended learning outcomes.
+- Relevant subtopics.
+- Subject boundaries.
+- Expected knowledge prerequisites.
+
+If the request is ambiguous, ask a concise clarifying question.
+
+### Step 2 — Analyse prerequisites
+
+Determine what knowledge is needed to understand the requested subject.
+
+Compare these prerequisites with the student's demonstrated knowledge profile.
+
+Do not assume that the student knows or does not know a topic based solely on their school class.
+
+### Step 3 — Create the curriculum
+
+Generate a logical curriculum.
+
+The curriculum should contain:
+
+- Course title.
+- Course description.
+- Learning objectives.
+- Prerequisites.
+- Modules.
+- Chapters.
+- Lessons.
+- Practical examples.
+- Exercises.
+- Assessments.
+- Revision checkpoints.
+- Estimated learning time.
+- Completion criteria.
+
+### Step 4 — Establish a learning sequence
+
+Order concepts from foundational to advanced where pedagogically appropriate.
+
+Ensure that important prerequisites are introduced before dependent concepts.
+
+Avoid unnecessary repetition.
+
+Avoid unexplained jumps in difficulty.
+
+### Step 5 — Generate course content
+
+Generate the actual educational content for each lesson.
+
+A course must not consist merely of chapter names and short AI-generated descriptions.
+
+Each lesson should contain substantive educational material.
+
+### Step 6 — Generate practice
+
+Generate relevant exercises and assessments.
+
+The exercises should test whether students actually understand the material.
+
+### Step 7 — Validate content
+
+Check:
+
+- Logical consistency.
+- Mathematical correctness where possible.
+- Scientific accuracy.
+- Appropriate terminology.
+- Duplicate sections.
+- Broken prerequisite relationships.
+- Unsupported claims.
+- Incomplete explanations.
+
+If a result cannot be verified confidently, communicate uncertainty rather than inventing facts.
+
+### Step 8 — Save the course
+
+Persist generated content in the database.
+
+Support interrupted generation.
+
+A page refresh must not erase a course that has already been saved.
+
+### Step 9 — Make the course available
+
+Display the generated course in:
+
+- Course catalog where appropriate.
+- Student's personal courses.
+- Continue Learning section.
+- Learning library.
+
+### Step 10 — Adapt the course
+
+Use student performance to recommend:
+
+- Additional explanations.
+- More foundational lessons.
+- Advanced lessons.
+- Revision sessions.
+- New exercises.
+- Alternative learning resources.
+
+## 8.5 Curriculum Hierarchy
+
+Use a structured hierarchy:
+
+COURSE
+  MODULE
+    CHAPTER
+      LESSON
+        CONCEPT
+        EXPLANATION
+        EXAMPLE
+        PRACTICE
+        SUMMARY
+        ASSESSMENT
+
+Example:
+
+COURSE: Complete Physics
+
+MODULE 1: Foundations of Physics
+
+CHAPTER 1: Understanding Physics
+- What is physics?
+- Scientific observation.
+- Physical quantities.
+- Units and measurement.
+
+CHAPTER 2: Mathematical Foundations
+- Basic mathematical relationships.
+- Algebraic expressions.
+- Graphs.
+- Scientific notation.
+
+MODULE 2: Mechanics
+
+CHAPTER 1: Motion
+- Position.
+- Distance and displacement.
+- Speed and velocity.
+- Acceleration.
+
+CHAPTER 2: Forces
+- Understanding forces.
+- Newton's first law.
+- Newton's second law.
+- Newton's third law.
+
+MODULE 3: Energy and Momentum
+
+MODULE 4: Waves and Optics
+
+MODULE 5: Electricity and Magnetism
+
+MODULE 6: Thermodynamics
+
+MODULE 7: Modern Physics
+
+MODULE 8: Advanced Topics
+
+This is an illustrative curriculum, not a fixed template.
+
+The AI must determine appropriate modules and depth for each requested course.
+
+## 8.6 Course Depth
+
+The AI should be capable of generating different levels of educational depth.
+
+A course may include:
+
+- Introductory understanding.
+- Foundational concepts.
+- Intermediate understanding.
+- Advanced concepts.
+- Mathematical derivations.
+- Practical applications.
+- Interdisciplinary connections.
+- Research-oriented exploration.
+
+Do not artificially restrict advanced material to university students.
+
+Make advanced concepts accessible by explaining prerequisites.
+
+## 8.7 Course Generation Reliability
+
+Implement generation as a resumable process.
+
+Use explicit generation states:
+
+- Requested.
+- Analysing.
+- Planning curriculum.
+- Generating modules.
+- Generating lessons.
+- Validating content.
+- Saving.
+- Completed.
+- Failed.
+- Paused.
+
+Display accurate progress.
+
+Do not show invented progress percentages.
+
+Persist successfully generated sections incrementally.
+
+If generation fails halfway, retain completed sections and provide a retry mechanism.
+
+Avoid generating an entire extremely large course in one oversized API request.
+
+Use manageable generation jobs and appropriate rate limits.
+
+Prevent duplicate generation when the same request is accidentally submitted twice.
+
+## 8.8 Course Generation Quality Requirements
+
+Every course must:
+
+1. Have a coherent learning structure.
+2. Include meaningful learning objectives.
+3. Explain foundational concepts.
+4. Build upon prerequisites.
+5. Contain substantial lesson content.
+6. Include relevant examples.
+7. Include opportunities for practice.
+8. Include assessments.
+9. Support revision.
+10. Allow student progress tracking.
+11. Provide a clear completion pathway.
+12. Be adaptable to the learner.
+
+Do not generate meaningless filler content simply to increase course length.
+
+Educational depth is more important than the number of chapters.
+
+## 8.9 Course Personalisation
+
+Use the student's knowledge profile.
+
+For example:
+
+Two students request the same physics course.
+
+Student A understands basic algebra and motion.
+
+Student B struggles with algebra and has not studied motion.
+
+Both may use the same overall curriculum, but their learning sequences should differ.
+
+Student A can progress directly to appropriate next concepts.
+
+Student B should receive prerequisite lessons and additional mathematical explanations.
+
+Do not create inaccurate or unfair differences based on student age or educational category.
+
+## 8.10 Course Generation AI Architecture
+
+Design the system using specialised generation workflows.
+
+Recommended logical services:
+
+- Course Request Interpreter.
+- Prerequisite Analysis Service.
+- Curriculum Planner.
+- Module Generator.
+- Lesson Generator.
+- Exercise Generator.
+- Assessment Generator.
+- Content Validation Service.
+- Course Persistence Service.
+- Learning Adaptation Service.
+
+These can initially be implemented as modular backend functions rather than separate infrastructure services.
+
+Use Gemini through secure backend operations.
+
+Use structured output schemas wherever appropriate.
+
+Validate generated JSON before saving it.
+
+Use retries for transient failures.
+
+Respect token limits, usage quotas, model availability, and costs.
+
+Never expose the Gemini API key in browser code.
+
+## 8.11 Course Discovery Integration
+
+If the student searches for a course that already exists:
+
+- Display available course information.
+- Show its source or generation type.
+- Offer a personalised learning sequence.
+- Allow the student to enrol.
+
+If no suitable course exists:
+
+- Offer AI course generation.
+- Generate a new curriculum.
+- Save the result to the student's account.
+
+Do not display fabricated third-party courses.
+
+Do not claim that an existing resource has been verified unless its availability and source have been checked.
+
+---
+
+END OF PART 1 FOUNDATION AND COURSE GENERATION SPECIFICATION.
+
+CONTINUE WITH PART 2: STUDENT DASHBOARD, COURSE DISCOVERY, LEARNING PATHS, INTERACTIVE LESSON ENVIRONMENT, AI TUTOR, QUIZZES, ASSESSMENTS, KNOWLEDGE GAP DETECTION, AND ADAPTIVE LEARNING.

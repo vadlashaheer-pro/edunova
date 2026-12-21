@@ -1,0 +1,1799 @@
+# EDUNOVA — MASTER BUILD PROMPT
+## PART 3 OF 4: KNOWLEDGE RETENTION, SMART NOTES, DOCUMENT INTELLIGENCE, STUDY PLANNING, ANALYTICS AND PRODUCTIVITY
+
+---
+
+# INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Continue developing the existing EduNova application using the foundations and features specified in Parts 1 and 2.
+
+**THIS IS A CONTINUATION OF THE EXISTING PROJECT. DO NOT REBUILD THE APPLICATION FROM SCRATCH.**
+
+Before implementing:
+
+1. Inspect the existing codebase and identify which features from Parts 1 and 2 have actually been implemented.
+2. Preserve working functionality and existing design decisions.
+3. Reuse the established authentication, database, backend, AI services, navigation, and design system.
+4. Integrate the new features into the existing application.
+5. Do not create duplicate navigation items or unnecessary database structures.
+6. Make every feature functional rather than merely creating its interface.
+7. Use real user data and actual AI processing where required.
+8. Never represent mock information as real student activity.
+9. Clearly identify features that require additional API configuration, permissions, or infrastructure.
+10. Maintain compatibility with the previously established EduNova architecture.
+
+The objective is to make EduNova more than a learning application. It should become a student's personal knowledge system, study assistant, revision companion, and academic productivity workspace.
+
+# SECTION 1 — AI FLASHCARDS AND SMART MEMORY SYSTEM
+
+## 1.1 Feature vision
+
+Build a powerful flashcard system that helps students remember information over long periods.
+
+The system should automatically turn learning material into useful revision cards and schedule reviews based on the student's performance.
+
+Flashcards should integrate with:
+
+- Courses.
+- Lessons.
+- Quizzes.
+- Notes.
+- Uploaded documents.
+- Knowledge gaps.
+- Learning paths.
+- AI Tutor conversations.
+
+Students must also be able to create their own flashcards manually.
+
+## 1.2 Flashcard dashboard
+
+Create a dedicated Flashcards page.
+
+Display:
+
+- Total flashcards.
+- Cards due today.
+- Cards reviewed today.
+- Cards currently being learned.
+- Cards marked difficult.
+- Overall review activity.
+- Upcoming review workload.
+
+Include clear actions:
+
+- Start Review.
+- Create Flashcards.
+- Generate with AI.
+- Import Flashcards.
+- Browse Decks.
+
+Display the student's decks in a clean card-based layout.
+
+Each deck should show:
+
+- Deck name.
+- Subject.
+- Number of cards.
+- Number due for review.
+- Last reviewed date.
+- Progress.
+- Deck colour or cover.
+
+Allow searching, filtering, sorting, renaming, archiving, and deleting decks.
+
+## 1.3 Flashcard creation
+
+Support multiple creation methods.
+
+**Manual creation**
+
+Students can create cards containing:
+
+- Front side.
+- Back side.
+- Optional explanation.
+- Optional example.
+- Optional image.
+- Subject.
+- Tags.
+- Difficulty.
+- Related course or lesson.
+
+**AI generation**
+
+Allow students to generate flashcards from:
+
+- A topic.
+- A lesson.
+- A complete module.
+- A course.
+- Notes.
+- Uploaded documents.
+- Selected text.
+- AI Tutor conversations.
+
+Example:
+
+"I want 20 flashcards about Newton's laws of motion."
+
+The AI should identify important concepts and create useful question-answer pairs.
+
+Avoid generating trivial, repetitive, or ambiguous cards.
+
+**Bulk creation**
+
+Support creating multiple cards in one session.
+
+Provide editing and preview before saving.
+
+## 1.4 Flashcard study interface
+
+Create an immersive, distraction-free revision interface.
+
+Include:
+
+- Card front.
+- Flip interaction.
+- Card back.
+- Progress indicator.
+- Deck name.
+- Review session progress.
+- Keyboard controls where appropriate.
+
+After viewing the answer, ask the student to evaluate their recall.
+
+Suggested options:
+
+- Again.
+- Hard.
+- Good.
+- Easy.
+
+These responses must affect the next scheduled review.
+
+Use smooth, subtle animations and ensure the interface works with touchscreens and keyboards.
+
+## 1.5 Spaced repetition engine
+
+Implement a genuine spaced repetition system.
+
+The purpose is to schedule revision at increasingly appropriate intervals based on how well the student remembers each card.
+
+The scheduling engine should consider:
+
+- Previous review result.
+- Number of successful reviews.
+- Difficulty.
+- Time since previous review.
+- Current review interval.
+- Lapses.
+- Relearning history.
+
+Use a documented scheduling algorithm, such as a well-defined SM-2-style implementation or another suitable spaced repetition method.
+
+Keep the scheduling logic separate from the UI and AI services.
+
+Do not ask Gemini to calculate every review interval. Scheduling should use deterministic application logic.
+
+Store the following for each card:
+
+- Last reviewed timestamp.
+- Next review timestamp.
+- Current interval.
+- Review count.
+- Lapse count.
+- Ease or difficulty parameter.
+- Current learning state.
+
+Handle time zones and date boundaries correctly.
+
+## 1.6 Daily review sessions
+
+Create a daily review experience.
+
+When the student opens Flashcards, show the number of cards due.
+
+The student should be able to:
+
+- Review all due cards.
+- Review a selected deck.
+- Review difficult cards.
+- Practise new cards.
+- Start a custom session.
+
+At the end of a session, display:
+
+- Cards reviewed.
+- Correct recall rate, where meaningful.
+- Cards that need additional practice.
+- Time spent.
+- Upcoming review workload.
+
+Never fabricate a perfect recall percentage.
+
+## 1.7 Smart flashcard recommendations
+
+Automatically identify useful flashcard opportunities.
+
+Examples:
+
+- A lesson contains several important definitions.
+- A student repeatedly forgets a formula.
+- A quiz reveals confusion between similar concepts.
+- A student has not revised an important topic for a long time.
+
+Offer to generate relevant cards.
+
+Do not create unlimited flashcards automatically without user control.
+
+Allow students to review and approve generated decks.
+
+## 1.8 Flashcard import and export
+
+Support appropriate import and export formats.
+
+Where practical, support:
+
+- CSV import.
+- CSV export.
+- Structured JSON backup.
+- Copying cards between decks.
+
+Validate imported data and show errors clearly.
+
+Avoid importing malformed records silently.
+
+---
+
+# SECTION 2 — SMART NOTES AND PERSONAL KNOWLEDGE WORKSPACE
+
+## 2.1 Feature vision
+
+Build a rich note-taking system that becomes the student's personal knowledge workspace.
+
+Students should be able to take notes while learning, organise information, collect explanations, and use AI to improve their understanding.
+
+Notes should not be isolated documents. They should connect to relevant courses, lessons, subjects, and concepts.
+
+## 2.2 Notes dashboard
+
+Create a dedicated My Notes page.
+
+Include:
+
+- Recently edited notes.
+- Pinned notes.
+- Favourite notes.
+- Notes organised by subject.
+- Notes organised by course.
+- Recently created notes.
+- AI-generated summaries.
+- Search.
+
+Provide a prominent Create Note action.
+
+Support both list and grid layouts.
+
+## 2.3 Note editor
+
+Create a comfortable, distraction-free editor.
+
+Support:
+
+- Titles.
+- Headings.
+- Paragraphs.
+- Bold and italic text.
+- Lists.
+- Checklists.
+- Tables.
+- Blockquotes.
+- Code blocks.
+- Mathematical notation.
+- Links.
+- Images.
+- Highlighted text.
+- Dividers.
+
+The editor should feel polished and responsive.
+
+Avoid building a complicated editor with unnecessary controls.
+
+## 2.4 Automatic saving
+
+Implement reliable autosave.
+
+Requirements:
+
+- Save changes after a short inactivity period or through an appropriate controlled save mechanism.
+- Display saving, saved, and failed states.
+- Avoid creating a new database record for every keystroke.
+- Handle temporary network disconnections.
+- Prevent silent loss of edits.
+- Resolve simultaneous editing conflicts safely.
+
+Use revision history where practical.
+
+Do not show "Saved" until the backend has confirmed persistence.
+
+## 2.5 Note organisation
+
+Allow students to organise notes using:
+
+- Folders.
+- Subjects.
+- Courses.
+- Tags.
+- Colours.
+- Favourites.
+- Pinned status.
+
+Allow notes to be moved between folders.
+
+Support nested folders only if the data model can handle them reliably.
+
+Provide useful sorting options:
+
+- Recently updated.
+- Recently created.
+- Alphabetical.
+- Subject.
+- Course.
+
+## 2.6 AI note assistant
+
+Integrate an AI assistant into the note editor.
+
+Useful actions include:
+
+**Summarise**
+
+Create a concise summary while preserving the important meaning.
+
+**Improve**
+
+Improve readability, grammar, organisation, and clarity without changing the student's intended meaning.
+
+**Explain**
+
+Explain difficult sections in simpler language.
+
+**Expand**
+
+Add more detail to a selected concept.
+
+**Generate examples**
+
+Create examples related to the selected text.
+
+**Create flashcards**
+
+Turn selected notes into revision cards.
+
+**Generate quiz**
+
+Create a quiz based on the note.
+
+**Create outline**
+
+Organise unstructured notes into a logical outline.
+
+**Extract key points**
+
+Identify important facts, definitions, formulas, and concepts.
+
+**Find knowledge gaps**
+
+Identify concepts in the notes that may require additional explanation or prerequisites.
+
+## 2.7 AI editing safeguards
+
+Never overwrite the student's original notes without permission.
+
+For AI transformations:
+
+- Show the proposed result.
+- Allow preview.
+- Provide Apply and Cancel actions.
+- Preserve the original text until the student approves.
+- Keep a revision history where practical.
+
+Clearly distinguish student-written content from AI-generated suggestions when useful.
+
+## 2.8 Note connections
+
+Allow students to link notes to:
+
+- Courses.
+- Lessons.
+- Learning paths.
+- Concepts.
+- Flashcard decks.
+- Assessments.
+- Uploaded documents.
+
+For example, a note about gravity could link to the physics course and its relevant lesson.
+
+Display these relationships on the note details page.
+
+## 2.9 Search and retrieval
+
+Implement search across the student's notes.
+
+Support:
+
+- Title search.
+- Text search.
+- Subject filters.
+- Tag filters.
+- Folder filters.
+
+Where feasible, introduce semantic search to find conceptually related notes even when the exact wording differs.
+
+Do not expose one student's notes to another student.
+
+## 2.10 Note export
+
+Allow exporting notes in supported formats.
+
+Prioritise:
+
+- PDF.
+- Markdown.
+- Plain text.
+
+If DOCX export is supported, preserve basic formatting.
+
+Generate files securely and provide clear download feedback.
+
+---
+
+# SECTION 3 — DOCUMENT INTELLIGENCE
+
+## 3.1 Feature vision
+
+Create a document intelligence system that allows students to upload learning material and interact with it through AI.
+
+The goal is to transform documents into useful learning resources.
+
+Students should be able to ask questions, create summaries, generate flashcards, produce quizzes, and extract important concepts.
+
+## 3.2 Document library
+
+Create a Documents page showing:
+
+- Uploaded files.
+- File names.
+- File types.
+- Upload dates.
+- Processing status.
+- File size.
+- Associated subject.
+- Associated course.
+- Available AI actions.
+
+Provide an upload button and a clear drag-and-drop upload area.
+
+## 3.3 Supported file types
+
+Support appropriate formats, prioritising:
+
+- PDF.
+- DOCX.
+- TXT.
+- Images containing readable text.
+
+Additional formats may be added later if the required processing libraries and infrastructure are available.
+
+Validate file extensions, MIME types, sizes, and actual content.
+
+Do not trust the file extension alone.
+
+## 3.4 Secure upload system
+
+Implement:
+
+- Authentication checks.
+- File size limits.
+- File type validation.
+- Secure storage.
+- User ownership checks.
+- Upload progress.
+- Error handling.
+- Safe deletion.
+- Processing status.
+
+Use the configured storage service.
+
+Do not store sensitive file contents in publicly accessible locations.
+
+Use temporary access URLs where appropriate.
+
+## 3.5 Document processing pipeline
+
+Implement a reliable processing workflow.
+
+1. Student selects a document.
+2. Backend validates the file.
+3. File is uploaded to secure storage.
+4. A document-processing job is created.
+5. Text is extracted.
+6. Document structure is identified.
+7. Relevant sections are divided into manageable chunks.
+8. Metadata is generated.
+9. Processing results are saved.
+10. The document becomes available for AI interaction.
+
+Use explicit processing states:
+
+- Uploading.
+- Uploaded.
+- Processing.
+- Extracting text.
+- Preparing for AI.
+- Ready.
+- Failed.
+
+Display meaningful failure messages.
+
+Do not display a document as ready when extraction failed.
+
+## 3.6 Document understanding
+
+Extract useful information where available:
+
+- Title.
+- Headings.
+- Sections.
+- Paragraphs.
+- Tables.
+- Definitions.
+- Important terms.
+- Formulas.
+- References.
+- Page numbers.
+
+Preserve page or section references when possible so the student can locate information in the original document.
+
+For scanned PDFs and images, use OCR where configured.
+
+Explain when text extraction may be incomplete.
+
+## 3.7 Chat with documents
+
+Allow students to ask questions about an uploaded document.
+
+Examples:
+
+- "Summarise chapter three."
+- "Explain the second law mentioned in this document."
+- "What are the important formulas?"
+- "Create 15 examination questions from this PDF."
+- "Explain page 12 in simpler language."
+- "Compare the two theories discussed here."
+
+Use retrieval-based document question answering.
+
+The system should retrieve relevant sections before generating an answer.
+
+Do not send an entire large document to the model unnecessarily.
+
+## 3.8 Source-grounded answers
+
+When answering from a document:
+
+- Use retrieved document content.
+- Provide page or section references where available.
+- Distinguish document claims from additional explanation.
+- State when the document does not contain the requested information.
+- Avoid inventing quotations or page references.
+- Preserve the source document's context.
+
+If the AI uses general knowledge to supplement the document, make that distinction clear.
+
+## 3.9 Document AI tools
+
+Provide the following tools:
+
+**Document Summary**
+
+Generate a structured summary.
+
+**Chapter Summary**
+
+Summarise a selected chapter or section.
+
+**Key Concepts**
+
+Extract important concepts and definitions.
+
+**Formula Extractor**
+
+Identify formulas and explain their variables and uses.
+
+**Flashcard Generator**
+
+Create revision cards from selected content.
+
+**Quiz Generator**
+
+Generate questions from the document.
+
+**Study Guide Generator**
+
+Create an organised study guide.
+
+**Question Answering**
+
+Answer questions grounded in the uploaded document.
+
+**Simplify Content**
+
+Rewrite difficult passages in easier language without changing their meaning.
+
+**Important Topic Finder**
+
+Identify concepts that deserve additional revision.
+
+## 3.10 Document-to-course conversion
+
+Allow students to convert documents into structured learning material.
+
+For example:
+
+A student uploads a chapter on electricity and requests:
+
+"Turn this chapter into a complete learning course."
+
+EduNova should:
+
+1. Analyse the document.
+2. Identify the subject and major concepts.
+3. Extract the learning objectives.
+4. Organise topics into modules.
+5. Generate lessons based on the source material.
+6. Create practice questions.
+7. Generate revision material.
+8. Preserve references to the original document.
+
+The generated course must remain distinguishable from the original document.
+
+Do not reproduce copyrighted material inappropriately. Use permitted processing, original explanations, summaries, and references, respecting applicable rights and licensing.
+
+## 3.11 Document management
+
+Allow students to:
+
+- Rename documents.
+- Organise documents into folders.
+- Add tags.
+- Link documents to courses.
+- Search documents.
+- Delete documents.
+- Review processing status.
+
+When a student deletes a document, handle associated extracted content and generated records according to the application's retention and deletion policies.
+
+---
+
+# SECTION 4 — AI STUDY PLANNER
+
+## 4.1 Feature vision
+
+Build an intelligent study planner that helps students organise learning around their actual goals, available time, deadlines, and learning needs.
+
+The planner should create realistic schedules, not overwhelming lists of tasks.
+
+## 4.2 Planner dashboard
+
+Create a dedicated Study Planner page.
+
+Include:
+
+- Today's schedule.
+- Upcoming sessions.
+- Weekly overview.
+- Monthly calendar.
+- Pending study tasks.
+- Completed tasks.
+- Upcoming deadlines.
+- Revision sessions.
+- Study time statistics.
+
+Provide a clear Create Study Plan action.
+
+## 4.3 Study-plan creation
+
+Allow students to describe their goals.
+
+Examples:
+
+- "I have a mathematics examination in three weeks."
+- "I want to study physics for one hour every day."
+- "I need to complete this programming course within a month."
+- "I want to prepare for five subjects before my examinations."
+
+Ask for essential missing information when needed.
+
+Relevant information may include:
+
+- Goal.
+- Subject.
+- Deadline.
+- Available study days.
+- Daily study time.
+- Existing commitments.
+- Current knowledge.
+- Priority.
+
+Do not require unnecessary information.
+
+## 4.4 AI schedule generation
+
+Generate a realistic study schedule based on:
+
+- Available time.
+- Learning goals.
+- Course requirements.
+- Knowledge gaps.
+- Revision needs.
+- Deadlines.
+- Estimated task duration.
+- Previous study behaviour.
+
+Break large goals into manageable sessions.
+
+For example, instead of scheduling "Learn all of physics", divide the goal into concepts, lessons, practice, and revision.
+
+## 4.5 Scheduling rules
+
+Use deterministic scheduling logic for dates, conflicts, and time calculations.
+
+AI can recommend task ordering and estimate effort, but the application must validate the final schedule.
+
+Avoid:
+
+- Overlapping sessions.
+- Impossible daily workloads.
+- Scheduling tasks in the past.
+- Ignoring student availability.
+- Repeatedly placing unfinished work into already full days.
+
+Leave reasonable flexibility for breaks and unexpected interruptions.
+
+## 4.6 Calendar views
+
+Provide:
+
+**Daily view**
+
+Detailed timetable of study sessions.
+
+**Weekly view**
+
+Overview of study commitments and progress.
+
+**Monthly view**
+
+Longer-term goals, deadlines, and milestones.
+
+Allow students to move between views.
+
+## 4.7 Study session cards
+
+Each session should show:
+
+- Subject.
+- Task title.
+- Related course or lesson.
+- Planned duration.
+- Scheduled time.
+- Priority.
+- Status.
+
+Actions:
+
+- Start Session.
+- Complete.
+- Reschedule.
+- Edit.
+- Skip.
+- Open Related Lesson.
+
+Every action must update the actual saved task.
+
+## 4.8 Adaptive rescheduling
+
+If a student misses a study session:
+
+1. Mark the session as missed or incomplete.
+2. Ask whether they want to reschedule where appropriate.
+3. Identify available time.
+4. Preserve upcoming deadlines.
+5. Recalculate the schedule.
+6. Avoid creating an unrealistic backlog.
+
+If a student consistently finishes sessions early, use that information cautiously when adjusting future estimates.
+
+## 4.9 Study reminders
+
+Allow students to configure reminders for:
+
+- Upcoming sessions.
+- Daily study goals.
+- Examination deadlines.
+- Flashcard reviews.
+- Revision tasks.
+- Learning milestones.
+
+Provide notification controls and respect the user's preferences.
+
+## 4.10 Plan progress
+
+Display:
+
+- Planned study time.
+- Actual study time.
+- Completed sessions.
+- Missed sessions.
+- Goal completion.
+- Upcoming tasks.
+
+Use actual data.
+
+---
+
+# SECTION 5 — LEARNING ANALYTICS AND PERFORMANCE REPORTS
+
+## 5.1 Feature vision
+
+Create an analytics system that helps students understand their learning progress.
+
+Analytics should answer meaningful questions rather than display attractive but meaningless statistics.
+
+Students should be able to understand:
+
+- How consistently they study.
+- What they have completed.
+- Which concepts are improving.
+- Where they struggle.
+- Whether they remember older material.
+- Whether they are progressing toward their goals.
+
+## 5.2 Analytics dashboard
+
+Create a dedicated Analytics page with sections for:
+
+- Learning overview.
+- Study activity.
+- Course progress.
+- Subject performance.
+- Assessment performance.
+- Knowledge mastery.
+- Revision activity.
+- Goal achievement.
+
+Provide useful time filters:
+
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom date range, where supported.
+
+## 5.3 Study activity analytics
+
+Display:
+
+- Total study duration.
+- Average daily study duration.
+- Study sessions completed.
+- Active study days.
+- Weekly consistency.
+- Learning activity over time.
+
+Use clear charts and explanations.
+
+Do not treat time spent as a direct measurement of understanding.
+
+## 5.4 Course analytics
+
+For each course, display:
+
+- Completion percentage.
+- Completed lessons.
+- Remaining lessons.
+- Assessment performance.
+- Recent activity.
+- Learning milestones.
+
+Distinguish between starting a course, viewing content, completing lessons, and demonstrating mastery.
+
+## 5.5 Subject performance
+
+Provide subject-level insights.
+
+Examples:
+
+- Mathematics: improving conceptual understanding.
+- Physics: strong recent assessment performance.
+- Chemistry: additional revision recommended.
+
+These statements must be supported by recorded evidence.
+
+Where there is insufficient evidence, display "Not enough data yet."
+
+## 5.6 Assessment analytics
+
+Track:
+
+- Quiz scores.
+- Assessment history.
+- Accuracy trends.
+- Topic-level performance.
+- Question-type performance.
+- Difficulty-level performance.
+- Common mistakes.
+
+Allow students to compare attempts over time.
+
+Do not hide poor results or overwrite older attempts.
+
+## 5.7 Retention analytics
+
+Where sufficient spaced-repetition data exists, display:
+
+- Cards remembered.
+- Cards requiring additional review.
+- Review consistency.
+- Repeatedly forgotten concepts.
+- Retention trends.
+
+Do not claim to measure the student's exact memory capacity.
+
+Clearly explain that these are estimates based on observed review performance.
+
+## 5.8 Personalised insights
+
+Generate useful insights from actual learning activity.
+
+Examples:
+
+- "You completed more study sessions this week than last week."
+- "Fractions may need additional practice before you continue with algebra."
+- "Your recent physics quiz results have improved."
+- "You have several flashcards due for review."
+
+Only generate an insight when the underlying evidence supports it.
+
+Provide a link to the relevant activity or recommendation.
+
+## 5.9 Progress reports
+
+Allow students to generate a progress report.
+
+Include:
+
+- Selected reporting period.
+- Study activity.
+- Course progress.
+- Assessment performance.
+- Knowledge improvements.
+- Recommended next steps.
+
+Allow PDF export if the required file-generation infrastructure is configured.
+
+Reports must not reveal private information to unauthorised people.
+
+---
+
+# SECTION 6 — ACHIEVEMENTS, GOALS AND GAMIFICATION
+
+## 6.1 Feature vision
+
+Introduce a thoughtful achievement system that encourages consistent learning.
+
+Gamification should support genuine educational progress rather than encourage meaningless activity or unhealthy competition.
+
+Do not turn EduNova into a distracting game.
+
+## 6.2 Achievement system
+
+Create achievements for meaningful milestones.
+
+Examples:
+
+**Learning achievements**
+- First Lesson Completed.
+- First Course Started.
+- First Course Completed.
+- Ten Lessons Completed.
+- Fifty Lessons Completed.
+
+**Consistency achievements**
+- Three-Day Learning Streak.
+- Seven-Day Learning Streak.
+- Fourteen-Day Learning Streak.
+- Monthly Consistency.
+
+**Knowledge achievements**
+- First Assessment Completed.
+- Improved Assessment Score.
+- Mastered a Concept.
+- Completed a Revision Cycle.
+
+**Productivity achievements**
+- First Study Plan Completed.
+- First Study Goal Reached.
+- First Flashcard Deck Created.
+- First Document Converted into Learning Material.
+
+Only award achievements when their actual conditions are satisfied.
+
+## 6.3 Achievement page
+
+Display:
+
+- Earned achievements.
+- Locked achievements.
+- Achievement descriptions.
+- Unlock conditions.
+- Achievement dates.
+- Progress toward selected achievements.
+
+Use tasteful icons and visual treatments.
+
+Avoid aggressive notifications.
+
+## 6.4 Learning points
+
+If implementing points, award them for meaningful actions.
+
+Examples:
+
+- Completing a lesson.
+- Finishing a study session.
+- Completing an assessment.
+- Revising due flashcards.
+- Reaching a learning milestone.
+
+Do not award unlimited points for repeatedly clicking the same button.
+
+Implement server-side validation and duplicate-event protection.
+
+Points should be motivational indicators, not measures of intelligence.
+
+## 6.5 Learning streaks
+
+Calculate streaks using reliable date handling and the student's configured time zone.
+
+Define exactly what qualifies as a learning day.
+
+For example, a student may qualify by completing a meaningful learning activity rather than simply opening the application.
+
+Allow students to disable streak-related reminders.
+
+Do not shame students for missing a day.
+
+## 6.6 Personal goals
+
+Allow students to create goals such as:
+
+- Study mathematics for five hours this week.
+- Complete two lessons daily.
+- Finish a course by a selected date.
+- Review twenty flashcards each day.
+- Practise programming three times a week.
+
+Show goal progress based on real activity.
+
+Allow goals to be edited, paused, completed, or deleted.
+
+---
+
+# SECTION 7 — FOCUS MODE AND POMODORO TIMER
+
+## 7.1 Feature vision
+
+Create a distraction-free focus environment that helps students concentrate during study sessions.
+
+## 7.2 Focus page
+
+Create a dedicated Focus Mode page with:
+
+- Large timer.
+- Current study task.
+- Selected subject.
+- Session duration.
+- Session progress.
+- Start, Pause, Resume, and End controls.
+
+Use a calm interface with minimal distractions.
+
+## 7.3 Timer modes
+
+Provide configurable focus modes.
+
+Suggested presets:
+
+- 25 minutes focus / 5 minutes break.
+- 50 minutes focus / 10 minutes break.
+- 90 minutes deep focus.
+- Custom duration.
+
+Allow students to adjust focus and break durations.
+
+Do not force a single productivity method on every learner.
+
+## 7.4 Focus session workflow
+
+1. Student selects a task or subject.
+2. Student chooses a duration.
+3. Timer begins.
+4. Student can pause or end the session.
+5. Completed session is recorded.
+6. A break can begin.
+7. Session summary appears.
+
+Store:
+
+- Start time.
+- End time.
+- Actual focused duration.
+- Planned duration.
+- Completion status.
+- Associated course or task.
+
+Do not count paused time as focused time.
+
+## 7.5 Timer reliability
+
+The timer must remain accurate when:
+
+- The browser tab is inactive.
+- The page is refreshed.
+- The device temporarily sleeps.
+- The user navigates between pages.
+
+Do not rely solely on continuously decrementing a frontend counter.
+
+Persist timestamps and calculate remaining duration from a reliable time reference.
+
+Handle interrupted sessions honestly.
+
+## 7.6 Focus analytics
+
+Display:
+
+- Focus sessions completed.
+- Total focused time.
+- Average session duration.
+- Weekly focus activity.
+- Subjects studied.
+
+Do not claim to monitor attention or eye movement unless an explicitly configured, consent-based feature genuinely supports it.
+
+---
+
+# SECTION 8 — RESOURCE DISCOVERY
+
+## 8.1 Feature vision
+
+Help students discover useful external learning resources.
+
+EduNova should help students find appropriate educational material beyond its own generated lessons.
+
+## 8.2 Resource categories
+
+Support discovery of:
+
+- Educational websites.
+- Videos.
+- Open textbooks.
+- Research articles.
+- Documentation.
+- Interactive simulations.
+- Practice platforms.
+- Reference materials.
+- Open educational resources.
+
+## 8.3 Resource search
+
+Allow students to search naturally.
+
+Examples:
+
+- "Best free resources to learn Python."
+- "Interactive simulation for electricity."
+- "Beginner-friendly calculus explanations."
+- "Open textbooks for biology."
+- "Resources about black holes."
+
+## 8.4 Resource recommendations
+
+Recommend resources based on:
+
+- Current subject.
+- Learning objective.
+- Demonstrated level.
+- Learning gaps.
+- Preferred format.
+- Language preference.
+
+Explain why a resource is recommended.
+
+## 8.5 Resource cards
+
+Each resource should display, where available:
+
+- Title.
+- Provider.
+- Description.
+- Resource category.
+- Language.
+- Access type.
+- Source URL.
+- Relevant subject.
+- Verification status.
+
+Never fabricate a resource or claim that a link has been checked when it has not.
+
+## 8.6 Resource quality
+
+Where information is available, assess:
+
+- Source credibility.
+- Educational relevance.
+- Date or freshness.
+- Accessibility.
+- Licensing.
+- Whether registration is required.
+
+Distinguish between open, free-to-access, paid, and subscription-based resources.
+
+Do not label a resource free merely because its landing page is accessible.
+
+## 8.7 External links
+
+External resources should open through safe link handling.
+
+Clearly identify when the student is leaving EduNova.
+
+Do not embed untrusted websites in privileged application contexts.
+
+## 8.8 Saved resources
+
+Allow students to save useful resources to their Learning Library.
+
+Preserve the original URL and available metadata.
+
+---
+
+# SECTION 9 — PERSONAL LEARNING LIBRARY
+
+## 9.1 Feature vision
+
+Build one central location where students can access everything they have collected or created in EduNova.
+
+The Learning Library should act as a personal knowledge repository.
+
+## 9.2 Library content
+
+Support:
+
+- Saved courses.
+- Saved lessons.
+- Notes.
+- Documents.
+- Flashcard decks.
+- External resources.
+- Bookmarks.
+- AI-generated study guides.
+- Learning paths.
+- Revision materials.
+
+## 9.3 Library organisation
+
+Allow:
+
+- Collections.
+- Folders.
+- Tags.
+- Favourites.
+- Search.
+- Sorting.
+- Filtering.
+
+Provide a clear distinction between content created by the student, generated by EduNova, and saved from external sources.
+
+## 9.4 Collection creation
+
+Allow students to create custom collections.
+
+Examples:
+
+- Physics Examination Preparation.
+- Python Programming.
+- Important Mathematics Formulas.
+- Astronomy Research.
+- Final Semester Revision.
+
+Students should be able to add and remove items without duplicating the original content.
+
+Use references to existing records where appropriate.
+
+## 9.5 Library search
+
+Implement search across library items.
+
+Where feasible, provide semantic search.
+
+For example:
+
+Searching "electricity formulas" should be capable of finding related saved notes even when the exact phrase differs.
+
+Respect ownership and access permissions.
+
+## 9.6 Library management
+
+Allow students to:
+
+- Rename collections.
+- Reorder items.
+- Move items.
+- Remove saved items.
+- Archive old collections.
+- Delete collections.
+
+Deleting a saved reference must not automatically delete the original note, course, or document unless the student explicitly requests deletion of that original item.
+
+---
+
+# SECTION 10 — NOTIFICATIONS AND REMINDERS
+
+## 10.1 Notification centre
+
+Create a notification centre accessible from the main application navigation.
+
+Support notification categories:
+
+- Study reminders.
+- Flashcard reviews.
+- Course milestones.
+- Assessment results.
+- Study-plan updates.
+- Learning recommendations.
+- Account and security alerts.
+
+## 10.2 Notification design
+
+Each notification should include:
+
+- Title.
+- Short message.
+- Timestamp.
+- Category.
+- Read/unread state.
+- Relevant destination.
+
+Allow students to mark notifications as read, dismiss them, or open the associated feature.
+
+## 10.3 Notification preferences
+
+Create settings for:
+
+- Enable or disable reminders.
+- Daily study reminders.
+- Flashcard reminders.
+- Assessment reminders.
+- Goal notifications.
+- Email notifications, if configured.
+- Push notifications, if configured.
+
+Respect user preferences.
+
+Do not send notifications without appropriate permission.
+
+## 10.4 Notification delivery
+
+Use a secure backend delivery mechanism.
+
+Do not rely on the browser being open for every scheduled reminder.
+
+If push notifications are not configured, do not pretend they are working.
+
+Clearly distinguish in-app notifications from email or device push notifications.
+
+## 10.5 Notification quality
+
+Avoid:
+
+- Duplicate reminders.
+- Excessive notifications.
+- Misleading urgency.
+- Notifications for activities already completed.
+- Repeatedly reminding students about goals they have intentionally paused.
+
+---
+
+# SECTION 11 — PERSONALISATION AND ACCESSIBILITY SETTINGS
+
+## 11.1 Learning preferences
+
+Extend the existing profile settings with:
+
+- Preferred language.
+- Preferred explanation depth.
+- Preferred teaching mode.
+- Daily study target.
+- Preferred study days.
+- Preferred reminder time.
+- Preferred content format.
+
+These preferences should influence relevant application behaviour.
+
+## 11.2 Accessibility preferences
+
+Where practical, provide:
+
+- Text-size adjustment.
+- Reduced-motion setting.
+- High-contrast option.
+- Reading-friendly layout.
+- Keyboard accessibility.
+- Caption support for compatible media.
+- Language settings.
+
+Do not make accessibility features dependent on a premium subscription.
+
+## 11.3 Privacy controls
+
+Allow students to review relevant data and manage privacy settings.
+
+Support appropriate controls for:
+
+- Conversation history.
+- Uploaded documents.
+- Saved notes.
+- Learning activity.
+- Notifications.
+- Account data.
+
+Respect applicable data-protection requirements.
+
+## 11.4 Data export and deletion
+
+Where supported, allow students to request an export of their personal learning information.
+
+Provide appropriate account deletion and data-retention workflows.
+
+Deletion should be handled securely, with clear explanations of what will be removed and what may be retained for legitimate operational or legal reasons.
+
+---
+
+# SECTION 12 — CROSS-FEATURE INTELLIGENCE
+
+Connect all Part 3 features with the learning intelligence established in Part 2.
+
+The system should behave as one coherent environment.
+
+Examples:
+
+| User activity | Connected feature response |
+|---|---|
+| Completes a lesson | Offer relevant flashcards |
+| Repeatedly forgets a concept | Increase appropriate revision priority |
+| Uploads a PDF | Offer summaries, quizzes and flashcards |
+| Creates a note | Allow conversion into a study guide |
+| Performs poorly on a quiz | Recommend relevant lessons and practice |
+| Completes a study session | Update planner and learning analytics |
+| Reaches a goal | Update achievements |
+| Saves an external resource | Add it to the Learning Library |
+| Misses a study session | Offer realistic rescheduling |
+| Completes a flashcard review | Update spaced repetition records |
+| Revises a knowledge gap | Reassess the relevant concept |
+| Creates a course | Allow related study plans and notes |
+
+Use shared services and consistent data relationships.
+
+Avoid separate, disconnected progress calculations.
+
+---
+
+# SECTION 13 — BACKEND AND DATA ARCHITECTURE
+
+Extend the existing database model to support these features.
+
+The following entities are conceptual and should be adapted to the established architecture.
+
+### Flashcards
+- FlashcardDeck
+- Flashcard
+- FlashcardReview
+- ReviewSchedule
+
+### Notes
+- Note
+- NoteFolder
+- NoteTag
+- NoteRevision
+- NoteLink
+
+### Documents
+- UploadedDocument
+- DocumentProcessingJob
+- DocumentSection
+- DocumentChunk
+- DocumentMetadata
+
+### Planner
+- StudyPlan
+- StudyTask
+- StudySession
+- StudyReminder
+
+### Analytics
+- LearningActivity
+- LearningMetric
+- ProgressSnapshot
+- LearningInsight
+
+### Gamification
+- Achievement
+- UserAchievement
+- LearningGoal
+- GoalProgress
+- RewardEvent
+
+### Focus
+- FocusSession
+- FocusPreference
+
+### Resources and library
+- LearningResource
+- SavedResource
+- LibraryCollection
+- LibraryItem
+
+### Notifications
+- Notification
+- NotificationPreference
+- NotificationDelivery
+
+For all records:
+
+- Use stable identifiers.
+- Include ownership information where appropriate.
+- Store timestamps consistently.
+- Validate input.
+- Enforce access permissions.
+- Avoid duplicate events.
+- Define deletion behaviour.
+- Support safe updates.
+
+## 13.1 Background jobs
+
+Use background processing for operations that may take significant time.
+
+Examples:
+
+- Document extraction.
+- OCR.
+- Large flashcard generation.
+- Document summarisation.
+- Course conversion.
+- Scheduled reminders.
+- Analytics aggregation.
+
+Use reliable job states, retry handling, and duplicate protection.
+
+Do not keep long-running processing dependent on an open browser tab.
+
+## 13.2 AI cost and efficiency
+
+Use AI only where it adds value.
+
+Use deterministic logic for:
+
+- Timers.
+- Scheduling.
+- Date calculations.
+- Review intervals.
+- Progress percentages.
+- Goal completion.
+- Achievement conditions.
+
+Use Gemini for appropriate language and reasoning tasks.
+
+Implement:
+
+- Request validation.
+- Rate limiting.
+- Reasonable token limits.
+- Error handling.
+- Usage tracking.
+- Caching where appropriate.
+- Secure API access.
+
+Avoid unnecessary model calls that increase cost without improving the experience.
+
+---
+
+# SECTION 14 — QUALITY, SECURITY AND PERFORMANCE
+
+## 14.1 Security
+
+Protect:
+
+- Student notes.
+- Uploaded documents.
+- AI conversations.
+- Assessment records.
+- Learning activity.
+- Personal preferences.
+
+Implement appropriate authentication and authorisation.
+
+Validate file access on the backend.
+
+Never trust frontend-only permission checks.
+
+Do not expose API keys, storage credentials, or privileged configuration.
+
+## 14.2 Reliability
+
+All major operations must handle:
+
+- Network failures.
+- Interrupted uploads.
+- AI service failures.
+- Invalid documents.
+- Database errors.
+- Duplicate requests.
+- Expired authentication.
+- Failed background jobs.
+
+Display helpful messages and recovery options.
+
+## 14.3 Performance
+
+- Paginate large lists.
+- Optimise document loading.
+- Lazy-load heavy screens.
+- Avoid repeatedly fetching unchanged data.
+- Use efficient database queries.
+- Keep the note editor responsive.
+- Avoid loading entire documents into the browser unnecessarily.
+- Optimise charts and dashboards.
+
+## 14.4 Responsive design
+
+Every feature must work across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile browser.
+
+Maintain the established EduNova design language.
+
+Ensure controls remain usable on smaller screens.
+
+## 14.5 Accessibility
+
+Implement appropriate:
+
+- Keyboard navigation.
+- Screen-reader support.
+- Accessible form labels.
+- Visible focus states.
+- Colour contrast.
+- Reduced-motion behaviour.
+- Text resizing.
+
+---
+
+# SECTION 15 — REQUIRED TESTING CHECKLIST
+
+Before marking Part 3 complete, test actual functionality.
+
+### Flashcards
+- [ ] Manual card creation works.
+- [ ] AI card generation works.
+- [ ] Cards can be edited and deleted.
+- [ ] Flip interaction works.
+- [ ] Review ratings save correctly.
+- [ ] Spaced repetition scheduling works.
+- [ ] Due-card calculations are accurate.
+- [ ] Review history persists.
+
+### Notes
+- [ ] Notes can be created.
+- [ ] Editing works.
+- [ ] Autosave is reliable.
+- [ ] Formatting works.
+- [ ] AI suggestions can be previewed.
+- [ ] Original content is preserved.
+- [ ] Search and organisation work.
+- [ ] Export works where configured.
+
+### Documents
+- [ ] Secure uploads work.
+- [ ] File validation works.
+- [ ] Processing states update correctly.
+- [ ] Text extraction works for supported files.
+- [ ] Document questions use retrieved content.
+- [ ] Page references are accurate where available.
+- [ ] Document deletion follows retention rules.
+
+### Study planner
+- [ ] Study plans can be created.
+- [ ] AI schedule suggestions are validated.
+- [ ] Tasks can be edited.
+- [ ] Sessions can be completed.
+- [ ] Missed sessions can be rescheduled.
+- [ ] Date and time handling is correct.
+
+### Analytics
+- [ ] Actual activity is displayed.
+- [ ] Course progress is accurate.
+- [ ] Assessment trends are correct.
+- [ ] Empty states are meaningful.
+- [ ] Reports reflect selected dates.
+
+### Achievements
+- [ ] Achievement conditions are enforced.
+- [ ] Duplicate awards are prevented.
+- [ ] Streaks use correct date handling.
+- [ ] Goals update correctly.
+
+### Focus Mode
+- [ ] Timer starts.
+- [ ] Timer pauses and resumes.
+- [ ] Paused time is excluded.
+- [ ] Refreshing does not corrupt timing.
+- [ ] Session records persist.
+
+### Resources and library
+- [ ] Resource links are valid when presented as verified.
+- [ ] Saved items persist.
+- [ ] Collections work.
+- [ ] Search and filters work.
+- [ ] Removing a saved item does not unintentionally delete its original content.
+
+### Notifications
+- [ ] Notification centre loads.
+- [ ] Read/unread states persist.
+- [ ] Preferences work.
+- [ ] Duplicate reminders are prevented.
+- [ ] Delivery channels are represented honestly.
+
+### Overall integration
+- [ ] Flashcards connect to lessons.
+- [ ] Notes connect to courses.
+- [ ] Documents connect to AI tools.
+- [ ] Planner connects to lessons and goals.
+- [ ] Analytics reflect real activity.
+- [ ] Achievements reflect real milestones.
+- [ ] Notifications open the correct destination.
+
+---
+
+# FINAL IMPLEMENTATION INSTRUCTION FOR PART 3
+
+Build these features as a unified extension of EduNova.
+
+Prioritise a reliable student experience over the number of visible features.
+
+Do not create decorative interfaces that have no backend functionality.
+
+Do not claim that a file was processed, a reminder was delivered, a note was saved, or an achievement was unlocked unless the relevant operation actually succeeded.
+
+Keep the code modular, reusable, secure, and maintainable.
+
+If a feature requires infrastructure that is not currently available, implement the appropriate interface and integration architecture, clearly document the missing configuration, and do not pretend the feature is operational.
+
+The ultimate goal is to make EduNova a place where students can not only learn new things but also organise knowledge, retain information, manage their time, measure progress, and continuously improve.
+
+**END OF PART 3.**
+
+**NEXT: PART 4 — COMPLETE BACKEND ARCHITECTURE, DATABASE DESIGN, GEMINI AI INTEGRATION, SECURITY, MOBILE APPLICATION STRATEGY, TESTING, DEPLOYMENT, PERFORMANCE, SCALABILITY, PRICING READINESS, AND FINAL PRODUCTION-QUALITY REQUIREMENTS.**

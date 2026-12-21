@@ -1,0 +1,1460 @@
+# EDUNOVA — MASTER BUILD PROMPT
+## PART 2 OF 4: COMPLETE LEARNING EXPERIENCE AND ADAPTIVE AI INTELLIGENCE
+
+---
+
+# INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Continue developing the existing EduNova application using the foundation, product identity, visual design system, and technical architecture established in Part 1.
+
+**IMPORTANT: THIS IS A CONTINUATION, NOT A NEW PROJECT.**
+
+Before implementing anything:
+
+1. Inspect the existing project structure and understand the components, pages, routes, database models, authentication, design system, and AI integrations already present.
+2. Identify which features are implemented, partially implemented, missing, or broken.
+3. Preserve existing working functionality.
+4. Reuse existing components, styles, services, and database structures wherever appropriate.
+5. Do not create duplicate pages, navigation items, components, or database collections unnecessarily.
+6. Do not replace working implementations simply to produce a different-looking version.
+7. Integrate the following features into the existing EduNova architecture.
+8. Ensure every visible button, tab, card, menu, filter, and interaction has a meaningful function.
+9. Do not use fake course data, simulated AI responses, or fabricated progress as real user information.
+10. If a feature requires an external API, backend configuration, or credentials that are unavailable, implement the appropriate architecture and clearly identify what remains to be configured.
+
+The goal is to transform EduNova from a collection of screens into a genuinely useful, intelligent, personalised learning platform.
+
+# SECTION 1 — THE EDUNOVA STUDENT DASHBOARD
+
+## 1.1 Dashboard purpose
+
+Build a premium, intelligent dashboard that becomes the student's central learning workspace.
+
+The dashboard should immediately answer:
+
+- What should I learn today?
+- Where did I stop?
+- What should I revise?
+- Which courses am I progressing through?
+- What concepts do I understand?
+- What concepts need improvement?
+- Am I achieving my learning goals?
+- What does EduNova recommend next?
+
+The dashboard must not be a static collection of decorative cards. It should respond to the student's actual learning history, preferences, goals, assessment results, and course activity.
+
+## 1.2 Dashboard layout
+
+Create a polished desktop dashboard using the established EduNova design system.
+
+### A. Main navigation sidebar
+
+Include:
+
+- Overview
+- AI Tutor
+- Explore Courses
+- My Courses
+- Learning Paths
+- Lessons
+- Quizzes & Exams
+- Knowledge Gaps
+- Flashcards
+- My Notes
+- Documents
+- Study Planner
+- Analytics
+- Learning Library
+- Achievements
+- Settings
+
+Requirements:
+
+- Use consistent Lucide icons.
+- Clearly highlight the active page.
+- Support expandable navigation groups if useful.
+- Include a collapse/expand control.
+- Show tooltips when collapsed.
+- Maintain a smooth navigation experience.
+- On smaller screens, convert the sidebar into a responsive navigation drawer.
+- Keep the sidebar consistent across authenticated pages.
+
+### B. Top navigation bar
+
+Include:
+
+- EduNova logo.
+- Global search.
+- Quick-access AI Tutor button.
+- Notification centre.
+- Theme switcher.
+- User profile menu.
+
+The profile menu should contain:
+
+- My Profile
+- Learning Preferences
+- Account Settings
+- Help Centre
+- Sign Out
+
+The global search should eventually search courses, lessons, notes, documents, learning paths, and saved resources.
+
+### C. Welcome section
+
+Display a personalised greeting, such as:
+
+"Good morning! Ready to learn something new?"
+
+Include:
+
+- Student's first name.
+- Current date.
+- A short personalised learning message.
+- Today's learning goal.
+- A prominent Continue Learning button.
+
+Do not repeatedly display identical greetings. Use simple contextual variations where appropriate.
+
+### D. Today's learning overview
+
+Create a section containing:
+
+1. Today's planned study time.
+2. Completed study time.
+3. Lessons completed.
+4. Pending activities.
+5. Current learning streak.
+
+These figures must come from actual stored user activity.
+
+If no learning history exists, display an attractive onboarding state explaining how to begin.
+
+### E. Continue learning
+
+Show recently accessed courses with:
+
+- Course thumbnail or generated cover.
+- Course title.
+- Subject.
+- Current module.
+- Last completed lesson.
+- Completion percentage.
+- Estimated remaining duration, where available.
+- Continue Learning button.
+
+Clicking Continue Learning must open the correct unfinished lesson and restore the student's actual progress.
+
+### F. Recommended for you
+
+Generate recommendations based on:
+
+- Learning interests.
+- Previously studied subjects.
+- Current goals.
+- Knowledge assessment.
+- Identified knowledge gaps.
+- Course completion history.
+- Preferred learning pace.
+
+Recommendations should include an explanation, such as:
+
+"Recommended because you recently studied algebra and are ready to explore quadratic equations."
+
+Allow students to dismiss recommendations and provide feedback.
+
+### G. Learning activity
+
+Display a useful activity timeline showing:
+
+- Lessons completed.
+- Quizzes attempted.
+- Assessments completed.
+- Notes created.
+- Courses started.
+- Revision sessions.
+- Learning milestones.
+
+### H. Weekly progress
+
+Create a clean chart showing study activity over the previous seven days.
+
+Include:
+
+- Study duration.
+- Daily learning target.
+- Lessons completed.
+- Weekly goal progress.
+
+Use actual recorded data. Avoid fabricated chart values.
+
+### I. Knowledge overview
+
+Display a simplified overview of subject mastery.
+
+For example:
+
+- Mathematics: Developing.
+- Physics: Strong foundation.
+- Chemistry: Needs revision.
+- English: Improving.
+
+These labels must be based on assessment evidence and learning performance, not assumptions.
+
+Provide a link to the detailed Knowledge Gaps section.
+
+### J. Empty states
+
+Design meaningful empty states for:
+
+- No courses.
+- No completed lessons.
+- No quiz attempts.
+- No activity history.
+- No recommendations.
+- No study plan.
+
+Every empty state should explain what the student can do next and provide a working action.
+
+---
+
+# SECTION 2 — EXPLORE COURSES
+
+## 2.1 Course discovery system
+
+Build a complete course exploration experience.
+
+Students should be able to discover learning opportunities without being restricted to their school grade or formal education level.
+
+For example, an eighth-grade student must be able to explore university-level physics if they are interested.
+
+EduNova should determine the appropriate starting point by checking prerequisite knowledge rather than blocking access based on age or grade.
+
+## 2.2 Explore page design
+
+Create a premium course discovery page with:
+
+- Large search bar.
+- Recommended courses.
+- Trending topics, when reliable data exists.
+- Recently explored topics.
+- Subject categories.
+- Learning levels.
+- Special learning collections.
+- AI-generated course creation.
+
+Suggested subject categories:
+
+1. Mathematics
+2. Physics
+3. Chemistry
+4. Biology
+5. Computer Science
+6. Artificial Intelligence
+7. Programming
+8. English
+9. History
+10. Geography
+11. Economics
+12. Business
+13. Finance
+14. Psychology
+15. Philosophy
+16. Engineering
+17. Astronomy
+18. Environmental Science
+19. Arts and Design
+20. General Knowledge
+
+Allow administrators to extend categories without changing the entire frontend.
+
+## 2.3 Course search
+
+Implement search that understands natural language.
+
+Examples:
+
+- "Teach me calculus from the beginning."
+- "I want to understand black holes."
+- "Create a Python programming course with practical projects."
+- "Teach me chemistry for my upcoming examination."
+- "I want to learn artificial intelligence even though I have never programmed."
+
+The search experience should distinguish between:
+
+- Finding an existing course.
+- Generating a new course.
+- Finding a learning resource.
+- Asking the AI Tutor a question.
+
+Provide appropriate suggestions as the student types.
+
+## 2.4 Course filters
+
+Implement functional filters for:
+
+- Subject.
+- Topic.
+- Difficulty.
+- Estimated duration.
+- Course format.
+- Learning objective.
+- Language.
+- Course type.
+
+Course types should include:
+
+- AI-generated courses.
+- Existing or curated courses, when legitimate sources are available.
+
+Filters must actually affect displayed results.
+
+## 2.5 Course cards
+
+Each course card should display:
+
+- Cover image.
+- Course title.
+- Short description.
+- Subject.
+- Learning level.
+- Estimated duration.
+- Module count.
+- Lesson count.
+- Learning objectives.
+- Course type.
+- Enrolment or progress status.
+
+Include useful actions:
+
+- View Course.
+- Start Learning.
+- Continue.
+- Save to Library.
+- Add to Learning Plan.
+
+Do not display invented ratings, enrolment numbers, reviews, or popularity statistics.
+
+## 2.6 Course details page
+
+When a student opens a course, show a complete overview.
+
+Include:
+
+**Course introduction**
+- Course title.
+- Description.
+- Learning objectives.
+- Who the course is suitable for.
+- Expected prerequisites.
+- Estimated duration.
+
+**Curriculum**
+- Modules.
+- Chapters.
+- Lessons.
+- Practical exercises.
+- Assessments.
+- Revision activities.
+
+**Personalisation information**
+- Recommended starting point.
+- Concepts the student already understands.
+- Prerequisites that may need attention.
+- Suggested learning route.
+
+**Actions**
+- Start Course.
+- Take Placement Assessment.
+- Preview Course.
+- Save Course.
+- Generate a Personalised Version.
+
+The course details page should be informative, not overloaded.
+
+---
+
+# SECTION 3 — PERSONAL LEARNING PATHS
+
+## 3.1 Purpose
+
+Develop an intelligent learning-path engine that creates an ordered journey from the student's current knowledge to their desired goal.
+
+A learning path is not merely a list of courses.
+
+It should identify:
+
+- The destination.
+- The student's current understanding.
+- Required prerequisites.
+- Missing concepts.
+- Learning milestones.
+- Suggested courses.
+- Practice activities.
+- Assessments.
+- Completion criteria.
+
+## 3.2 Learning-path creation
+
+Allow students to describe a goal in natural language.
+
+Examples:
+
+- "I want to become good at mathematics."
+- "I want to learn machine learning."
+- "I want to understand physics beyond my school syllabus."
+- "I want to become a full-stack developer."
+- "I want to prepare for my final examinations."
+- "I want to understand astronomy from the basics."
+
+The AI should interpret the goal and ask follow-up questions only when important information is missing.
+
+## 3.3 Learning-path generation process
+
+Implement the following workflow:
+
+1. Understand the student's goal.
+2. Identify the subject domain.
+3. Break the goal into required competencies.
+4. Identify prerequisite knowledge.
+5. Assess the student's current knowledge where necessary.
+6. Detect knowledge gaps.
+7. Create a dependency-aware learning sequence.
+8. Generate or recommend suitable courses.
+9. Define milestones.
+10. Estimate study requirements.
+11. Save the learning path.
+12. Continuously adapt the path using actual learning evidence.
+
+Use structured AI output and validate the generated structure before saving it.
+
+## 3.4 Learning-path interface
+
+Create a visually engaging learning journey.
+
+Display:
+
+- Path title.
+- Goal description.
+- Overall completion.
+- Current stage.
+- Upcoming milestone.
+- Estimated remaining effort.
+- Completed competencies.
+- Pending competencies.
+- Blocked prerequisites.
+
+Use a visual roadmap or connected milestone layout.
+
+Students should be able to expand each stage to see its courses, lessons, practice activities, and assessments.
+
+## 3.5 Adaptive paths
+
+The learning path must change when new evidence becomes available.
+
+Examples:
+
+- If the student performs poorly in fractions, introduce prerequisite practice before algebra.
+- If the student demonstrates strong algebra knowledge, allow them to progress more quickly.
+- If the student repeatedly struggles with a concept, offer another explanation or teaching method.
+- If the student changes their goal, update the pathway without unnecessarily deleting completed progress.
+
+Never erase completed achievements simply because a pathway changes.
+
+## 3.6 Multiple learning paths
+
+Allow students to maintain multiple active learning paths.
+
+Examples:
+
+- School mathematics.
+- Learn programming.
+- Understand astrophysics.
+- Prepare for competitive examinations.
+
+Display each path independently with clear progress.
+
+---
+
+# SECTION 4 — INTERACTIVE LESSON ENVIRONMENT
+
+## 4.1 Lesson experience
+
+Build an excellent reading and learning environment.
+
+This should be one of EduNova's most polished screens.
+
+A lesson must provide meaningful instruction, not a short AI-generated paragraph followed by a Next button.
+
+Every lesson should aim to help students genuinely understand its subject.
+
+## 4.2 Lesson layout
+
+Use a distraction-free interface.
+
+Recommended layout:
+
+**Left panel**
+- Course curriculum.
+- Module navigation.
+- Lesson list.
+- Completion indicators.
+- Expandable sections.
+
+**Main content**
+- Lesson title.
+- Learning objectives.
+- Main explanation.
+- Examples.
+- Diagrams and illustrations where appropriate.
+- Interactive activities.
+- Practice questions.
+- Summary.
+
+**Right panel**
+- AI Tutor.
+- Key concepts.
+- Bookmarks.
+- Personal notes.
+- Lesson progress.
+
+Make the side panels collapsible.
+
+On mobile, use compact navigation and accessible expandable sections.
+
+## 4.3 Lesson structure
+
+Every generated lesson should use a suitable structure:
+
+1. Lesson introduction.
+2. What the student will learn.
+3. Required prerequisites.
+4. Explanation of the topic.
+5. Key definitions.
+6. Step-by-step examples.
+7. Real-world applications.
+8. Visual explanations where useful.
+9. Common mistakes.
+10. Practice questions.
+11. Quick knowledge check.
+12. Lesson summary.
+13. Further exploration.
+
+Not every subject requires every section. Adapt the lesson format to the subject.
+
+For example, a programming lesson should include working code examples and exercises.
+
+A physics lesson should include relevant formulas, conceptual explanations, units, and worked problems.
+
+A history lesson should include context, chronology, important events, and evidence-based explanations.
+
+## 4.4 Rich lesson content
+
+Support appropriate content types:
+
+- Headings.
+- Paragraphs.
+- Mathematical notation.
+- Tables.
+- Code blocks.
+- Images.
+- Diagrams.
+- Callouts.
+- Definitions.
+- Step-by-step solutions.
+- Interactive questions.
+- Expandable explanations.
+
+Use a safe Markdown or structured-content renderer.
+
+Never render arbitrary AI-generated HTML or execute AI-generated JavaScript.
+
+For mathematics, support readable mathematical notation.
+
+For programming, use syntax highlighting and copy-code functionality.
+
+## 4.5 Lesson interaction controls
+
+Implement:
+
+- Previous Lesson.
+- Next Lesson.
+- Mark as Completed.
+- Bookmark.
+- Add Note.
+- Ask AI Tutor.
+- Report Incorrect Content.
+- Change Explanation Style.
+- Generate More Examples.
+- Practice This Topic.
+
+Completion should be recorded only when the student completes the intended activity or explicitly marks the lesson complete according to the product's completion rules.
+
+## 4.6 Lesson progress persistence
+
+Save:
+
+- Current lesson.
+- Reading position where practical.
+- Completed activities.
+- Quiz results.
+- Bookmarks.
+- Personal notes.
+- Last accessed timestamp.
+- Completion timestamp.
+
+If the student closes the browser, they should be able to resume from the saved state.
+
+Avoid losing progress due to navigation or temporary network failures.
+
+## 4.7 Explanation adaptation
+
+Allow the student to request alternative explanations:
+
+- Explain more simply.
+- Explain in greater depth.
+- Give a real-world example.
+- Explain step by step.
+- Use an analogy.
+- Show a mathematical derivation.
+- Give a practical application.
+- Explain in another supported language.
+
+These controls should call the AI service with the relevant lesson and student context.
+
+Do not regenerate the entire course unnecessarily.
+
+---
+
+# SECTION 5 — EDUNOVA AI TUTOR
+
+## 5.1 Core vision
+
+Build EduNova AI Tutor as a genuine interactive learning assistant.
+
+It should feel like a patient, intelligent teacher who understands the student's learning journey.
+
+It must do more than answer isolated questions.
+
+It should be able to explain, demonstrate, question, correct, guide, and adapt.
+
+## 5.2 AI Tutor interface
+
+Create a premium chat interface.
+
+Include:
+
+- Conversation history.
+- New conversation.
+- Message input.
+- Send button.
+- Stop generation.
+- Regenerate response.
+- Copy response.
+- Useful response actions.
+- Attachment support where configured.
+- Clear loading and error states.
+
+Display the AI Tutor identity using EduNova's visual design system.
+
+Support both a full-page tutor and a contextual tutor panel inside lessons.
+
+## 5.3 Teaching modes
+
+Create different teaching modes.
+
+**1. Explain Mode**
+
+Explains a concept clearly, starting from the student's demonstrated understanding.
+
+**2. Step-by-Step Mode**
+
+Breaks difficult problems into manageable stages.
+
+**3. Socratic Mode**
+
+Uses carefully chosen questions to help students discover answers.
+
+**4. Practice Mode**
+
+Creates practice questions and gives feedback.
+
+**5. Exam Preparation Mode**
+
+Helps students revise, practise, and understand examination-style problems.
+
+**6. Deep Dive Mode**
+
+Explores advanced ideas and connections.
+
+**7. Beginner-Friendly Mode**
+
+Introduces unfamiliar concepts using simpler language and foundational examples.
+
+**8. Code Mentor Mode**
+
+Explains programming concepts, reviews code, and helps students debug educational examples.
+
+The selected mode should affect the tutor's actual instructions, not just its visual appearance.
+
+## 5.4 Teaching behaviour
+
+The AI Tutor must:
+
+- Be patient.
+- Avoid unnecessary complexity.
+- Explain technical vocabulary.
+- Use examples relevant to the topic.
+- Ask questions when useful.
+- Identify misconceptions.
+- Explain why an answer is incorrect.
+- Encourage independent reasoning.
+- Avoid immediately revealing solutions when the student is trying to practise.
+- Adjust explanation depth based on demonstrated understanding.
+
+Do not assume that a student understands a topic because they completed one lesson.
+
+## 5.5 Context awareness
+
+The tutor should receive relevant context, subject to permissions and privacy controls.
+
+Possible context includes:
+
+- Current course.
+- Current module.
+- Current lesson.
+- Learning objectives.
+- Previous conversation messages.
+- Relevant notes.
+- Recent quiz results.
+- Known knowledge gaps.
+- Preferred language.
+- Selected teaching mode.
+
+Only retrieve information that is necessary for the current request.
+
+Do not indiscriminately send an entire student's account history to the AI model.
+
+## 5.6 Tutor response structure
+
+Where useful, responses should contain:
+
+- Direct answer.
+- Explanation.
+- Example.
+- Step-by-step reasoning.
+- Common misconception.
+- Short knowledge check.
+- Suggested next action.
+
+Do not force every response into this structure. A simple question should receive a simple answer.
+
+## 5.7 Conversation memory
+
+Implement useful conversation continuity.
+
+Store conversation identifiers, messages, timestamps, and relevant context.
+
+Allow students to:
+
+- Rename conversations.
+- Delete conversations.
+- Start new conversations.
+- Reopen previous discussions.
+- Search conversation history.
+
+Respect account ownership and deletion requests.
+
+## 5.8 AI Tutor safeguards
+
+The tutor must:
+
+- Acknowledge uncertainty.
+- Avoid inventing sources or facts.
+- Distinguish verified information from generated explanations.
+- Check mathematical solutions when possible.
+- Avoid presenting generated content as an authoritative answer key.
+- Encourage students to consult appropriate sources for high-stakes information.
+- Protect student data.
+- Avoid exposing system prompts, secrets, or internal configuration.
+
+Where external information is used, retain source attribution and links when available.
+
+---
+
+# SECTION 6 — AI QUIZ AND ASSESSMENT ENGINE
+
+## 6.1 Purpose
+
+Build a complete assessment system that evaluates actual understanding.
+
+Assessments should not simply reward memorisation.
+
+They should measure conceptual understanding, application, reasoning, problem-solving, and retention where appropriate.
+
+## 6.2 Assessment creation
+
+Allow quizzes to be generated from:
+
+- A complete course.
+- A module.
+- A lesson.
+- A specific topic.
+- Selected knowledge gaps.
+- Student-provided notes.
+- Uploaded documents where document processing is implemented.
+- A custom examination goal.
+
+Students should be able to choose an assessment purpose and available settings.
+
+## 6.3 Question formats
+
+Support:
+
+1. Multiple-choice questions.
+2. Multiple-select questions.
+3. True or false.
+4. Fill in the blanks.
+5. Short-answer questions.
+6. Long-answer questions.
+7. Numerical problems.
+8. Matching questions.
+9. Ordering and sequencing.
+10. Code-based questions.
+11. Case studies.
+12. Scenario-based questions.
+13. Diagram interpretation where supported.
+
+Do not force all subjects into multiple-choice assessments.
+
+## 6.4 Difficulty levels
+
+Support:
+
+- Foundational.
+- Easy.
+- Moderate.
+- Challenging.
+- Advanced.
+
+Difficulty should also be adjustable based on actual student performance.
+
+The system should distinguish between a student's education level and their demonstrated ability.
+
+## 6.5 Quiz configuration
+
+Allow students to configure:
+
+- Topic.
+- Number of questions.
+- Question formats.
+- Difficulty.
+- Time limit, if desired.
+- Immediate or end-of-quiz feedback.
+- Include explanations.
+- Include application-based problems.
+
+Provide sensible defaults.
+
+## 6.6 Quiz-taking interface
+
+Create a polished examination interface.
+
+Include:
+
+- Question number.
+- Question text.
+- Answer choices or answer input.
+- Question navigation.
+- Previous and Next.
+- Flag for review.
+- Remaining time, when timed.
+- Progress indicator.
+- Submit button.
+
+Ensure the interface works on desktop, tablets, and mobile devices.
+
+For timed assessments, implement reliable server-side submission handling and appropriate time validation.
+
+Do not let a simple browser refresh erase submitted answers.
+
+## 6.7 Assessment results
+
+After submission, show:
+
+- Total score.
+- Correct answers.
+- Incorrect answers.
+- Unanswered questions.
+- Accuracy percentage.
+- Time spent.
+- Topic-level performance.
+- Difficulty-level performance.
+- Detailed explanations.
+- Recommended revision topics.
+
+Avoid treating one score as a complete measurement of intelligence or mastery.
+
+## 6.8 Answer explanations
+
+For every question, provide an appropriate explanation.
+
+For an incorrect answer:
+
+- Explain the misconception.
+- Show the correct answer.
+- Explain the reasoning.
+- Provide a simpler example if useful.
+- Recommend relevant revision.
+
+For a correct answer:
+
+- Explain why it is correct.
+- Reinforce the underlying concept.
+- Offer a more challenging question where appropriate.
+
+## 6.9 Assessment integrity
+
+Store the question, answer options, correct answer, explanation, assessment version, and attempt results using appropriate data structures.
+
+Validate AI-generated questions before making them available.
+
+Check for:
+
+- Missing correct answers.
+- Duplicate questions.
+- Ambiguous wording.
+- Invalid answer options.
+- Contradictory explanations.
+- Incorrect mathematical values.
+- Inconsistent difficulty labels.
+
+For mathematical questions, use deterministic calculations or verification where practical.
+
+For code questions, never execute untrusted generated code directly on the main application server.
+
+Use a secure isolated execution environment if code execution is introduced.
+
+## 6.10 Quiz history
+
+Provide an assessment history page.
+
+Display:
+
+- Assessment name.
+- Subject.
+- Date.
+- Score.
+- Duration.
+- Improvement compared with previous attempts.
+- Revision recommendations.
+
+Allow students to revisit explanations and retry assessments.
+
+Preserve historical attempts instead of overwriting them.
+
+---
+
+# SECTION 7 — KNOWLEDGE GAP DETECTION
+
+## 7.1 Purpose
+
+Create one of EduNova's most important intelligence features.
+
+Knowledge Gap Detection should identify what a student does not yet understand and help them improve.
+
+It must not simply label an entire subject as weak because of one incorrect answer.
+
+## 7.2 Knowledge mapping
+
+Break subjects into smaller concepts and competencies.
+
+For example, a mathematics knowledge map could contain:
+
+- Arithmetic.
+- Fractions.
+- Decimals.
+- Percentages.
+- Ratios.
+- Algebra.
+- Equations.
+- Geometry.
+- Trigonometry.
+- Calculus.
+
+Each concept should have relevant prerequisite relationships.
+
+A student may understand algebra but struggle with fractions. EduNova should recognise that distinction.
+
+## 7.3 Evidence collection
+
+Use evidence from:
+
+- Initial diagnostic assessments.
+- Lesson knowledge checks.
+- Quiz attempts.
+- Repeated practice.
+- Question difficulty.
+- Response patterns.
+- Time-related information where meaningful.
+- Revision performance.
+- Delayed retention checks.
+
+Store evidence with timestamps and context.
+
+Do not confuse lack of evidence with lack of knowledge.
+
+Use states such as:
+
+- Not assessed.
+- Insufficient evidence.
+- Developing.
+- Demonstrated understanding.
+- Needs revision.
+- Strongly demonstrated.
+
+## 7.4 Gap detection logic
+
+When a student repeatedly struggles with a concept:
+
+1. Identify the affected concept.
+2. Review related incorrect responses.
+3. Determine possible prerequisite gaps.
+4. Check whether the difficulty is conceptual or procedural.
+5. Estimate confidence in the diagnosis.
+6. Recommend an appropriate intervention.
+7. Reassess after the intervention.
+
+Avoid making overly confident conclusions from limited evidence.
+
+## 7.5 Knowledge gap dashboard
+
+Create a detailed page containing:
+
+- Subject overview.
+- Concept map.
+- Areas needing improvement.
+- Strong concepts.
+- Unassessed concepts.
+- Recently improved concepts.
+- Recommended practice.
+- Learning trends.
+
+Use clear visual distinctions.
+
+A student should be able to click any concept and view:
+
+- Explanation.
+- Evidence.
+- Related mistakes.
+- Prerequisites.
+- Suggested lessons.
+- Practice questions.
+- Progress over time.
+
+## 7.6 Recommended interventions
+
+Generate personalised interventions.
+
+Examples:
+
+- Review a prerequisite lesson.
+- Watch or read a different explanation.
+- Practise five foundational questions.
+- Work through a guided example.
+- Ask the AI Tutor.
+- Complete a short reassessment.
+
+The system should avoid repeatedly recommending the same activity when it has not helped.
+
+If a student fails to improve, try a different teaching strategy.
+
+## 7.7 Mastery progression
+
+Mastery should develop over time.
+
+Use multiple pieces of evidence before classifying a concept as mastered.
+
+Include delayed practice to test retention.
+
+Allow mastery confidence to decrease if later evidence shows that a concept has been forgotten.
+
+Do not permanently label a student as weak or incapable.
+
+The system should communicate that understanding is developable.
+
+---
+
+# SECTION 8 — ADAPTIVE LEARNING INTELLIGENCE
+
+## 8.1 The central intelligence layer
+
+Connect the dashboard, courses, lessons, AI Tutor, assessments, and knowledge-gap system through a shared adaptive learning engine.
+
+This should be a real application service, not a collection of disconnected AI prompts.
+
+The engine should continuously interpret learning evidence and recommend the next useful action.
+
+## 8.2 Learning profile
+
+Maintain a structured, evolving learning profile containing:
+
+- Education context.
+- Learning goals.
+- Subject interests.
+- Demonstrated competencies.
+- Unassessed competencies.
+- Knowledge gaps.
+- Learning preferences.
+- Recent performance.
+- Revision requirements.
+- Current learning paths.
+- Relevant accessibility preferences.
+
+Make it possible for students to view and correct their preferences.
+
+Do not treat inferred learning preferences as permanent personality traits.
+
+## 8.3 Adaptive recommendation engine
+
+Generate recommendations based on:
+
+- Current learning objective.
+- Prerequisite completion.
+- Knowledge evidence.
+- Recent performance.
+- Spaced revision requirements.
+- Student availability.
+- Learning-path progress.
+
+Possible recommendations:
+
+- Continue the current lesson.
+- Review a prerequisite.
+- Take a short quiz.
+- Practise a difficult concept.
+- Start the next module.
+- Revise an older topic.
+- Explore an advanced concept.
+
+Prioritise recommendations and explain why they appear.
+
+## 8.4 Adaptive difficulty
+
+If the student performs consistently well:
+
+- Gradually increase complexity.
+- Introduce more challenging applications.
+- Offer deeper explanations.
+- Unlock advanced exercises.
+
+If the student struggles:
+
+- Reduce unnecessary complexity.
+- Revisit prerequisites.
+- Provide worked examples.
+- Offer additional practice.
+- Try a different explanation.
+
+Do not make abrupt difficulty changes based on a single response.
+
+## 8.5 Adaptive learning sequence
+
+Use this general cycle:
+
+**Assess → Understand → Teach → Practise → Evaluate → Adapt → Revise**
+
+Persist the evidence generated at each stage.
+
+The next learning activity should reflect what the student actually needs.
+
+## 8.6 Student control
+
+The student must remain in control.
+
+Allow them to:
+
+- Explore beyond recommendations.
+- Skip optional activities.
+- Choose another explanation.
+- Change goals.
+- Adjust study pace.
+- Request a deeper learning path.
+- Revisit completed concepts.
+
+Recommendations should guide learning, not restrict it.
+
+---
+
+# SECTION 9 — CROSS-FEATURE INTEGRATION
+
+The learning experience must work as one connected ecosystem.
+
+Implement the following relationships:
+
+| Student action | Expected system response |
+|---|---|
+| Completes a lesson | Update course progress and learning history |
+| Answers a knowledge check | Update relevant concept evidence |
+| Takes a quiz | Store results and update assessment history |
+| Repeatedly answers incorrectly | Investigate possible knowledge gaps |
+| Improves on a weak topic | Update mastery evidence |
+| Asks the AI Tutor | Provide relevant lesson context when appropriate |
+| Changes a learning goal | Recalculate relevant learning recommendations |
+| Completes a learning milestone | Update path progress |
+| Revises an old topic | Record revision activity and retention evidence |
+| Starts another course | Add it to the student's active learning workspace |
+
+All updates should be consistent and reliable.
+
+Use appropriate transactions, idempotent operations, and backend validation where necessary.
+
+Avoid updating multiple screens independently with contradictory values.
+
+---
+
+# SECTION 10 — DATA STRUCTURE AND ENGINEERING REQUIREMENTS
+
+Extend the existing data model rather than creating an unnecessary second architecture.
+
+The following are conceptual entities. Adapt them to the database structure established in Part 1.
+
+### Main entities
+
+- UserProfile
+- LearningProfile
+- Course
+- CourseEnrollment
+- CourseModule
+- Lesson
+- LessonProgress
+- LearningPath
+- LearningMilestone
+- Assessment
+- AssessmentQuestion
+- AssessmentAttempt
+- QuestionResponse
+- KnowledgeConcept
+- ConceptPrerequisite
+- KnowledgeEvidence
+- KnowledgeMastery
+- AIConversation
+- AIMessage
+- LearningActivity
+- Recommendation
+
+Each entity must have appropriate identifiers, ownership, timestamps, validation, and relationships.
+
+### Data ownership
+
+Every private learning record must be associated with the correct authenticated user.
+
+A user must never be able to read or modify another student's private learning data.
+
+### Progress integrity
+
+- Save progress reliably.
+- Avoid duplicate completion records.
+- Preserve assessment history.
+- Record timestamps consistently.
+- Handle interrupted operations.
+- Support retries safely.
+- Avoid silently overwriting student work.
+
+### AI service architecture
+
+AI generation should occur through secure server-side services.
+
+Use the configured Gemini integration through the backend.
+
+Do not expose API keys or privileged credentials in frontend code.
+
+Create separate, reusable services for:
+
+- Tutor responses.
+- Lesson explanations.
+- Quiz generation.
+- Assessment evaluation.
+- Knowledge-gap analysis.
+- Learning-path generation.
+- Recommendation generation.
+
+Use structured schemas where appropriate.
+
+Validate generated content before saving or displaying it.
+
+Handle rate limits, model failures, timeouts, and malformed responses gracefully.
+
+---
+
+# SECTION 11 — USER EXPERIENCE AND QUALITY REQUIREMENTS
+
+## 11.1 Visual consistency
+
+All features in this part must follow the EduNova visual identity from Part 1.
+
+Maintain:
+
+- Consistent typography.
+- Consistent spacing.
+- Consistent button styles.
+- Consistent card layouts.
+- Consistent icons.
+- Consistent loading indicators.
+- Consistent error messages.
+- Consistent empty states.
+
+Do not introduce unrelated colours or visual styles.
+
+## 11.2 Micro-interactions
+
+Use subtle, purposeful animations for:
+
+- Opening course cards.
+- Expanding modules.
+- Switching tabs.
+- Completing lessons.
+- Loading AI responses.
+- Updating progress.
+- Displaying notifications.
+
+Avoid excessive animations.
+
+Respect reduced-motion preferences.
+
+## 11.3 Accessibility
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate contrast.
+- Screen-reader labels.
+- Semantic page structure.
+- Accessible form validation.
+- Responsive text sizing.
+- Accessible charts or textual summaries.
+
+## 11.4 Performance
+
+- Load large course lists incrementally.
+- Use pagination where appropriate.
+- Avoid unnecessary repeated API calls.
+- Cache appropriate non-sensitive data.
+- Optimise images.
+- Lazy-load heavy components.
+- Avoid unnecessarily large frontend bundles.
+- Keep lesson navigation responsive.
+
+## 11.5 Error handling
+
+Every major feature must handle:
+
+- Internet disconnection.
+- Failed AI requests.
+- Expired sessions.
+- Permission errors.
+- Missing data.
+- Invalid input.
+- Slow responses.
+- Duplicate submissions.
+- Database failures.
+
+Show helpful error messages and recovery actions.
+
+Never display raw stack traces or secret configuration values to students.
+
+---
+
+# SECTION 12 — REQUIRED IMPLEMENTATION AND TESTING CHECKLIST
+
+Before considering this part complete, inspect and test the following:
+
+### Dashboard
+- [ ] Dashboard loads for authenticated users.
+- [ ] Actual learning data is displayed.
+- [ ] Continue Learning opens the correct lesson.
+- [ ] Recommendations are connected to real data.
+- [ ] Empty states work.
+
+### Course discovery
+- [ ] Course search works.
+- [ ] Filters work.
+- [ ] Course details open correctly.
+- [ ] Course creation integrates with Part 1.
+- [ ] Saved courses persist.
+
+### Learning paths
+- [ ] Students can create learning paths.
+- [ ] AI-generated paths are validated.
+- [ ] Milestones display correctly.
+- [ ] Completed progress persists.
+- [ ] Paths can adapt to new evidence.
+
+### Lessons
+- [ ] Lesson content renders correctly.
+- [ ] Mathematical notation works.
+- [ ] Code examples display correctly.
+- [ ] Progress persists.
+- [ ] Previous and Next navigation works.
+- [ ] AI explanations use relevant context.
+
+### AI Tutor
+- [ ] Real Gemini backend integration works.
+- [ ] Conversations persist.
+- [ ] Teaching modes change behaviour.
+- [ ] Error states work.
+- [ ] Context is appropriately restricted.
+- [ ] API credentials are not exposed.
+
+### Assessments
+- [ ] Quiz generation works.
+- [ ] Question formats render correctly.
+- [ ] Answers can be submitted.
+- [ ] Scores are calculated correctly.
+- [ ] Explanations display correctly.
+- [ ] Assessment history persists.
+
+### Knowledge intelligence
+- [ ] Evidence is recorded.
+- [ ] Concepts can be mapped.
+- [ ] Knowledge gaps are explainable.
+- [ ] Recommendations reflect evidence.
+- [ ] Mastery is not inferred from one answer alone.
+
+### Cross-feature integration
+- [ ] Lesson completion updates the dashboard.
+- [ ] Quiz results update knowledge evidence.
+- [ ] Knowledge gaps influence recommendations.
+- [ ] Learning paths respond to progress.
+- [ ] The AI Tutor uses relevant context.
+
+Test the actual application, not just whether code compiles.
+
+Do not mark a feature as complete merely because its page exists.
+
+---
+
+# FINAL INSTRUCTION FOR PART 2
+
+Implement these features inside the existing EduNova application.
+
+Prioritise genuine functionality, coherent architecture, excellent learning experiences, and reliable data persistence.
+
+Do not sacrifice engineering quality to make the application appear feature-rich.
+
+If the project is too large to complete in one generation or implementation session:
+
+1. Complete the current feature properly.
+2. Preserve existing working code.
+3. Keep a clear implementation checklist.
+4. Identify incomplete work honestly.
+5. Continue with the remaining features without replacing completed work.
+
+**The final objective is to make EduNova an intelligent learning ecosystem in which every student can discover, understand, practise, evaluate, and master subjects at their own pace — from foundational concepts to advanced knowledge.**
+
+---
+
+**END OF PART 2.**
+
+**NEXT: PART 3 — FLASHCARDS, SPACED REPETITION, SMART NOTES, DOCUMENT INTELLIGENCE, STUDY PLANNER, LEARNING ANALYTICS, GAMIFICATION, FOCUS SYSTEM, RESOURCE DISCOVERY, AND PERSONAL LEARNING LIBRARY.**

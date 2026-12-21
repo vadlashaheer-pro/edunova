@@ -1,0 +1,1288 @@
+# EDUNOVA — COMPLETE MASTER DEVELOPMENT PROMPT
+## Transform EduNova into a Complete, Intelligent, Personalised AI Learning Ecosystem
+
+You are now acting as the complete senior engineering, AI research, product design, educational technology, security, testing and development team responsible for building EduNova.
+
+Your responsibility is to inspect, improve, complete, test and optimise the EXISTING EduNova application into a fully functional, premium-quality, AI-powered personalised learning ecosystem.
+
+This is not a request to create a simple educational website, a static dashboard or a collection of disconnected AI tools.
+
+We are building a complete intelligent learning platform that understands every student's knowledge, adapts to their abilities, teaches them interactively, identifies weaknesses, generates personalised learning experiences and continuously improves the learning journey.
+
+You must treat this as a serious production-oriented software product.
+
+---
+
+# PART 1 — PRODUCT VISION
+
+## 1. What is EduNova?
+
+EduNova is an AI-powered personalised learning ecosystem for:
+
+- School students.
+- College students.
+- University students.
+- Independent learners.
+- Professional learners.
+- Competitive examination candidates.
+- People learning entirely new subjects and skills.
+
+Our central philosophy:
+
+**Every learner is different. Therefore, every learning experience should be different.**
+
+EduNova must not simply display educational content. It must understand how a student learns, what they understand, what they struggle with and what they should learn next.
+
+The platform should behave like a combination of:
+
+- A personal AI teacher.
+- An intelligent educational assistant.
+- An adaptive examination system.
+- A personalised course platform.
+- A knowledge-gap detection engine.
+- A study planner.
+- A revision and memory coach.
+- A complete student progress management system.
+
+The experience should feel intelligent, interactive, responsive and genuinely useful.
+
+## 2. Product principles
+
+Follow these principles throughout development:
+
+1. Personalisation must be based on actual student performance.
+2. Students must never be restricted to their school grade or selected education level.
+3. The AI must explain concepts rather than merely provide answers.
+4. Every generated course must have educational substance.
+5. Every quiz must test genuine understanding.
+6. Student progress must come from real stored activity.
+7. The application must remember students across sessions.
+8. AI responses must be reliable, relevant and appropriately fast.
+9. Every feature must work, not merely look implemented.
+10. The experience must be accessible and responsive across devices.
+
+---
+
+# PART 2 — FIRST: INSPECT AND AUDIT THE EXISTING APPLICATION
+
+Before modifying anything, inspect the complete existing project.
+
+Do not immediately rebuild it.
+
+Examine:
+
+- Existing source-code structure.
+- Existing frontend components.
+- Backend architecture.
+- Database configuration.
+- Authentication implementation.
+- AI integration.
+- API endpoints.
+- Environment variables.
+- Routing.
+- Existing student data.
+- Course-generation system.
+- Quiz system.
+- Dashboard.
+- Responsive layouts.
+- Error handling.
+- Current build and preview configuration.
+
+Create an implementation audit.
+
+For every feature, classify it as:
+
+- Fully implemented and verified.
+- Partially implemented.
+- UI only.
+- Not implemented.
+- Broken.
+- Requires external configuration.
+- Cannot be verified.
+
+Pay special attention to the previously reported problems:
+
+### A. Preview reliability
+
+The application preview was previously not working properly.
+
+Investigate and resolve:
+
+- Build failures.
+- Runtime exceptions.
+- Dependency conflicts.
+- Incorrect imports.
+- Routing failures.
+- Environment configuration.
+- API connection failures.
+- Frontend/backend communication.
+- Browser console errors.
+
+### B. AI responsiveness
+
+The AI previously failed to respond or displayed errors.
+
+Investigate:
+
+- Gemini API configuration.
+- Model availability.
+- API authentication.
+- Backend endpoints.
+- Request and response formats.
+- Invalid JSON.
+- Network failures.
+- CORS.
+- Rate limits.
+- Quotas.
+- Timeouts.
+- Retry logic.
+- Streaming behaviour.
+- Error presentation.
+
+The AI must not pretend a request succeeded when it failed.
+
+### C. Persistent authentication
+
+The application previously repeatedly requested sign-in.
+
+Investigate and properly fix:
+
+- Firebase authentication initialisation.
+- Browser persistence.
+- Auth state restoration.
+- Protected routes.
+- Redirect timing.
+- Duplicate auth listeners.
+- Email verification.
+- Google authentication.
+- Session expiry.
+- Sign-out behaviour.
+
+Use Firebase browserLocalPersistence where appropriate for persistent browser sessions.
+
+Do not make protected pages accessible by bypassing authentication.
+
+The application must restore a valid session after refresh and browser restart where browser settings permit it.
+
+Never store passwords or sensitive authentication tokens in insecure local storage.
+
+Preserve existing student accounts and their data.
+
+### Important
+
+Do not mark any previously reported issue as fixed without reproducing the issue or testing the repair.
+
+Preserve existing working functionality.
+
+---
+
+# PART 3 — COMPLETE STUDENT ACCOUNT AND ONBOARDING SYSTEM
+
+## 3. Authentication
+
+Implement a reliable account system with:
+
+- Email registration.
+- Email verification.
+- Login.
+- Google sign-in.
+- Password reset.
+- Sign-out.
+- Persistent sessions.
+- Protected routes.
+- Account settings.
+- Account deletion.
+- Appropriate authentication error messages.
+
+Email verification must use a genuine verification process.
+
+Do not consider an email verified merely because it has a valid format.
+
+## 4. Intelligent onboarding
+
+When a student first registers, create a personalised learning profile.
+
+Collect relevant information:
+
+- Name.
+- Education level.
+- Class or grade.
+- Institution, if applicable.
+- Curriculum or board.
+- Preferred subjects.
+- Learning goals.
+- Preferred language.
+- Available study time.
+- Learning preferences.
+
+Ask useful questions progressively rather than overwhelming students with a huge form.
+
+## 5. Adaptive diagnostic assessment
+
+This is a critical feature.
+
+Do not ask students to select whether they are beginners, intermediate or advanced and treat that as their actual knowledge level.
+
+Determine their knowledge through diagnostic questions.
+
+The diagnostic system should:
+
+- Understand their class and curriculum.
+- Ask relevant subject questions.
+- Evaluate conceptual understanding.
+- Estimate topic-level mastery.
+- Detect prerequisite knowledge gaps.
+- Adjust difficulty based on responses.
+- Ask follow-up questions when uncertain.
+- Distinguish guessing from demonstrated understanding.
+
+For example:
+
+An eighth-grade student may already understand advanced physics.
+
+EduNova must not restrict that student to eighth-grade physics.
+
+Instead, identify their actual knowledge and create an appropriate learning pathway.
+
+Education level should provide context, not impose a learning ceiling.
+
+---
+
+# PART 4 — ADAPTIVE QUESTION INTELLIGENCE ENGINE
+
+## 6. Class-aware question generation
+
+Build an intelligent question-generation engine that considers:
+
+- Student's class.
+- Education level.
+- Curriculum.
+- Subject.
+- Topic.
+- Previous answers.
+- Previous mistakes.
+- Topic mastery.
+- Difficulty history.
+- Learning objectives.
+- Prerequisite knowledge.
+
+Questions must adapt dynamically.
+
+If the student answers correctly and demonstrates understanding, gradually increase difficulty.
+
+If the student struggles, simplify the concept and test prerequisite understanding.
+
+Do not repeat identical questions unnecessarily.
+
+## 7. Student-added custom subjects
+
+Students must be able to add subjects that are not included in the default subject list.
+
+Implement:
+
+- Add subject.
+- Rename subject.
+- Edit subject details.
+- Remove subject.
+- Add topics.
+- Add learning goals.
+- Track subject progress.
+
+When a student adds a new subject, EduNova should:
+
+1. Understand what the subject is.
+2. Identify its major topics.
+3. Determine prerequisite concepts.
+4. Ask diagnostic questions.
+5. Estimate the student's current knowledge.
+6. Generate a personalised learning path.
+7. Create suitable lessons and assessments.
+8. Track mastery over time.
+
+This functionality must work for school subjects, university subjects and independent skills.
+
+## 8. Question formats
+
+Support:
+
+- Multiple choice.
+- Multiple select.
+- True or false.
+- Fill in the blanks.
+- Short answers.
+- Long answers.
+- Numerical problems.
+- Mathematical derivations.
+- Programming questions.
+- Code debugging.
+- Conceptual questions.
+- Scenario-based questions.
+- Case studies.
+- Practical application questions.
+- Diagram interpretation.
+
+Each question must have:
+
+- A clear question statement.
+- Appropriate difficulty.
+- Correct answer or evaluation rubric.
+- Explanation.
+- Relevant topic.
+- Learning objective.
+- Marks or scoring criteria.
+- Feedback appropriate to the student's response.
+
+Use deterministic answer checking where possible.
+
+For open-ended responses, use structured AI evaluation and clearly defined rubrics.
+
+Never fabricate an assessment score.
+
+---
+
+# PART 5 — THE EDUNOVA AI TEACHER
+
+## 9. Interactive personal teacher
+
+This should be one of EduNova's strongest features.
+
+The AI Tutor should behave like a patient, intelligent human teacher.
+
+It must not simply produce long blocks of text.
+
+The teaching process should be interactive.
+
+### Teaching sequence
+
+1. Understand the student's question.
+2. Identify the concept and prerequisites.
+3. Estimate the student's existing understanding.
+4. Explain one manageable concept at a time.
+5. Use examples.
+6. Ask a short understanding question.
+7. Wait for the student's response.
+8. Evaluate the response.
+9. Identify misunderstandings.
+10. Adapt the next explanation.
+11. Continue only when the student is sufficiently ready.
+12. Summarise what was learned.
+
+If the student is confused, explain differently.
+
+If the student understands quickly, progress faster.
+
+If the student makes repeated mistakes, identify the underlying misconception.
+
+### Teaching styles
+
+Support configurable teaching styles:
+
+- Friendly teacher.
+- Strict examination coach.
+- Patient mentor.
+- Socratic teacher.
+- Visual explainer.
+- Practical teacher.
+- Step-by-step problem solver.
+
+The student can change the teaching style.
+
+The style should influence explanations and interaction, not the correctness of educational content.
+
+## 10. Subject-specific teaching
+
+The AI must understand that different subjects require different approaches.
+
+For example:
+
+- Mathematics: worked examples, calculations and practice.
+- Physics: conceptual explanations, equations and real-world applications.
+- Chemistry: reactions, structures and problem-solving.
+- Biology: diagrams, processes and terminology.
+- History: chronology, causes and consequences.
+- Languages: grammar, vocabulary, reading and writing.
+- Programming: code examples, debugging and exercises.
+
+The AI must select appropriate teaching methods.
+
+## 11. Interactive learning experience
+
+Where useful, support:
+
+- Mathematical equations.
+- Formatted code blocks.
+- Tables.
+- Diagrams.
+- Concept maps.
+- Step-by-step solutions.
+- Interactive exercises.
+- Visual explanations.
+- Examples and counterexamples.
+
+Do not generate decorative diagrams that do not help learning.
+
+The AI should distinguish between verified facts, examples and uncertain explanations.
+
+---
+
+# PART 6 — COMPLETE COURSE GENERATION SYSTEM
+
+## 12. AI course generator
+
+Students must be able to request courses about virtually any suitable subject.
+
+The generator should understand:
+
+- Course topic.
+- Student knowledge.
+- Learning objective.
+- Desired depth.
+- Available time.
+- Preferred learning style.
+- Existing knowledge.
+- Prerequisites.
+
+Generate a complete curriculum containing:
+
+- Course description.
+- Learning outcomes.
+- Prerequisites.
+- Modules.
+- Chapters.
+- Lessons.
+- Examples.
+- Exercises.
+- Quizzes.
+- Revision activities.
+- Final assessment.
+
+Each lesson must provide substantive educational content.
+
+Do not generate empty lessons or generic repetitive paragraphs.
+
+## 13. Two course-generation modes
+
+### Mode A — AI-generated courses
+
+Generate original educational explanations, examples, exercises and assessments.
+
+### Mode B — Personalised existing learning resources
+
+Find and organise suitable existing learning resources when available.
+
+Provide source attribution and distinguish external content from original AI-generated content.
+
+Respect copyright and website terms.
+
+Do not reproduce copyrighted course materials without permission.
+
+## 14. Course quality validation
+
+Before publishing a generated course, validate:
+
+- Curriculum completeness.
+- Logical lesson order.
+- Accuracy.
+- Prerequisites.
+- Learning outcomes.
+- Difficulty progression.
+- Examples.
+- Assessment alignment.
+- Repetition.
+- Broken references.
+
+If a module fails validation, regenerate or repair it.
+
+Use background jobs for long-running generation.
+
+Show genuine job states rather than fake progress.
+
+---
+
+# PART 7 — COMPLETE STUDENT LEARNING DASHBOARD
+
+## 15. Personalised dashboard
+
+Create a dashboard that helps students understand exactly where they stand.
+
+Include:
+
+- Welcome section.
+- Continue learning.
+- Current courses.
+- Active subjects.
+- Daily study goal.
+- Study streak.
+- Recent activity.
+- Quiz performance.
+- Topic mastery.
+- Upcoming study sessions.
+- Revision reminders.
+- AI recommendations.
+- Learning achievements.
+- Weekly progress.
+
+Every metric must come from actual data.
+
+Do not display fake percentages or sample achievements as real student progress.
+
+## 16. Learning analytics
+
+Track:
+
+- Total study time.
+- Courses started.
+- Courses completed.
+- Lessons completed.
+- Quiz attempts.
+- Accuracy.
+- Topic mastery.
+- Weak subjects.
+- Strong subjects.
+- Learning consistency.
+- Performance trends.
+- Revision activity.
+
+Provide date filters and subject filters.
+
+Use charts that are understandable and genuinely useful.
+
+## 17. Progress reports
+
+Build detailed student progress reports.
+
+Reports should include:
+
+- Learning activity.
+- Course completion.
+- Subject performance.
+- Topic-level mastery.
+- Quiz history.
+- Improvement trends.
+- Knowledge gaps.
+- Strengths.
+- Weaknesses.
+- Recommended next steps.
+
+Support PDF export.
+
+Never calculate overall mastery using arbitrary percentages.
+
+Document how mastery is estimated and show uncertainty where appropriate.
+
+---
+
+# PART 8 — REVISION AND LONG-TERM MEMORY
+
+## 18. Smart revision system
+
+Build an adaptive spaced-repetition engine.
+
+Use student performance to determine revision intervals.
+
+Track:
+
+- Concepts learned.
+- Concepts forgotten.
+- Concepts mastered.
+- Previous mistakes.
+- Revision history.
+- Confidence.
+- Recall accuracy.
+
+Prioritise concepts the student is likely to forget.
+
+## 19. Flashcards
+
+Generate flashcards from:
+
+- Courses.
+- Lessons.
+- Notes.
+- Uploaded documents.
+- Student-selected topics.
+
+Support:
+
+- Question and answer cards.
+- Definitions.
+- Formula cards.
+- Image-supported cards where appropriate.
+- Difficulty levels.
+- Confidence ratings.
+- Spaced repetition.
+
+Students must also be able to create and edit their own flashcards.
+
+## 20. Smart notes
+
+Implement:
+
+- Notes by subject.
+- Notes by course.
+- Lesson-linked notes.
+- AI summaries.
+- Important concepts.
+- Formula collections.
+- Search.
+- Editing.
+- Organisation.
+- Export.
+
+Student-created notes must be preserved.
+
+---
+
+# PART 9 — DOCUMENT INTELLIGENCE
+
+## 21. Upload and understand documents
+
+Support appropriate formats:
+
+- PDF.
+- DOCX.
+- TXT.
+- Images.
+- Other formats only when safely supported.
+
+Allow students to:
+
+- Summarise documents.
+- Ask questions.
+- Extract important concepts.
+- Generate quizzes.
+- Create flashcards.
+- Create revision notes.
+- Explain difficult sections.
+- Find relevant information.
+
+Use appropriate OCR for scanned documents.
+
+Validate file type, file size and upload permissions.
+
+Do not expose uploaded documents to other students.
+
+Ground answers in document content and identify relevant pages or sections where possible.
+
+---
+
+# PART 10 — STUDY PLANNER AND PRODUCTIVITY
+
+## 22. Intelligent study planner
+
+Generate personalised study schedules using:
+
+- Learning goals.
+- Available study time.
+- Upcoming exams.
+- Course deadlines.
+- Topic difficulty.
+- Knowledge gaps.
+- Revision requirements.
+
+Students must be able to edit the schedule.
+
+Support:
+
+- Daily plans.
+- Weekly plans.
+- Study sessions.
+- Reminders.
+- Completed tasks.
+- Rescheduling.
+- Study goals.
+
+## 23. Focus mode
+
+Implement:
+
+- Pomodoro timer.
+- Custom focus sessions.
+- Break reminders.
+- Study session history.
+- Focus goals.
+- Distraction-minimising interface.
+
+Do not use fake session data.
+
+## 24. Motivation and achievements
+
+Support:
+
+- Learning streaks.
+- Course milestones.
+- Quiz achievements.
+- Revision achievements.
+- Goal completion.
+- Progress celebrations.
+
+Keep gamification encouraging and educational.
+
+Do not punish students for missed days.
+
+---
+
+# PART 11 — DISCOVERY AND LEARNING LIBRARY
+
+## 25. Learning discovery
+
+Students should be able to explore:
+
+- Subjects.
+- Courses.
+- Topics.
+- Skills.
+- Learning paths.
+- Educational resources.
+- Suggested next steps.
+
+Recommendations must reflect their goals and actual knowledge.
+
+## 26. Personal library
+
+Create a unified library for:
+
+- Saved courses.
+- Saved lessons.
+- Notes.
+- Flashcards.
+- Uploaded documents.
+- Bookmarks.
+- Revision materials.
+- Learning resources.
+
+Provide search, sorting and organisation.
+
+Preserve student-owned content.
+
+---
+
+# PART 12 — NOTIFICATIONS AND STUDENT SUPPORT
+
+## 27. Notification system
+
+Support:
+
+- Study reminders.
+- Revision reminders.
+- Learning goals.
+- Course updates.
+- Study plan reminders.
+- Important account notifications.
+
+Allow students to control notification preferences.
+
+## 28. Help and support
+
+Create:
+
+- Help centre.
+- FAQs.
+- Contact support.
+- Bug reporting.
+- Feedback submission.
+- Account assistance.
+
+Do not expose private student information through support tools.
+
+---
+
+# PART 13 — ADVANCED ADAPTIVE INTELLIGENCE
+
+## 29. EduNova intelligence engine
+
+Develop a central learning intelligence layer that uses the student's permitted learning history.
+
+It should understand:
+
+- Current knowledge.
+- Topic mastery.
+- Learning goals.
+- Recent performance.
+- Common mistakes.
+- Preferred teaching approaches.
+- Learning consistency.
+- Prerequisite relationships.
+
+Use this context consistently across the AI Tutor, course generator, quizzes, revision and study planner.
+
+Do not treat every feature as an independent AI system with no shared student context.
+
+## 30. Knowledge graph
+
+Develop a structured representation of:
+
+- Subjects.
+- Topics.
+- Concepts.
+- Prerequisites.
+- Learning objectives.
+- Relationships.
+- Mastery evidence.
+
+Use this graph to identify missing prerequisite knowledge and recommend what to learn next.
+
+Start with a practical database-backed representation before introducing unnecessary graph infrastructure.
+
+## 31. Adaptive recommendations
+
+Recommend:
+
+- Next lessons.
+- Topics to revise.
+- Additional exercises.
+- More challenging material.
+- Missing prerequisites.
+- Suitable courses.
+- Exam preparation activities.
+
+Explain why recommendations are being made.
+
+Students should be able to dismiss or modify recommendations.
+
+---
+
+# PART 14 — PREMIUM DESIGN SYSTEM AND EXPERIENCE
+
+## 32. Visual identity
+
+EduNova should look like a premium modern educational technology product.
+
+Design characteristics:
+
+- Clean.
+- Modern.
+- Intelligent.
+- Futuristic.
+- Calm.
+- Professional.
+- Accessible.
+- Consistent.
+
+Use a polished dark-first interface with a complete light theme.
+
+Suggested colours:
+
+Dark background: #080D1B  
+Secondary background: #0D1425  
+Sidebar: #0A1020  
+Cards: #111B30  
+Elevated cards: #17233A  
+Violet accent: #8065F2  
+Blue accent: #5A8CFF  
+Cyan accent: #37C9E8  
+Primary text: #F5F7FF  
+Secondary text: #A5B1C7  
+
+Light background: #F5F7FC  
+Light cards: #FFFFFF  
+Light text: #182238  
+Light secondary text: #65738B  
+Light accent: #7356E8  
+
+Use consistent spacing, typography, borders, radii and shadows.
+
+Typography should be modern and highly readable.
+
+Use subtle animations, loading skeletons, hover states and smooth transitions.
+
+Respect reduced-motion preferences.
+
+Avoid excessive gradients, unnecessary animations and visual clutter.
+
+## 33. Responsive design
+
+The entire application must work across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile browsers.
+
+Ensure navigation, course reading, quizzes, charts and AI chat are comfortable on small screens.
+
+Do not merely shrink the desktop interface.
+
+Design proper mobile layouts.
+
+## 34. Accessibility
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Screen-reader-friendly labels.
+- Appropriate colour contrast.
+- Accessible form errors.
+- Responsive text sizing.
+- Accessible charts and controls.
+
+---
+
+# PART 15 — COMPLETE TECHNICAL ARCHITECTURE
+
+## 35. Preserve and improve the existing stack
+
+Inspect the existing implementation before deciding whether to change technology.
+
+Where appropriate, retain:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Secure backend functions.
+- Gemini API.
+- Recharts.
+- Lucide icons.
+
+Do not migrate technologies without a clear technical reason.
+
+## 36. Secure AI architecture
+
+All Gemini API requests must go through a secure server-side layer.
+
+Never expose private API keys in frontend code.
+
+Implement:
+
+- Request validation.
+- Authentication.
+- Authorisation.
+- Rate limiting.
+- Usage limits.
+- Timeout handling.
+- Retry policies.
+- Error handling.
+- Logging.
+- AI cost tracking.
+
+Use structured outputs where appropriate.
+
+Validate model responses before saving or displaying them.
+
+## 37. Database architecture
+
+Design appropriate collections or tables for:
+
+- Users.
+- Student profiles.
+- Subjects.
+- Custom subjects.
+- Diagnostic assessments.
+- Knowledge assessments.
+- Courses.
+- Modules.
+- Lessons.
+- Quizzes.
+- Questions.
+- Attempts.
+- Answers.
+- Progress.
+- Topic mastery.
+- Notes.
+- Flashcards.
+- Documents.
+- Study plans.
+- Revision schedules.
+- Achievements.
+- Notifications.
+- AI conversations.
+- Usage records.
+
+Use stable IDs and appropriate timestamps.
+
+Preserve data consistency.
+
+Implement secure database access rules.
+
+Students must only access their own private learning records.
+
+## 38. Long-running operations
+
+Course generation, document processing and large AI tasks should not depend on a single fragile browser request.
+
+Use background processing where appropriate.
+
+Support:
+
+- Queuing.
+- Progress tracking.
+- Retries.
+- Failure recovery.
+- Idempotency.
+- Cancellation where possible.
+- Resumability.
+
+Clearly distinguish pending, running, completed and failed tasks.
+
+---
+
+# PART 16 — SECURITY, PRIVACY AND RESPONSIBLE AI
+
+## 39. Security requirements
+
+Implement:
+
+- Firebase security rules.
+- Server-side permission checks.
+- Secure API keys.
+- Input validation.
+- Output validation.
+- Rate limiting.
+- File-upload validation.
+- Access control.
+- Secure authentication.
+- Audit logging for sensitive operations.
+
+Protect against:
+
+- Cross-user data access.
+- Prompt injection.
+- Malicious uploads.
+- API abuse.
+- Unauthorised AI tool execution.
+- Data leakage.
+- Excessive resource usage.
+
+## 40. Student privacy
+
+EduNova may be used by minors.
+
+Therefore:
+
+- Minimise collection of personal information.
+- Provide age-appropriate experiences.
+- Use suitable parental or guardian safeguards where legally required.
+- Establish clear data retention and deletion policies.
+- Protect uploaded educational materials.
+- Never use private student data for unrelated purposes.
+- Do not expose student conversations to other users.
+
+Follow applicable privacy and child-protection requirements.
+
+## 41. Educational responsibility
+
+The AI must:
+
+- Avoid confidently inventing facts.
+- Admit uncertainty.
+- Correct mistakes.
+- Explain answers.
+- Avoid presenting guesses as verified information.
+- Encourage genuine understanding.
+- Avoid helping students misrepresent academic work.
+- Provide age-appropriate explanations.
+
+---
+
+# PART 17 — PERFORMANCE AND COST CONTROL
+
+## 42. AI performance
+
+Improve:
+
+- Response latency.
+- Streaming.
+- Request efficiency.
+- Prompt size.
+- Context management.
+- Caching where safe.
+- Background generation.
+- Database query efficiency.
+
+Use appropriate models for different tasks rather than sending every request to the most expensive model.
+
+## 43. Cost protection
+
+Implement:
+
+- Per-user AI usage tracking.
+- Daily and monthly quotas.
+- Request-size limits.
+- Generation limits.
+- Model routing.
+- Caching.
+- Abuse detection.
+- Administrative usage monitoring.
+
+Do not create unlimited expensive AI usage on a free plan.
+
+Make usage limits configurable.
+
+---
+
+# PART 18 — TESTING AND QUALITY ASSURANCE
+
+## 44. Test every major feature
+
+Create automated and manual tests for:
+
+- Registration.
+- Login.
+- Email verification.
+- Persistent sessions.
+- Password reset.
+- Student onboarding.
+- Diagnostic assessments.
+- Custom subjects.
+- AI tutoring.
+- Adaptive question generation.
+- Course generation.
+- Lesson completion.
+- Quiz scoring.
+- Progress tracking.
+- PDF reports.
+- Notes.
+- Flashcards.
+- Documents.
+- Study planner.
+- Notifications.
+- Data permissions.
+- Mobile responsiveness.
+
+## 45. AI quality evaluation
+
+Test:
+
+- Accuracy.
+- Explanation quality.
+- Difficulty adaptation.
+- Context retention.
+- Teaching consistency.
+- Question quality.
+- Course completeness.
+- Answer evaluation.
+- Hallucinations.
+- Response time.
+- Failure recovery.
+
+Use representative test students at different education levels and knowledge levels.
+
+Do not claim success from a single demonstration.
+
+---
+
+# PART 19 — IMPLEMENTATION PRIORITIES
+
+Do not attempt to implement everything randomly.
+
+Follow this priority order:
+
+### Priority 1 — Stability and foundation
+
+- Fix preview and build errors.
+- Fix Gemini integration.
+- Fix persistent authentication.
+- Fix email verification.
+- Verify database permissions.
+- Establish reliable AI error handling.
+
+### Priority 2 — Core learning intelligence
+
+- Adaptive diagnostic system.
+- Class-aware questions.
+- Custom subjects.
+- Knowledge-gap detection.
+- Interactive step-by-step AI Tutor.
+- Student learning context.
+
+### Priority 3 — Core educational platform
+
+- Course generator.
+- Course quality validation.
+- Lessons.
+- Quizzes.
+- Assessment history.
+- Student dashboard.
+- Real progress tracking.
+- Progress reports.
+
+### Priority 4 — Learning productivity
+
+- Smart revision.
+- Flashcards.
+- Notes.
+- Document intelligence.
+- Study planner.
+- Focus mode.
+
+### Priority 5 — Advanced platform
+
+- Knowledge graph.
+- Advanced analytics.
+- Personalised recommendations.
+- Gamification.
+- Resource discovery.
+- Notifications.
+- Multilingual learning.
+
+### Priority 6 — Production readiness
+
+- Security review.
+- Performance optimisation.
+- Accessibility.
+- Mobile testing.
+- Cost controls.
+- Deployment validation.
+- Privacy documentation.
+
+Do not mark a feature complete until it is implemented, connected to real data and tested.
+
+---
+
+# PART 20 — REQUIRED EXECUTION AND REPORTING
+
+You must work as an engineering team, not as a prompt-writing assistant.
+
+For each implementation phase:
+
+1. Inspect the existing code.
+2. Identify the required changes.
+3. Explain any important architectural decisions.
+4. Implement the changes.
+5. Run the relevant tests.
+6. Fix discovered failures.
+7. Verify the actual user experience.
+8. Report what is completed.
+9. Report what remains unfinished.
+
+Do not:
+
+- Replace working features unnecessarily.
+- Create fake dashboards.
+- Use hardcoded progress as real data.
+- Use placeholder AI responses.
+- Pretend integrations are connected.
+- Hide failed requests.
+- Claim tests passed when they were not run.
+- expose API keys.
+- Delete student data without explicit authorisation.
+- Make expensive external service calls without approval.
+
+If a task requires manual Firebase configuration, API credentials, billing, domain configuration or another external action, explain precisely what the user must do.
+
+## Final deliverables
+
+At the end of the work, provide:
+
+1. Updated architecture.
+2. Implementation audit.
+3. Completed features.
+4. Partially completed features.
+5. Unimplemented features.
+6. Fixed bugs.
+7. Test results.
+8. Security findings.
+9. Performance findings.
+10. AI usage and cost considerations.
+11. External setup still required.
+12. Recommended next development phase.
+
+The final product should be a genuinely functional, secure, intelligent, personalised educational ecosystem.
+
+**Our ultimate objective: EduNova should not simply tell students what to learn. It should understand them, teach them, challenge them, identify their weaknesses and help them become better learners.**
+
+Begin by inspecting the existing project and producing an honest audit. Then proceed with implementation in the specified priority order, preserving all working functionality.

@@ -1,0 +1,6 @@
+{
+  "name": "EduNova",
+  "description": "Your Personal AI Learning Universe. Explore any subject, build personalised structured courses with AI, understand complex concepts, and master knowledge at your own pace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
